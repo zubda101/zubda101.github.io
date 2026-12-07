@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import { useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { getCourse } from '../content/courses'
+import { SIMULATOR_ON } from '../content/features'
 import { pinLanguage } from '../i18n'
 import { canOpenLesson, lessonOrder } from '../domain/access'
 import { DEFAULT_TRAIL } from '../domain/profile'
@@ -89,11 +90,14 @@ export function SharePage() {
   const lang = i18n.language === 'ar' ? 'ar' : 'en'
   return (
     <SlideView
-      key={n}
+      // A new lesson or slide starts its measuring over (the same slide number in another lesson is another slide)
+      key={`${moduleId}/${lessonId}/${n}`}
+      slideKey={`${courseId}/${moduleId}/${lessonId}`}
       slides={slides}
       index={n - 1}
       courseTitle={getCourse(courseId)!.title}
       notice={getCourse(courseId)!.notice}
+      investing={courseId === 'investing'}
       lessonNumber={`${mod.order}.${at + 1}`}
       override={post?.[lang] ?? {}}
       lessonTitle={lessons[at].title}
@@ -102,10 +106,13 @@ export function SharePage() {
   )
 }
 
-function SlideView({ slides, index, courseTitle, notice, lessonNumber, override, lessonTitle, slug }: { slides: Slide[]; index: number; courseTitle: Localized; notice?: Localized; lessonNumber: string; override: PostOverride; lessonTitle: Localized; slug: string }) {
+function SlideView({ slideKey, slides, index, courseTitle, notice, investing, lessonNumber, override, lessonTitle, slug }: { slideKey: string; slides: Slide[]; index: number; courseTitle: Localized; notice?: Localized; investing: boolean; lessonNumber: string; override: PostOverride; lessonTitle: Localized; slug: string }) {
   const t = useLocalized()
   const { t: tUi, i18n } = useTranslation()
   const slide = slides[index]
+  // The closing slide names the lesson's own course; the play-money market only when the simulator ships
+  const ctaTitle = investing ? tUi('share_cta_title') : tUi('share_cta_course', { course: t(courseTitle) })
+  const ctaSub = investing && SIMULATOR_ON ? tUi('share_cta_sub') : tUi('share_cta_sub_plain')
   const dark = slide.kind === 'hook' || slide.kind === 'cta'
   const content = useRef<HTMLDivElement>(null)
   const root = useRef<HTMLDivElement>(null)
@@ -160,7 +167,7 @@ function SlideView({ slides, index, courseTitle, notice, lessonNumber, override,
       keyIdea: tUi('key_idea'),
       quickCheck: tUi('quickCheck'),
       answer: tUi('share_answer'),
-      ctaTitle: tUi('share_cta_title'),
+      ctaTitle,
       ctaBody: `${tUi('share_link_bio')} · ${tUi('share_disclaimer_short')}`,
     },
   })
@@ -170,6 +177,7 @@ function SlideView({ slides, index, courseTitle, notice, lessonNumber, override,
       ref={root}
       className={styles.canvas}
       data-theme="light" // slides are always light, whatever the app's appearance
+      data-lesson={slideKey} // the studio's exporter waits for this lesson's slide (src/app/studioExport.ts)
       data-slide={index + 1}
       data-slide-count={slides.length}
       data-ready={ready || undefined}
@@ -245,8 +253,8 @@ function SlideView({ slides, index, courseTitle, notice, lessonNumber, override,
           {slide.kind === 'cta' && (
             <>
               <Logo size={52} />
-              <h1 className={styles.headline}>{tUi('share_cta_title')}</h1>
-              <p className={styles.sub}>{tUi('share_cta_sub')}</p>
+              <h1 className={styles.headline}>{ctaTitle}</h1>
+              <p className={styles.sub}>{ctaSub}</p>
               <p className={styles.handle}>{tUi('share_link_bio')}</p>
               {notice && <p className={styles.legal}>{t(notice)}</p>}
               <Guide pose="cheer" height={120} className={styles.guide} />

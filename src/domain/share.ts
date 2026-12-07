@@ -1,7 +1,7 @@
 // Social carousel slides cut from a roadmap lesson (the share route, src/app/SharePage.tsx). Pure: the page draws
 // them with the app's own components, and scripts/social/export-post.mjs screenshots them.
 import type { Block, Localized, Question } from '../content/types'
-import { blockWords } from './chunks'
+import { blockWords, splitLocalized, splitParagraph } from './chunks'
 import type { Lesson } from './lessons'
 
 export type Slide =
@@ -37,6 +37,59 @@ export function stillBlock(block: Block): Block {
   return block
 }
 
+/** A heading on its own (an `<h3>`, say), which belongs on the same slide as the text after it. */
+const isHeading = (b: Block) => b.type === 'html' && /^<h\d[^>]*>[\s\S]*<\/h\d>$/i.test(b.html.en.trim())
+
+/** The items of a list, or null when `html` is not one plain `<ul>` or `<ol>`. */
+function listItems(html: string): { tag: 'ul' | 'ol'; items: string[] } | null {
+  const m = /^<(ul|ol)\b[^>]*>([\s\S]*)<\/\1>$/i.exec(html.trim())
+  if (!m || /<(ul|ol)\b/i.test(m[2])) return null
+  const items = m[2].match(/<li\b[^>]*>[\s\S]*?<\/li>/gi)
+  return items ? { tag: m[1].toLowerCase() as 'ul' | 'ol', items } : null
+}
+
+/** A long list cut into runs of items that fit a slide, in both languages in step (a numbered list keeps counting
+ *  with `start`). Null when it can't be cut the same way in both languages. */
+function splitList(text: Localized): Localized[] | null {
+  const en = listItems(text.en)
+  const ar = text.ar ? listItems(text.ar) : null
+  if (!en || en.items.length < 2 || (text.ar && (!ar || ar.items.length !== en.items.length))) return null
+  const runs: number[][] = [[]]
+  let words = 0
+  en.items.forEach((item, i) => {
+    const n = blockWords({ type: 'html', html: { en: item } })
+    if (runs[runs.length - 1].length && words + n > SLIDE_WORDS) {
+      runs.push([])
+      words = 0
+    }
+    runs[runs.length - 1].push(i)
+    words += n
+  })
+  if (runs.length < 2) return null
+  const wrap = (list: { tag: string; items: string[] }, run: number[]) =>
+    `<${list.tag}${list.tag === 'ol' && run[0] > 0 ? ` start="${run[0] + 1}"` : ''}>${run.map((i) => list.items[i]).join('')}</${list.tag}>`
+  return runs.map((run) => ({ en: wrap(en, run), ...(ar ? { ar: wrap(ar, run) } : {}) }))
+}
+
+/** A text block too long for one slide, cut into slide-size pieces: its paragraphs, lists and headings first, then a
+ *  long paragraph at sentence ends and a long list between items. Reading lessons are written as long sections, so
+ *  without this a single block would overflow the slide; short blocks pass through as they are. */
+export function slidePieces(block: Block): Block[] {
+  if ((block.type !== 'html' && block.type !== 'box') || blockWords(block) <= SLIDE_WORDS) return [block]
+  // A box (an example, say) is cut the same way, and each piece keeps the box and its label
+  const wrap = (html: Localized): Block => (block.type === 'box' ? { ...block, html } : { type: 'html', html })
+  const out: Block[] = []
+  const add = (text: Localized, depth: number) => {
+    const piece = wrap(text)
+    if (blockWords(piece) <= SLIDE_WORDS || depth > 4) return out.push(piece)
+    const parts = splitList(text) ?? splitParagraph(text)
+    if (!parts) return out.push(piece)
+    for (const part of parts) add(part, depth + 1)
+  }
+  for (const part of splitLocalized(block.html)) add(part, 0)
+  return out
+}
+
 /** The standfirst inside a section's heading markup (`heading()` in src/content/helpers.ts). */
 const standfirstOf = (html?: Localized): Localized | undefined => {
   const pick = (s?: string) => s?.match(/<p class="standfirst">([\s\S]*?)<\/p>/)?.[1]
@@ -59,16 +112,32 @@ export function shareSlides(lesson: Lesson, { quiz = false }: { quiz?: boolean }
   for (const step of lesson.steps) {
     if (step.kind !== 'content') continue
     for (const raw of step.blocks) {
-      const block = stillBlock(raw)
-      if (DROPPED.has(block.type)) continue
-      if (block.type === 'keyIdea') {
-        ideas.push({ kind: 'idea', html: block.html })
-      } else if (ALONE.has(block.type)) {
+      const still = stillBlock(raw)
+      if (DROPPED.has(still.type)) continue
+      if (still.type === 'keyIdea') {
+        ideas.push({ kind: 'idea', html: still.html })
+        continue
+      }
+      if (ALONE.has(still.type)) {
         flush()
-        slides.push({ kind: 'content', blocks: [block] })
-      } else {
+        slides.push({ kind: 'content', blocks: [still] })
+        continue
+      }
+      const pieces = slidePieces(still)
+      // The pieces of a long box each get a slide, so one slide never shows the same box twice
+      if (still.type === 'box' && pieces.length > 1) {
+        flush()
+        for (const piece of pieces) slides.push({ kind: 'content', blocks: [piece] })
+        continue
+      }
+      for (const block of pieces) {
         const words = text.reduce((n, b) => n + blockWords(b), 0)
-        if (text.length && words + blockWords(block) > SLIDE_WORDS) flush()
+        if (text.length && words + blockWords(block) > SLIDE_WORDS) {
+          // A heading moves on with the text it introduces, rather than closing a slide on its own
+          const heading = isHeading(text[text.length - 1]) && text.length > 1 ? text.pop()! : null
+          flush()
+          if (heading) text.push(heading)
+        }
         text.push(block)
       }
     }

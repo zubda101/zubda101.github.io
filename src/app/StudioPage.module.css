@@ -105,3 +105,57 @@
   transform: scale(0.25);
   transform-origin: 0 0;
 }
+.screen {
+  display: grid;
+}
+.sub {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.progress {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.progress > :first-child {
+  justify-self: stretch;
+}
+
+/* The print sheet: hidden on screen; in the print window it is all there is, one slide per page */
+.printSheet {
+  display: none;
+}
+@media print {
+  @page {
+    size: 1080px 1350px;
+    margin: 0;
+  }
+  .page {
+    padding: 0;
+    max-inline-size: none;
+    min-block-size: 0;
+    background: none;
+  }
+  .page > :not(.printSheet) {
+    display: none !important;
+  }
+  .printSheet {
+    display: block;
+  }
+  .printSheet img {
+    display: block;
+    inline-size: 100vw;
+    block-size: 100vh;
+    object-fit: contain;
+    break-after: page;
+  }
+  .printSheet img:last-child {
+    break-after: auto;
+  }
+}
