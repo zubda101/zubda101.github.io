@@ -200,3 +200,10 @@
 .dark .progress i.on {
   background: var(--sky);
 }
+
+/* Slide text stays aligned to the start: justified text, which lessons use on a wide page, opens gaps in a slide's
+   narrow columns (a box beside the guide, say) and hyphenates words */
+.slide .body :is(p, li) {
+  text-align: start;
+  hyphens: manual;
+}

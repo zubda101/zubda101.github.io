@@ -21,15 +21,23 @@ The script warns (and exits with 2) when a slide's content does not fit even at 
 The same export without a computer: open `/studio` on the live app (hidden: linked from nowhere, and not indexed by
 search engines). It is `src/app/StudioPage.tsx`.
 
-- **Pick** a unit and a lesson, the slide language, the guide, and whether to include the quiz. The choice stays in the
-  URL, so a set-up can be bookmarked.
+- **Pick** the course, the slide language, the guide, and whether to include the quiz (Slides), then a unit and a
+  lesson (One lesson). The choice stays in the URL, so a set-up can be bookmarked.
 - **Preview:** every slide is the share route above, in a small frame, so it is drawn by the same code as the
-  command-line export. A slide that does not fit gets the same warning.
-- **Download:** each slide as a 1080×1350 PNG (one file per slide), made in the browser by `html-to-image`. It matches
-  the command-line PNGs (`e2e/studio.spec.ts` compares them), except that an Arabic line may break one word earlier.
-  When it matters, use the command, which the page also shows.
-- **Copy caption** (the same draft as `caption.txt`), and download the carousel-engine markdown (Download markdown) plus its pictures for
-  the engine's `assets/` folder.
+  command-line export (frames past the fourth load as they scroll in). A slide that does not fit gets the same warning,
+  and a lesson longer than Instagram's 20 slides says so.
+- **Download N slides (ZIP):** one ZIP with every slide as a 1080×1350 PNG, `caption.txt`, the carousel-engine markdown
+  and its `assets/` pictures. Each slide also has its own button. The PNGs are made in the browser by `html-to-image`
+  (`src/app/studioExport.ts`, the ZIP by `src/domain/zip.ts`) and match the command-line PNGs (`e2e/studio.spec.ts`
+  compares them), except that an Arabic line may break one word earlier. When it matters, use the command, which the
+  page also shows.
+- **Print or save as PDF:** the same slides on a print sheet, one per 1080×1350 page; choose "Save as PDF" in the print
+  window for one PDF.
+- **Several units:** switch on any units (or Select all), then download every lesson of them in one ZIP
+  (`NN-unit/NN-lesson/` folders, each like the one-lesson ZIP) or print them all as one PDF. It runs lesson by lesson
+  in one hidden frame, shows its progress and can be stopped; lessons behind the gate are skipped and counted.
+- **Copy caption** (the same draft as `caption.txt`), and download the carousel-engine markdown (Download markdown) plus
+  its pictures for the engine's `assets/` folder.
 
 Lessons past the free ones follow the guest gate, so sign in to export those. Previewing slides in Arabic never
 changes the app's own language (`pinLanguage` in `src/i18n/index.ts`).

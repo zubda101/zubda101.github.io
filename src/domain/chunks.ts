@@ -195,7 +195,7 @@ function sentences(html: string): { open: string; parts: string[]; close: string
 const balanced = (html: string) => (html.match(/<[a-z][^>]*>/gi) ?? []).length === (html.match(/<\/[a-z][^>]*>/gi) ?? []).length
 
 /** Cut one long paragraph in two at the sentence end nearest its middle, in each language on its own sentences. */
-function splitParagraph(text: Localized): [Localized, Localized] | null {
+export function splitParagraph(text: Localized): [Localized, Localized] | null {
   const cut = (html: string): [string, string] | null => {
     const s = sentences(html)
     if (!s) return null

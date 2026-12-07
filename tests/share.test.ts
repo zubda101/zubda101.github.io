@@ -55,7 +55,11 @@ describe('share slides', () => {
             if (s.kind !== 'content') continue
             expect(s.blocks.length, lesson.id).toBeGreaterThan(0)
             for (const b of s.blocks) expect(['objectives', 'takeaways', 'practice', 'calculator', 'exercise', 'cardBreak']).not.toContain(b.type)
-            if (s.blocks.length > 1) expect(s.blocks.reduce((n, b) => n + blockWords(b), 0), lesson.id).toBeLessThanOrEqual(SLIDE_WORDS)
+            // A heading that moved on with its paragraph does not count; a single block may be longer only when it
+            // can't be cut (one sentence, or a list that does not split the same way in both languages)
+            const text = s.blocks.filter((b, k) => !(k === 0 && b.type === 'html' && /^<h\d[^>]*>[\s\S]*<\/h\d>$/.test(b.html.en.trim())))
+            if (text.length > 1) expect(text.reduce((n, b) => n + blockWords(b), 0), lesson.id).toBeLessThanOrEqual(SLIDE_WORDS)
+            for (const b of text) if (b.type === 'html') expect(blockWords(b), `${lesson.id}: ${b.html.en.slice(0, 60)}`).toBeLessThanOrEqual(SLIDE_WORDS * 2)
           }
         }
       }

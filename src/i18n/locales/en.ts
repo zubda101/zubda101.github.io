@@ -580,6 +580,8 @@ export const en = {
   "share_why": "Why?",
   "share_illustrative": "Illustrative figures",
   "share_cta_title": "Learn investing, one small lesson a day",
+  "share_cta_course": "{{course}}: one lesson at a time",
+  "share_cta_sub_plain": "Free lessons in English and Arabic.",
   "share_cta_sub": "Free bite-size lessons in English and Arabic, with a play-money market to practise in.",
   "share_link_bio": "Link in bio",
   "share_caption_quiz": "Quick check on slide {{n}}: comment your answer, then swipe to see if you were right.",
