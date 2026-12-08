@@ -58,6 +58,13 @@ export const GLOSSARY: GlossaryTerm[] = [
     def: L('A loan you make to a government or company: it pays you interest and returns the money at the end.', 'قرض تمنحه لحكومة أو شركة: يدفع لك فائدة ويعيد المال في النهاية.'),
   },
   {
+    id: 'sukuk',
+    term: L('Sukuk', 'الصكوك'),
+    match: { en: ['sukuk'], ar: ['الصكوك', 'صكوكًا', 'صكوك'] },
+    def: L('Certificates built to follow Islamic finance rules: they give a share in real assets and pay from their profit or rent, not interest.', 'شهادات تتوافق مع أحكام التمويل الإسلامي: تمنح حصة في أصول حقيقية وتدفع من أرباحها أو إيجارها، لا من الفائدة.'),
+    course: 'investing',
+  },
+  {
     id: 'stock',
     term: L('Stock (share)', 'السهم'),
     match: { en: ['stocks', 'stock'], ar: ['الأسهم'] },
