@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- Palm Grocery's balance sheet on 31 January: assets 89,600 (blue bar) = liabilities 33,300 (sky, top) + equity
+       56,300 (indigo, bottom). Scale: 89,600 over 150px, from y 30 to 180. Numbers only. -->
+  <line x1="40" y1="180" x2="290" y2="180" stroke="#D0E7E6" stroke-width="2"/>
+  <rect x="60" y="30" width="80" height="150" fill="#4274D9"/>
+  <rect x="180" y="30" width="80" height="55.7" fill="#95CCDD"/>
+  <rect x="180" y="85.7" width="80" height="94.3" fill="#293681"/>
+  <text x="160" y="114" font-size="26" font-weight="700" fill="#293681" text-anchor="middle">=</text>
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <text x="100" y="110" fill="#FFFFFF">89,600</text>
+    <text x="220" y="63" fill="#293681">33,300</text>
+    <text x="220" y="138" fill="#FFFFFF">56,300</text>
+  </g>
+</svg>

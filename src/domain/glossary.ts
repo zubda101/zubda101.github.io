@@ -45,3 +45,16 @@ export function markTerms(html: string, lang: 'en' | 'ar', seen: Set<string> = n
 }
 
 export const glossaryTerm = (id: string, glossary: GlossaryTerm[] = GLOSSARY) => glossary.find((g) => g.id === id)
+
+const forms = (g: GlossaryTerm) => [...g.match.en, ...g.match.ar].map((f) => f.toLowerCase())
+
+/** The terms marked on a course's pages: the course's own terms first, then the general ones, leaving out a general
+ *  term whose word one of the course's own terms already uses (in Accounting, الميزانية is the balance sheet, not a
+ *  budget). Without a course, every term. */
+export function termsFor(courseId: string | undefined, glossary: GlossaryTerm[] = GLOSSARY): GlossaryTerm[] {
+  if (!courseId) return glossary
+  const own = glossary.filter((g) => g.course === courseId)
+  const taken = own.flatMap(forms)
+  const general = glossary.filter((g) => !g.course && !forms(g).some((f) => taken.some((t) => t.includes(f))))
+  return [...own, ...general]
+}
