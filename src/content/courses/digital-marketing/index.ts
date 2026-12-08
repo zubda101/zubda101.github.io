@@ -10,8 +10,8 @@ export const digitalMarketing: Course = {
   format: 'reading',
   title: L('Digital Marketing', 'التسويق الرقمي'),
   description: L(
-    'Why some products win when they go digital and others do not: the digital and analog features, dominance through efficiency and democracy, resistance through physicality and protection, real cases, and a plan for a small business.',
-    'لماذا تنجح بعض المنتجات حين تتحول رقميًا ولا تنجح أخرى: الميزات الرقمية والتناظرية، والهيمنة عبر الكفاءة والديمقراطية، والمقاومة عبر الطابع المادي والحماية، وحالات حقيقية، وخطة لمشروع صغير.',
+    'Why some products win when they go digital and others do not: the digital and analog features, dominance through efficiency and democracy, resistance through physicality and protection, synergy through glocal and TouchTech, transformation by embracing or distancing, real cases, and a plan for a small business.',
+    'لماذا تنجح بعض المنتجات حين تتحول رقميًا ولا تنجح أخرى: الميزات الرقمية والتناظرية، والهيمنة عبر الكفاءة والديمقراطية، والمقاومة عبر الطابع المادي والحماية، والتآزر عبر الغلوكال وتاتش تك، والتحوّل باحتضان الرقمي أو الابتعاد عنه، وحالات حقيقية، وخطة لمشروع صغير.',
   ),
   audience: L(
     'Business owners, marketers and students who want to understand digital marketing beyond the tools, in plain language.',
@@ -37,6 +37,20 @@ export const digitalMarketing: Course = {
       ],
     },
     {
+      label: L('Digital–analog synergy', 'التآزر الرقمي التناظري'),
+      items: [
+        { id: 'glocal', title: L('Synergy through glocal', 'التآزر عبر الغلوكال') },
+        { id: 'touchtech', title: L('Synergy through TouchTech', 'التآزر عبر تاتش تك') },
+      ],
+    },
+    {
+      label: L('Analog transformation', 'التحوّل التناظري'),
+      items: [
+        { id: 'embracing', title: L('Transformation through embracing', 'التحوّل عبر احتضان الرقمي') },
+        { id: 'distancing', title: L('Transformation through distancing', 'التحوّل عبر الابتعاد عن الرقمي') },
+      ],
+    },
+    {
       label: L('Putting it to work', 'من الفكرة إلى التطبيق'),
       items: [{ id: 'practice', title: L('Digital marketing in practice', 'التسويق الرقمي في الواقع') }],
     },
@@ -47,6 +61,10 @@ export const digitalMarketing: Course = {
     democracy: () => import('./democracy').then((m) => m.democracy),
     physicality: () => import('./physicality').then((m) => m.physicality),
     protection: () => import('./protection').then((m) => m.protection),
+    glocal: () => import('./glocal').then((m) => m.glocal),
+    touchtech: () => import('./touchtech').then((m) => m.touchtech),
+    embracing: () => import('./embracing').then((m) => m.embracing),
+    distancing: () => import('./distancing').then((m) => m.distancing),
     practice: () => import('./practice').then((m) => m.inPractice),
   },
 }

@@ -219,6 +219,48 @@ export const GLOSSARY: GlossaryTerm[] = [
     match: { en: ['craftsmanship'], ar: ['الحِرفية'] },
     def: L('The quality of design and work shown in something made by hand.', 'جودة التصميم والعمل الظاهرة في شيء صُنع باليد.'),
   },
+  {
+    id: 'synergy',
+    course: 'digital-marketing',
+    term: L('Synergy', 'التآزر'),
+    match: { en: ['synergy'], ar: ['التآزر'] },
+    def: L('When combining digital and analog gives customers more value than either could alone.', 'حين يمنح الجمعُ بين الرقمي والتناظري العملاءَ قيمة أكبر مما يمنحه أيٌّ منهما وحده.'),
+  },
+  {
+    id: 'glocal',
+    course: 'digital-marketing',
+    term: L('Glocal', 'الغلوكال'),
+    match: { en: ['glocal'], ar: ['الغلوكال'] },
+    def: L('Synergy between analog sociability and digital visibility: local communities with a global reach.', 'التآزر بين الأُنس الاجتماعي التناظري والظهور الرقمي: مجتمعات محلية بوصول عالمي.'),
+  },
+  {
+    id: 'touchtech',
+    course: 'digital-marketing',
+    term: L('TouchTech', 'تاتش تك'),
+    match: { en: ['TouchTech'], ar: ['تاتش تك'] },
+    def: L('Synergy between analog tangibility and digital technology: physical things made smarter, without replacing the touch.', 'التآزر بين الملموسية التناظرية والتقنية الرقمية: أشياء مادية تصير أذكى دون أن يُستغنى عن لمسها.'),
+  },
+  {
+    id: 'augmented-reality',
+    course: 'digital-marketing',
+    term: L('Augmented reality', 'الواقع المعزّز'),
+    match: { en: ['augmented reality'], ar: ['الواقع المعزّز', 'الواقع المعزز'] },
+    def: L('Digital images laid over the real world you still see, usually through a phone’s camera.', 'صور رقمية توضع فوق العالم الحقيقي الذي ما زلت تراه، عادةً عبر كاميرا الهاتف.'),
+  },
+  {
+    id: 'experience-economy',
+    course: 'digital-marketing',
+    term: L('Experience economy', 'اقتصاد التجربة'),
+    match: { en: ['experience economy'], ar: ['اقتصاد التجربة'] },
+    def: L('The idea that people pay more for memorable experiences than for goods or services alone.', 'فكرة أن الناس يدفعون مقابل التجارب التي لا تُنسى أكثر مما يدفعونه مقابل السلع أو الخدمات وحدها.'),
+  },
+  {
+    id: 'digital-detox',
+    course: 'digital-marketing',
+    term: L('Digital detox', 'التخلّص من السموم الرقمية'),
+    match: { en: ['digital detox'], ar: ['التخلّص من السموم الرقمية'] },
+    def: L('A period spent deliberately away from smartphones and other screens.', 'فترة يقضيها المرء عمدًا بعيدًا عن الهواتف الذكية والشاشات الأخرى.'),
+  },
   // Economics for Decision Makers
   {
     id: 'exogenous',
