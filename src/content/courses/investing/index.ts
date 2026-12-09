@@ -39,6 +39,8 @@ export const investing: Course = {
       label: L('Markets and assets', 'الأسواق والأصول'),
       items: [
         { id: 'time-value', title: L('The time value of money', 'القيمة الزمنية للنقود') },
+        { id: 'fixed-income', title: L('Bonds up close', 'السندات عن قرب') },
+        { id: 'stocks-derivatives', title: L('Stocks, derivatives and alternatives', 'الأسهم والمشتقات والبدائل') },
       ],
     },
   ],
@@ -51,5 +53,7 @@ export const investing: Course = {
     retirement: () => import('./retirement').then((m) => m.retirement),
     plan: () => import('./plan').then((m) => m.plan),
     'time-value': () => import('./time-value').then((m) => m.timeValue),
+    'fixed-income': () => import('./fixed-income').then((m) => m.fixedIncome),
+    'stocks-derivatives': () => import('./stocks-derivatives').then((m) => m.stocksDerivatives),
   },
 }
