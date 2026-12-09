@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- Rough long-run averages after inflation for (1) safe bills, (2) government bonds, (3) shares: yearly return (dark) 1%, 2%, 5%; volatility (light) 4%, 10%, 18%. Illustrative.
+       Numbers only: the title, caption and alt text are in the lesson, in the reader's language. -->
+  <line x1="12" y1="176" x2="308" y2="176" stroke="#D0E7E6" stroke-width="2"/>
+  <rect x="23.3" y="167.9" width="42" height="8.1" rx="6" fill="#293681"/>
+  <text x="44.3" y="159.9" font-size="15" font-weight="700" fill="#293681" text-anchor="middle">1%</text>
+  <rect x="71.3" y="143.6" width="42" height="32.4" rx="6" fill="#95CCDD"/>
+  <text x="92.3" y="135.6" font-size="15" font-weight="700" fill="#293681" text-anchor="middle">4%</text>
+  <text x="69.3" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">1</text>
+  <rect x="114.0" y="159.8" width="42" height="16.2" rx="6" fill="#293681"/>
+  <text x="135.0" y="151.8" font-size="15" font-weight="700" fill="#293681" text-anchor="middle">2%</text>
+  <rect x="162.0" y="94.9" width="42" height="81.1" rx="6" fill="#95CCDD"/>
+  <text x="183.0" y="86.9" font-size="15" font-weight="700" fill="#293681" text-anchor="middle">10%</text>
+  <text x="160.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">2</text>
+  <rect x="204.7" y="135.4" width="42" height="40.6" rx="6" fill="#293681"/>
+  <text x="225.7" y="127.4" font-size="15" font-weight="700" fill="#293681" text-anchor="middle">5%</text>
+  <rect x="252.7" y="30.0" width="42" height="146.0" rx="6" fill="#95CCDD"/>
+  <text x="273.7" y="22.0" font-size="15" font-weight="700" fill="#293681" text-anchor="middle">18%</text>
+  <text x="250.7" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">3</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- Price of a 3-year bond paying a 5% coupon on 1,000, at market yields of 3% to 7%. Dashed: face value 1,000.
+       Numbers only: the title, caption and alt text are in the lesson, in the reader's language. -->
+  <line x1="12" y1="176" x2="308" y2="176" stroke="#D0E7E6" stroke-width="2"/>
+  <line x1="12" y1="100.0" x2="308" y2="100.0" stroke="#5B678F" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <polyline points="40.0,43.4 102.0,72.2 164.0,100.0 226.0,126.7 288.0,152.5" fill="none" stroke="#4274D9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40.0" cy="43.4" r="7" fill="#293681"/>
+  <text x="40.0" y="29.4" font-size="15" font-weight="700" fill="#293681" text-anchor="middle">1,057</text>
+  <text x="40.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">3%</text>
+  <circle cx="102.0" cy="72.2" r="7" fill="#293681"/>
+  <text x="102.0" y="58.2" font-size="15" font-weight="700" fill="#293681" text-anchor="middle">1,028</text>
+  <text x="102.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">4%</text>
+  <circle cx="164.0" cy="100.0" r="7" fill="#293681"/>
+  <text x="164.0" y="86.0" font-size="15" font-weight="700" fill="#293681" text-anchor="middle">1,000</text>
+  <text x="164.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">5%</text>
+  <circle cx="226.0" cy="126.7" r="7" fill="#A8432B"/>
+  <text x="226.0" y="112.7" font-size="15" font-weight="700" fill="#A8432B" text-anchor="middle">973</text>
+  <text x="226.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">6%</text>
+  <circle cx="288.0" cy="152.5" r="7" fill="#A8432B"/>
+  <text x="288.0" y="138.5" font-size="15" font-weight="700" fill="#A8432B" text-anchor="middle">948</text>
+  <text x="288.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">7%</text>
+</svg>

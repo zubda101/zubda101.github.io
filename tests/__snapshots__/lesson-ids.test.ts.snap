@@ -124,6 +124,11 @@ exports[`lesson ids > stay the same unless the change is deliberate 1`] = `
     "ready",
     "practice-first-buy",
   ],
+  "investing/capm": [
+    "market-portfolio",
+    "beta",
+    "factors",
+  ],
   "investing/diversification": [
     "diversify",
     "allocation",
@@ -131,6 +136,12 @@ exports[`lesson ids > stay the same unless the change is deliberate 1`] = `
     "habits",
     "behaviour",
     "practice-rebalance",
+  ],
+  "investing/fixed-income": [
+    "financial-system",
+    "zero-coupon",
+    "coupon-bonds",
+    "credit",
   ],
   "investing/plan": [
     "goals",
@@ -141,6 +152,13 @@ exports[`lesson ids > stay the same unless the change is deliberate 1`] = `
     "written-plan",
     "practice-goal",
   ],
+  "investing/portfolios": [
+    "correlation",
+    "systematic",
+    "frontier",
+    "risk-aversion",
+    "sharpe",
+  ],
   "investing/retirement": [
     "start-early",
     "employer",
@@ -149,6 +167,30 @@ exports[`lesson ids > stay the same unless the change is deliberate 1`] = `
     "lifecycle",
     "drawdown",
     "practice-auto",
+  ],
+  "investing/risk-return": [
+    "averages",
+    "volatility",
+    "history",
+  ],
+  "investing/stocks-derivatives": [
+    "equity-claims",
+    "ddm",
+    "options",
+    "futures",
+    "alternatives",
+  ],
+  "investing/time-value": [
+    "present-value",
+    "annuities",
+    "loans",
+    "retirement-math",
+  ],
+  "investing/trading": [
+    "market-players",
+    "orders",
+    "venues",
+    "margin-short",
   ],
   "investing/valuation": [
     "shares",

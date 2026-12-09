@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- Rough long-run average yearly premiums, illustrative: market over safe bills 6, size (small minus big) 2, value (cheap minus expensive) 3 percentage points.
+       Numbers only: the title, caption and alt text are in the lesson, in the reader's language. -->
+  <line x1="12" y1="176" x2="308" y2="176" stroke="#D0E7E6" stroke-width="2"/>
+  <rect x="37.3" y="40.0" width="64.0" height="136.0" rx="8.0" fill="#293681"/>
+  <text x="69.3" y="32.0" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">6</text>
+  <text x="69.3" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">1</text>
+  <rect x="128.0" y="130.7" width="64.0" height="45.3" rx="8.0" fill="#4274D9"/>
+  <text x="160.0" y="122.7" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">2</text>
+  <text x="160.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">2</text>
+  <rect x="218.7" y="108.0" width="64.0" height="68.0" rx="8.0" fill="#2B7A58"/>
+  <text x="250.7" y="100.0" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">3</text>
+  <text x="250.7" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">3</text>
+</svg>

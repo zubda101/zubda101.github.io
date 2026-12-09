@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- 1,000 today at 6% a year (line): 1,060 after one year, 1,124 after two. Square: the 1,100 offered in two years.
+       Numbers only: the title, caption and alt text are in the lesson, in the reader's language. -->
+  <line x1="12" y1="176" x2="308" y2="176" stroke="#D0E7E6" stroke-width="2"/>
+  <polyline points="50.0,151.7 160.0,103.0 270.0,51.1" fill="none" stroke="#4274D9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="50.0" cy="151.7" r="7" fill="#293681"/>
+  <text x="50.0" y="137.7" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">1,000</text>
+  <text x="50.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">0</text>
+  <circle cx="160.0" cy="103.0" r="7" fill="#293681"/>
+  <text x="160.0" y="89.0" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">1,060</text>
+  <text x="160.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">1</text>
+  <circle cx="270.0" cy="51.1" r="7" fill="#293681"/>
+  <text x="256.0" y="37.1" font-size="16" font-weight="700" fill="#293681" text-anchor="end">1,124</text>
+  <text x="270.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">2</text>
+  <rect x="262.0" y="62.6" width="16" height="16" rx="3" fill="#A8432B"/>
+  <text x="270.0" y="100.6" font-size="16" font-weight="700" fill="#A8432B" text-anchor="middle">1,100</text>
+</svg>

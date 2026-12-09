@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- Volatility of a portfolio of 1, 5, 10, 20 and 50 shares, equal weights: 40%, 24%, 21%, 20%, 19%. Dashed: market risk of 18% that no number of shares removes.
+       Numbers only: the title, caption and alt text are in the lesson, in the reader's language. -->
+  <line x1="12" y1="176" x2="308" y2="176" stroke="#D0E7E6" stroke-width="2"/>
+  <rect x="34.3" y="30.0" width="33.7" height="146.0" rx="8.0" fill="#A8432B"/>
+  <text x="51.2" y="22.0" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">40%</text>
+  <text x="51.2" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">1</text>
+  <rect x="88.7" y="88.0" width="33.7" height="88.0" rx="8.0" fill="#4274D9"/>
+  <text x="105.6" y="80.0" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">24%</text>
+  <text x="105.6" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">5</text>
+  <rect x="143.1" y="98.3" width="33.7" height="77.7" rx="8.0" fill="#4274D9"/>
+  <text x="160.0" y="90.3" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">21%</text>
+  <text x="160.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">10</text>
+  <rect x="197.5" y="104.1" width="33.7" height="71.9" rx="8.0" fill="#293681"/>
+  <text x="214.4" y="96.1" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">20%</text>
+  <text x="214.4" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">20</text>
+  <rect x="251.9" y="107.7" width="33.7" height="68.3" rx="8.0" fill="#293681"/>
+  <text x="268.8" y="99.7" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">19%</text>
+  <text x="268.8" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">50</text>
+  <line x1="12" y1="110.3" x2="308" y2="110.3" stroke="#5B678F" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="306" y="104.3" font-size="13" font-weight="700" fill="#5B678F" text-anchor="end"></text>
+  <text x="8" y="126.3" font-size="13" font-weight="700" fill="#5B678F">18%</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- Own money of 10,000 after the shares fall or rise 25%. Light: no borrowing (7,500 or 12,500). Dark: 10,000 borrowed on margin (5,000 or 15,000). Dashed: 10,000.
+       Numbers only: the title, caption and alt text are in the lesson, in the reader's language. -->
+  <line x1="12" y1="176" x2="308" y2="176" stroke="#D0E7E6" stroke-width="2"/>
+  <rect x="36" y="103.0" width="48" height="73.0" rx="7" fill="#95CCDD"/>
+  <text x="60" y="95.0" font-size="14" font-weight="700" fill="#293681" text-anchor="middle">7,500</text>
+  <rect x="90" y="127.3" width="48" height="48.7" rx="7" fill="#A8432B"/>
+  <text x="114" y="119.3" font-size="14" font-weight="700" fill="#A8432B" text-anchor="middle">5,000</text>
+  <text x="87" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">−25%</text>
+  <rect x="180" y="54.3" width="48" height="121.7" rx="7" fill="#95CCDD"/>
+  <text x="204" y="46.3" font-size="14" font-weight="700" fill="#293681" text-anchor="middle">12,500</text>
+  <rect x="234" y="30.0" width="48" height="146.0" rx="7" fill="#293681"/>
+  <text x="258" y="22.0" font-size="14" font-weight="700" fill="#293681" text-anchor="middle">15,000</text>
+  <text x="231" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">+25%</text>
+  <line x1="12" y1="78.7" x2="308" y2="78.7" stroke="#5B678F" stroke-width="1.5" stroke-dasharray="4 5"/>
+</svg>
