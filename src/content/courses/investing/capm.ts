@@ -2,7 +2,7 @@
 // Portfolio science, unit 13: the capital asset pricing model and factor models. Noor (نور) and Karim (كريم) ask
 // what the best risky portfolio is if everyone uses the same maths, and which risks earn a reward.
 import type { Module } from '../../types'
-import { L, cover, diagram, exercise, formula, html, keyIdea, mcq, myth, predict, section, table, takeaways } from '../../helpers'
+import { L, box, cover, diagram, exercise, formula, html, keyIdea, mcq, myth, predict, section, table, takeaways } from '../../helpers'
 
 const W = 'capm'
 const P = 'invcm'
@@ -44,6 +44,18 @@ const questions = [
     L('A fund beat the market, but it held mostly small, cheap companies. A factor model might show that…', 'تفوّق صندوق على السوق، لكنه كان يملك غالبًا شركات صغيرة ورخيصة. قد يُظهر نموذج العوامل أن…'),
     [L('Much of its extra return came from size and value, not skill', 'كثيرًا من عائده الإضافي جاء من الحجم والقيمة لا من المهارة'), L('The manager is certainly a genius', 'المدير عبقري بلا شك'), L('The fund took no risk', 'الصندوق لم يتحمل أي مخاطرة')], 0,
     L('Factor models separate returns that come from leaning into known factors from what is left over, the alpha, which may reflect skill.', 'نماذج العوامل تفصل العوائد الناتجة عن الميل إلى عوامل معروفة عن الباقي، أي ألفا، التي قد تعكس المهارة.')),
+  mcq(P, W, 10, 'capm-test',
+    L('Researchers buy 1,000 of high-beta shares and sell short 1,000 of low-beta shares. What does this portfolio cost to set up?', 'يشتري باحثون بـ1,000 أسهمًا عالية البيتا ويبيعون على المكشوف بـ1,000 أسهمًا منخفضة البيتا. كم يكلّف إنشاء هذه المحفظة؟'),
+    [L('Nothing: the short sale pays for the purchase', 'لا شيء: البيع على المكشوف يموّل الشراء'), L('1,000', '1,000'), L('2,000', '2,000')], 0,
+    L('It is a zero-cost, or long–short, portfolio. Its return is the gap between the two groups, which is exactly what a test of beta needs to measure.', 'إنها محفظة صفرية التكلفة، أو محفظة شراء وبيع على المكشوف. عائدها هو الفارق بين المجموعتين، وهو بالضبط ما يحتاج اختبار بيتا إلى قياسه.')),
+  mcq(P, W, 11, 'capm-test',
+    L('What have tests of the CAPM, such as Fama and French in 1992, found about beta?', 'ماذا وجدت اختبارات النموذج، مثل دراسة فاما وفرنش عام 1992، بشأن بيتا؟'),
+    [L('Average returns rose less with beta than the model predicts', 'متوسط العوائد ارتفع مع بيتا أقل مما يتوقعه النموذج'), L('Returns rose exactly as the model predicts', 'العوائد ارتفعت تمامًا كما يتوقع النموذج'), L('High-beta shares always lost money', 'الأسهم عالية البيتا خسرت دائمًا')], 0,
+    L('The measured line is flatter than the theory: low-beta shares did better, and high-beta shares worse, than predicted. Over 1963–1990, Fama and French found it nearly flat.', 'الخط المقيس أكثر استواءً من النظرية: أدّت الأسهم منخفضة البيتا أفضل، والمرتفعة أسوأ، مما كان متوقعًا. وبين 1963 و1990 وجده فاما وفرنش شبه مستوٍ.')),
+  mcq(P, W, 12, 'capm-test',
+    L('Why do most companies still use the CAPM to estimate the return their shareholders expect?', 'لماذا ما زالت معظم الشركات تستخدم النموذج لتقدير العائد الذي يتوقعه مساهموها؟'),
+    [L('It is simple and gives a reasonable benchmark, even if it is not exact', 'لأنه بسيط ويعطي معيارًا معقولًا، وإن لم يكن دقيقًا'), L('It has been proven exactly right', 'لأنه ثبت أنه صحيح تمامًا'), L('The law requires it', 'لأن القانون يفرضه')], 0,
+    L('In a 2001 survey, 73.5% of the finance chiefs asked used it. Its inputs are easy to find and its logic is clear: more market risk calls for more return.', 'في استطلاع عام 2001 كان 73.5% من المديرين الماليين المشاركين يستخدمونه. مدخلاته سهلة المنال ومنطقه واضح: مخاطرة سوق أكثر تتطلب عائدًا أكثر.')),
 ]
 
 export const capm: Module = {
@@ -53,7 +65,7 @@ export const capm: Module = {
   cover: cover(
     L('Portfolio science · Module 13', 'علم المحافظ · الوحدة 13'),
     L('CAPM and factor models', 'نموذج تسعير الأصول الرأسمالية ونماذج العوامل'),
-    L('≈ 20 min', '≈ 20 دقيقة'),
+    L('≈ 25 min', '≈ 25 دقيقة'),
   ),
   sections: [
     section({
@@ -163,9 +175,66 @@ export const capm: Module = {
       ],
     }),
     section({
+      id: 'capm-test',
+      lessons: ['capm-test'],
+      label: L('Part 2', 'الجزء ٢'),
+      nav: L('Testing the CAPM', 'اختبار النموذج'),
+      title: L('Does the CAPM pass the test?', 'هل ينجح النموذج في الاختبار؟'),
+      standfirst: L('Researchers sort shares by beta and check the line against the data.', 'يرتّب الباحثون الأسهم حسب بيتا ويقارنون الخط بالبيانات.'),
+      time: L('6 min', '6 دقائق'),
+      blocks: [
+        html(L(
+          '<p>Karim wants proof. “The CAPM says a higher beta means a higher return. Has anyone checked?” Noor finds that researchers have, since the 1970s. They sort shares into groups by beta, from the calmest to the jumpiest, then compare each group’s average return with the line the model predicts.</p>',
+          '<p>يريد كريم دليلًا: «يقول نموذج CAPM إن البيتا الأعلى تعني عائدًا أعلى. هل تحقق أحد من ذلك؟» تجد نور أن الباحثين فعلوا منذ سبعينيات القرن الماضي. يرتّبون الأسهم في مجموعات حسب بيتا، من الأهدأ إلى الأكثر تقلبًا، ثم يقارنون متوسط عائد كل مجموعة بالخط الذي يتوقعه النموذج.</p>',
+        )),
+        predict(
+          L('US shares sorted by beta, 1963 to 1990: how did average returns change as beta rose?', 'أسهم أمريكية مرتّبة حسب بيتا من 1963 إلى 1990: كيف تغيّر متوسط العائد مع ارتفاع بيتا؟'),
+          [L('They rose steeply, as the model predicts', 'ارتفع بحدة كما يتوقع النموذج'), L('They barely rose at all', 'بالكاد ارتفع'), L('They fell sharply', 'هبط بحدة')],
+          1,
+          L(
+            'They barely rose. In 1992 Eugene Fama and Kenneth French found that, once company size was allowed for, beta did little to explain average returns over 1963–1990. Earlier tests had found a link, but a flatter one than the CAPM predicts.',
+            'بالكاد ارتفع. في 1992 وجد يوجين فاما وكينيث فرنش أن بيتا، بعد احتساب حجم الشركة، لم تفسّر إلا القليل من متوسط العوائد بين 1963 و1990. وكانت اختبارات سابقة قد وجدت علاقة، لكنها أضعف مما يتوقعه النموذج.',
+          ),
+        ),
+        html(L(
+          '<p>A neat way to run the test is a <strong>zero-cost portfolio</strong>, also called long–short: buy 1,000 of high-beta shares and sell short 1,000 of low-beta ones. The short sale pays for the purchase, so it costs nothing to set up, and its return is the gap between the two groups. If the CAPM holds, that gap should pay for the extra beta.</p>',
+          '<p>من الطرق الأنيقة لإجراء الاختبار <strong>المحفظة صفرية التكلفة</strong>، وتُسمّى أيضًا محفظة الشراء والبيع على المكشوف: اشترِ بـ1,000 أسهمًا عالية البيتا، وبِع على المكشوف بـ1,000 أسهمًا منخفضة البيتا. البيع على المكشوف يموّل الشراء، فلا يكلّف إنشاؤها شيئًا، وعائدها هو الفارق بين المجموعتين. إن صحّ النموذج، فعلى هذا الفارق أن يدفع ثمن البيتا الإضافية.</p>',
+        )),
+        formula('Long–short return = return bought − return sold short', L(
+          'Betas of 1.5 and 0.5 with a 5% market premium: the CAPM expects about (1.5 − 0.5) × 5% = 5% a year. Size (SMB) and value (HML) are built the same way.',
+          'ببيتا 1.5 و0.5 وعلاوة سوق 5%، يتوقع النموذج نحو (1.5 − 0.5) × 5% = 5% سنويًا. ويُبنى عاملا الحجم (SMB) والقيمة (HML) بالطريقة نفسها.',
+        )),
+        diagram({
+          fig: L('Illustration', 'توضيح'),
+          title: L('What the CAPM predicts, and what tests often find', 'ما يتوقعه النموذج، وما تجده الاختبارات غالبًا'),
+          src: '/diagrams/capm-test.svg',
+          alt: L(
+            'Two lines of average return against beta. The CAPM line rises from 3% at beta 0 to 13% at beta 2; a flatter measured line rises from 6% to 9%.',
+            'خطان لمتوسط العائد مقابل بيتا. خط النموذج يرتفع من 3% عند بيتا 0 إلى 13% عند بيتا 2؛ وخط مقيس أكثر استواءً يرتفع من 6% إلى 9%.',
+          ),
+          caption: L('Across: beta. Up: average return. Blue: the CAPM’s line. Rust, dashed: a flatter line like those tests find. Illustrative figures.', 'أفقيًا: بيتا. رأسيًا: متوسط العائد. الأزرق: خط النموذج. البني المتقطع: خط أكثر استواءً كالذي تجده الاختبارات. أرقام توضيحية.'),
+        }),
+        html(L(
+          '<p>Why so flat? In 1977 Richard Roll pointed out that the true market portfolio holds every asset, from property to private firms, so no share index can test the model exactly. And many investors cannot borrow: to take more risk they buy high-beta shares instead, bidding up their prices and lowering their later returns.</p>',
+          '<p>لماذا هذا الاستواء؟ في 1977 أشار ريتشارد رول إلى أن محفظة السوق الحقيقية تضم كل الأصول، من العقارات إلى الشركات الخاصة، فلا يستطيع أي مؤشر أسهم اختبار النموذج بدقة. ثم إن كثيرًا من المستثمرين لا يستطيعون الاقتراض، فيشترون بدلًا منه أسهمًا عالية البيتا ليزيدوا مخاطرتهم، فيرفعون أسعارها ويخفضون عوائدها اللاحقة.</p>',
+        )),
+        box('example', L('In real life', 'من الواقع'), L(
+          'Flawed or not, it is the workhorse. In a 2001 survey of 392 company finance chiefs, John Graham and Campbell Harvey found that 73.5% used the CAPM to estimate the return their shareholders expect, more than any other method.',
+          'معيب أم لا، يبقى أداة العمل الأولى. في استطلاع عام 2001 شمل 392 مديرًا ماليًا لشركات، وجد جون غراهام وكامبل هارفي أن 73.5% منهم يستخدمون النموذج لتقدير العائد الذي يتوقعه مساهموهم، أكثر من أي طريقة أخرى.',
+        )),
+        keyIdea(L(
+          '<p>Tests find the real line <strong>flatter than the CAPM predicts</strong>, yet it remains the standard tool: treat it as a benchmark, not a law.</p>',
+          '<p>تجد الاختبارات الخط الحقيقي <strong>أكثر استواءً مما يتوقعه النموذج</strong>، ومع ذلك يبقى الأداة المعتمدة: عامِله معيارًا للمقارنة، لا قانونًا.</p>',
+        )),
+        exercise('invcm-q010'),
+        exercise('invcm-q011'),
+        exercise('invcm-q012'),
+      ],
+    }),
+    section({
       id: 'factors',
       lessons: ['factors'],
-      label: L('Part 2', 'الجزء ٢'),
+      label: L('Part 3', 'الجزء ٣'),
       nav: L('Multi-factor models', 'نماذج العوامل المتعددة'),
       title: L('More than one kind of risk', 'أكثر من نوع واحد من المخاطرة'),
       standfirst: L('Size, value and the Fama–French three-factor model.', 'الحجم والقيمة ونموذج فاما وفرنش ثلاثي العوامل.'),
@@ -225,6 +294,7 @@ export const capm: Module = {
           L('A low-cost fund tracking the whole market is efficient', 'الصندوق منخفض التكلفة الذي يتتبع السوق كله كفء'),
           L('Expected return = safe rate + beta × market risk premium', 'العائد المتوقع = المعدل الآمن + بيتا × علاوة مخاطرة السوق'),
           L('Alpha is return above the line; it tends not to last', 'ألفا هي العائد فوق الخط؛ ونادرًا ما تدوم'),
+          L('Tests find the line flatter than predicted, but it stays the standard tool', 'تجد الاختبارات الخط أكثر استواءً من المتوقع، لكنه يبقى الأداة المعتمدة'),
           L('Fama–French adds size and value; factor premiums come and go', 'فاما وفرنش يضيفان الحجم والقيمة؛ وعلاوات العوامل تأتي وتذهب'),
         ]),
       ],
