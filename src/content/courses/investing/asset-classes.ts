@@ -109,6 +109,10 @@ export const assetClasses: Module = {
           alt: L('Bar chart for one year: cash +2%, bonds −3%, stocks +18%.', 'رسم بالأعمدة لعام واحد: النقد +2%، السندات −3%، الأسهم +18%.'),
           caption: L('Left to right: cash, bonds, stocks, in one example year. Illustrative figures.', 'من اليسار إلى اليمين: النقد، السندات، الأسهم، في عام مثالي واحد. أرقام توضيحية.'),
         }),
+        box('example', L('In real life', 'من الواقع'), L(
+          '2008 shows it. While US shares lost about 37%, a broad index of US bonds gained about 5%, and cash kept its value. But 2022 was different: shares and bonds both fell as interest rates jumped. Mixing asset classes softens the bumps; it never promises that one of them will rise.',
+          'عام 2008 يوضح ذلك: بينما خسرت الأسهم الأمريكية نحو 37%، ربح مؤشر واسع للسندات الأمريكية نحو 5%، وحافظ النقد على قيمته. لكن عام 2022 كان مختلفًا: هبطت الأسهم والسندات معًا حين قفزت أسعار الفائدة. فالجمع بين فئات الأصول يخفف المطبات، لكنه لا يَعِد أبدًا بأن ترتفع إحداها.',
+        )),
         keyIdea(L(
           '<p>Each asset class does a different job: <strong>growth</strong>, <strong>income</strong> or <strong>safety</strong>.</p>',
           '<p>كل فئة أصول تؤدي مهمة مختلفة: <strong>النمو</strong> أو <strong>الدخل</strong> أو <strong>الأمان</strong>.</p>',
@@ -150,6 +154,10 @@ export const assetClasses: Module = {
           alt: L('Two bars: the share at 50 when bought, then 54 a year later plus a dividend of 1, a 10% total return.', 'عمودان: السهم بـ50 عند الشراء، ثم 54 بعد عام مع توزيعات قدرها 1، أي عائد كلي 10%.'),
           caption: L('Years from purchase. Dark: the 50 paid. Blue: the price rise. Light: the dividend. Illustrative figures.', 'السنوات منذ الشراء. الداكن: الـ50 المدفوعة. الأزرق: ارتفاع السعر. الفاتح: التوزيعات. أرقام توضيحية.'),
         }),
+        box('example', L('In real life', 'من الواقع'), L(
+          'Kodak was a household name for a century, and one of its engineers built the first digital camera in 1975. Yet as film sales collapsed, the company filed for bankruptcy in 2012. When it came out in 2013, its old shares were cancelled: the people who owned them got nothing.',
+          'كانت كوداك اسمًا مألوفًا في كل بيت طوال قرن، وصنع أحد مهندسيها أول كاميرا رقمية عام 1975. ومع ذلك، حين انهارت مبيعات الأفلام، أشهرت الشركة إفلاسها عام 2012. وعندما خرجت منه عام 2013 أُلغيت أسهمها القديمة: لم يحصل أصحابها على شيء.',
+        )),
         box('mistake', L('Common mistake', 'خطأ شائع'), L(
           'Putting everything into one company you love. Bakeries close, and a single company can go to zero. A broad mix of hundreds of companies very rarely does.',
           'وضع كل شيء في شركة واحدة تحبها. المخابز تُغلق، وقد تصل شركة واحدة إلى الصفر. أما مزيج واسع من مئات الشركات فنادرًا جدًا ما يحدث له ذلك.',
@@ -172,8 +180,8 @@ export const assetClasses: Module = {
       time: L('6 min', '6 دقائق'),
       blocks: [
         html(L(
-          '<p>Noor likes steady things, so she buys a <strong>bond</strong>: a 10-year loan to the government for 100, paying 3% a year. A year later, new government bonds pay <strong>5%</strong>. Noor wonders what someone would pay her for her old 3% bond.</p>',
-          '<p>نور تحب الأشياء المستقرة، فاشترت <strong>سندًا</strong>: قرضًا للحكومة مدته 10 سنوات بـ100، يدفع 3% سنويًا. بعد عام صارت السندات الحكومية الجديدة تدفع <strong>5%</strong>. تتساءل نور كم سيدفع لها أحد مقابل سندها القديم ذي الـ3%.</p>',
+          '<p>Noor likes steady things, so she buys a <strong>bond</strong>: a 10-year loan to the government for 100, paying 3% a year. Soon after, interest rates jump: new government bonds pay <strong>5%</strong>. Noor wonders what someone would pay her for her old 3% bond.</p>',
+          '<p>نور تحب الأشياء المستقرة، فاشترت <strong>سندًا</strong>: قرضًا للحكومة مدته 10 سنوات بـ100، يدفع 3% سنويًا. وبعد وقت قصير قفزت أسعار الفائدة: صارت السندات الحكومية الجديدة تدفع <strong>5%</strong>. تتساءل نور كم سيدفع لها أحد مقابل سندها القديم ذي الـ3%.</p>',
         )),
         predict(
           L('Roughly what would a buyer pay for Noor’s 3% bond now?', 'كم سيدفع المشتري تقريبًا الآن مقابل سند نور ذي الـ3%؟'),
@@ -203,6 +211,14 @@ export const assetClasses: Module = {
             [L('Inflation risk', 'مخاطر التضخم'), L('Fixed payments buy less if prices rise faster than expected.', 'الدفعات الثابتة تشتري أقل إذا ارتفعت الأسعار أسرع من المتوقع.')],
           ],
         ),
+        box('example', L('In real life', 'من الواقع'), L(
+          'Noor’s problem happened for real in 2022. As interest rates rose fast, a broad index of US bonds lost about 13%, its worst year since it began in 1976, and long-term bonds fell far more. Bonds are steadier than shares, not risk-free.',
+          'ما واجهته نور حدث فعلًا عام 2022. فمع ارتفاع أسعار الفائدة بسرعة، خسر مؤشر واسع للسندات الأمريكية نحو 13%، وهو أسوأ أعوامه منذ إطلاقه عام 1976، وهبطت السندات طويلة الأجل أكثر من ذلك بكثير. السندات أهدأ من الأسهم، لكنها ليست خالية من المخاطر.',
+        )),
+        box('keypoint', L('Sukuk', 'الصكوك'), L(
+          'Many governments and companies, from Saudi Arabia to Malaysia, also issue <strong>sukuk</strong>. A sukuk gives its holder a share in real assets and pays from their profit or rent rather than interest, to follow Islamic finance rules. Like a bond, its price still moves with market rates, and the issuer can still struggle to pay.',
+          'وتُصدر حكومات وشركات كثيرة، من السعودية إلى ماليزيا، <strong>صكوكًا</strong> أيضًا. يمنح الصك حامله حصة في أصول حقيقية، ويدفع من أرباحها أو إيجارها بدل الفائدة، ليتوافق مع أحكام التمويل الإسلامي. ومثل السند، يتحرك سعره مع أسعار الفائدة في السوق، وقد يتعثر مُصدِره في الدفع.',
+        )),
         keyIdea(L(
           '<p>A bond is a <strong>loan</strong>: steady interest, but its price falls when interest rates rise or the borrower struggles.</p>',
           '<p>السند <strong>قرض</strong>: فائدة منتظمة، لكن سعره ينخفض عندما ترتفع الفائدة أو يتعثر المقترض.</p>',
@@ -246,6 +262,10 @@ export const assetClasses: Module = {
         box('example', L('Example', 'مثال'), L(
           'Both are right. Next month’s rent, a car-repair fund and Noor’s emergency fund belong in cash, where their value won’t drop the week she needs them. Money for 20 years from now needs to grow.',
           'كلاهما على حق. إيجار الشهر القادم وصندوق إصلاح السيارة وصندوق طوارئ نور مكانها النقد، حيث لن تنخفض قيمتها في الأسبوع الذي تحتاجها فيه. أما المال المخصص لما بعد 20 سنة فيحتاج إلى النمو.',
+        )),
+        box('example', L('In real life', 'من الواقع'), L(
+          'At the end of 2021, the average US savings account paid less than 0.1% a year, while prices were 7% higher than a year before, the fastest rise in nearly 40 years. Savers who never lost a cent still lost more than 6% of their buying power in that one year.',
+          'في نهاية عام 2021 كان متوسط حساب التوفير الأمريكي يدفع أقل من 0.1% سنويًا، بينما كانت الأسعار أعلى بنسبة 7% مما كانت عليه قبل عام، وهو أسرع ارتفاع منذ نحو 40 عامًا. فالمدخرون الذين لم يخسروا سنتًا واحدًا خسروا مع ذلك أكثر من 6% من قوتهم الشرائية في ذلك العام وحده.',
         )),
         keyIdea(L(
           '<p>Cash is for <strong>safety and soon</strong>, not for long-term growth.</p>',
@@ -302,6 +322,10 @@ export const assetClasses: Module = {
             [L('Active fund', 'صندوق مُدار بنشاط'), L('A manager picks investments to try to beat the market; usually higher fees.', 'يختار مدير الاستثمارات محاولًا التفوق على السوق؛ وعادةً برسوم أعلى.')],
           ],
         ),
+        box('example', L('In real life', 'من الواقع'), L(
+          'The first index fund for ordinary savers opened in the US in 1976. Critics mocked it as “Bogle’s folly”, after its founder, John Bogle: who would settle for the market’s average? Five decades later, index funds hold more of the money in US stock funds than active managers do, largely thanks to their low fees.',
+          'افتُتح أول صندوق مؤشر للمدخرين العاديين في الولايات المتحدة عام 1976. وسخر منه المنتقدون وسمّوه «حماقة بوغل» نسبةً إلى مؤسسه جون بوغل: من يرضى بمتوسط السوق؟ وبعد خمسة عقود صارت صناديق المؤشرات تدير من أموال صناديق الأسهم الأمريكية أكثر مما يديره المديرون النشطون، ويعود ذلك في الغالب إلى رسومها المنخفضة.',
+        )),
         box('keypoint', L('Check the cost', 'تحقّق من التكلفة'), L(
           'Every fund charges a yearly fee, the <strong>expense ratio</strong>, taken from your money automatically. The next module shows how much a small difference adds up to.',
           'كل صندوق يفرض رسومًا سنوية تسمى <strong>نسبة المصاريف</strong>، تُقتطع من مالك تلقائيًا. توضح الوحدة التالية كم يتراكم فرق صغير منها.',
@@ -354,6 +378,10 @@ export const assetClasses: Module = {
             [L('Cryptocurrency', 'العملات المشفرة'), L('Extremely volatile, no income, exposed to hacks and fraud. Speculation.', 'شديدة التقلب، لا دخل، ومعرضة للاختراق والاحتيال. مضاربة.')],
           ],
         ),
+        box('example', L('In real life', 'من الواقع'), L(
+          'Gold peaked near $1,900 an ounce in 2011, fell 28% in 2013 alone, and took until 2020 to pass its old high. Bitcoin reached about $69,000 in November 2021; a year later, as the FTX crypto exchange collapsed, it was below $16,000, down more than three-quarters.',
+          'بلغ الذهب ذروته قرب 1,900 دولار للأونصة عام 2011، ثم هبط 28% في عام 2013 وحده، ولم يتجاوز قمته القديمة حتى عام 2020. وبلغت بتكوين نحو 69,000 دولار في نوفمبر 2021؛ وبعد عام، مع انهيار منصة FTX للعملات المشفرة، صارت دون 16,000 دولار، أي أنها خسرت أكثر من ثلاثة أرباع قيمتها.',
+        )),
         keyIdea(L(
           '<p>Property, gold and crypto each have a catch: <strong>hard to sell</strong>, <strong>no income</strong> or <strong>wild swings</strong>. Know which one you are taking on.</p>',
           '<p>لكل من العقار والذهب والعملات المشفرة عيب: <strong>صعوبة البيع</strong> أو <strong>غياب الدخل</strong> أو <strong>التقلبات الشديدة</strong>. اعرف أيها تتحمل.</p>',
