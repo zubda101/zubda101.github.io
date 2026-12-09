@@ -52,7 +52,7 @@ export const capm: Module = {
   order: 13,
   cover: cover(
     L('Portfolio science · Module 13', 'علم المحافظ · الوحدة 13'),
-    L('CAPM and factor models', 'نموذج CAPM ونماذج العوامل'),
+    L('CAPM and factor models', 'نموذج تسعير الأصول الرأسمالية ونماذج العوامل'),
     L('≈ 20 min', '≈ 20 دقيقة'),
   ),
   sections: [

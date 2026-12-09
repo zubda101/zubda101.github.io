@@ -11,8 +11,8 @@ export const investing: Course = {
     'كيف يعمل الاستثمار: الفائدة المركبة، والمخاطرة والعائد، وفئات الأصول الرئيسية، والتنويع، والتكاليف، والأخطاء الأكثر ضررًا بالمستثمرين.',
   ),
   audience: L(
-    'Beginners who want to understand how investing works before putting money in — no prior knowledge needed.',
-    'للمبتدئين الذين يريدون فهم كيف يعمل الاستثمار قبل وضع أموالهم — دون معرفة مسبقة.',
+    'Beginners who want to understand how investing works before putting money in — no prior knowledge needed. The later units go deeper, into the tools finance professionals use.',
+    'للمبتدئين الذين يريدون فهم كيف يعمل الاستثمار قبل وضع أموالهم — دون معرفة مسبقة. وتتعمق الوحدات اللاحقة في الأدوات التي يستخدمها المختصون في المال.',
   ),
   notice: L(
     'Educational content only — not financial advice. It does not consider your personal situation, and every investment can lose money. For decisions about your own money, talk to a licensed financial adviser.',
@@ -49,7 +49,7 @@ export const investing: Course = {
       items: [
         { id: 'risk-return', title: L('Measuring risk and return', 'قياس المخاطرة والعائد') },
         { id: 'portfolios', title: L('Building efficient portfolios', 'بناء محافظ كفؤة') },
-        { id: 'capm', title: L('CAPM and factor models', 'نموذج CAPM ونماذج العوامل') },
+        { id: 'capm', title: L('CAPM and factor models', 'نموذج تسعير الأصول الرأسمالية ونماذج العوامل') },
       ],
     },
   ],
