@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 
-const BUDGET_KB = 177 // gzipped; about 176 KB today (the Playground clock, both locales and the course registry, 13 Investing units, load up front)
+const BUDGET_KB = 178 // gzipped; about 177 KB today (the Playground clock, both locales and the course registry, 13 Investing units and every course's entry, load up front)
 const html = readFileSync('dist/index.html', 'utf8')
 const files = [...html.matchAll(/(?:src|href)="[^"]*?(\/assets\/[^"]+\.js)"/g)].map((m) => m[1])
 let total = 0

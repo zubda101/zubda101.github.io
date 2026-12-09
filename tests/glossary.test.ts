@@ -43,4 +43,8 @@ describe('glossary terms in lessons', () => {
     expect(termsFor('investing').some((g) => g.course === 'accounting')).toBe(false)
     expect(termsFor(undefined)).toHaveLength(GLOSSARY.length)
   })
+  it('a term shared by several courses is marked in each of them, and in no other', () => {
+    for (const course of ['economics', 'firm-economics']) expect(termsFor(course).some((g) => g.id === 'elasticity')).toBe(true)
+    expect(termsFor('investing').some((g) => g.id === 'elasticity')).toBe(false)
+  })
 })
