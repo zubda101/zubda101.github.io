@@ -42,8 +42,10 @@ self.addEventListener('fetch', (event) => {
     return
   }
   // Files: built names change with their content, so the cache can answer first; anything new is kept for next time.
+  // ignoreVary: a script import sends an Origin header and the precache did not, so a server answering "Vary: Origin"
+  // (vite preview does) would otherwise miss every lesson chunk offline. A file is the same whatever the Origin.
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(
+    caches.match(req, { ignoreSearch: true, ignoreVary: true }).then(
       (hit) =>
         hit ||
         fetch(req).then((res) => {
