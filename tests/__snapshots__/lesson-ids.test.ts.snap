@@ -66,6 +66,28 @@ exports[`lesson ids > stay the same unless the change is deliberate 1`] = `
     "mvp",
     "signals",
   ],
+  "firm-economics/firm-behavior": [
+    "profit-max",
+    "profit-graph",
+    "shutdown",
+  ],
+  "firm-economics/intervention": [
+    "price-floors",
+    "price-ceilings",
+    "taxes",
+    "elasticity",
+  ],
+  "firm-economics/markets": [
+    "scarcity",
+    "demand",
+    "supply",
+  ],
+  "firm-economics/production": [
+    "production-function",
+    "behavior-rule",
+    "cost-curves",
+    "marginal-cost",
+  ],
   "investing/asset-classes": [
     "overview",
     "stocks",

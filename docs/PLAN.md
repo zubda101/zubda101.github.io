@@ -3,9 +3,10 @@
 How the parts fit together: `docs/ARCHITECTURE.md`. The rules for every feature: `CLAUDE.md`.
 
 ## Where the app is (November 2026)
-Zubda (زبدة) offers three courses, **Investing Fundamentals** (six units, 39 lessons, EN + AR), **Digital Marketing**
-(four units, 12 longer reading lessons, EN + AR) and **Economics for Decision Makers** (three units, 14 reading lessons,
-EN + AR, from the owner's book), plus a play-money market
+Zubda (زبدة) offers four courses, **Investing Fundamentals** (six units, 39 lessons, EN + AR), **Digital Marketing**
+(four units, 12 longer reading lessons, EN + AR), **Economics for Decision Makers** (three units, 14 reading lessons,
+EN + AR, from the owner's book) and **Firm Level Economics: Consumer and Producer Behavior** (four units, 14 reading
+lessons, EN + AR), plus a play-money market
 simulator that runs on the real clock (one real week = one simulated year). Light and dark themes, installable and
 offline. Optional accounts (Supabase) sync everything; without them the app is complete for guests.
 

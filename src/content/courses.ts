@@ -15,6 +15,7 @@ import { financialManagement } from './courses/financial-management'
 import { economics } from './courses/economics'
 import { dss } from './courses/dss'
 import { digitalMarketing } from './courses/digital-marketing'
+import { firmEconomics } from './courses/firm-economics'
 
 export interface NavItem {
   id: string
@@ -63,6 +64,7 @@ export const courses: Course[] = [
   costAccounting,
   financialManagement,
   economics,
+  firmEconomics,
   entrepreneurship,
   marketing,
   management,
@@ -73,7 +75,7 @@ export const courses: Course[] = [
 ]
 
 /** The courses the app offers. The rest stay in the repo (content, tests) but are hidden until they come back. */
-export const ENABLED_COURSE_IDS = ['investing', 'digital-marketing', 'economics']
+export const ENABLED_COURSE_IDS = ['investing', 'digital-marketing', 'economics', 'firm-economics']
 /** Hidden courses the courses page teases as "Coming soon" (a few, not the whole catalogue). */
 export const COMING_SOON_IDS = ['personal-finance', 'accounting', 'entrepreneurship']
 export const appCourses = courses.filter((c) => ENABLED_COURSE_IDS.includes(c.id))

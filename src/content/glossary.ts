@@ -1,4 +1,4 @@
-// Course terms (Investing, Personal Finance, Digital Marketing, Economics) explained in one line, shown when a learner taps a term in a lesson (`markTerms` in
+// Course terms (Investing, Personal Finance, Digital Marketing, Economics, Firm Level Economics) explained in one line, shown when a learner taps a term in a lesson (`markTerms` in
 // src/domain/glossary.ts finds them). `match` lists the forms as they appear in lesson text; longer forms first is not
 // needed (the matcher sorts them). Educational definitions only.
 import type { Localized } from './types'
@@ -10,9 +10,13 @@ export interface GlossaryTerm {
   term: Localized
   match: { en: string[]; ar: string[] }
   def: Localized
-  /** Set for a term that belongs to one course only (kept out of other courses' books) */
-  course?: string
+  /** Set for a term that belongs to some courses only (kept out of other courses' pages and books) */
+  course?: string | string[]
 }
+
+/** True when a term is marked in this course's pages and listed in its book: a term with no `course` belongs to all. */
+export const termInCourse = (term: GlossaryTerm, courseId: string) =>
+  !term.course || (Array.isArray(term.course) ? term.course.includes(courseId) : term.course === courseId)
 
 export const GLOSSARY: GlossaryTerm[] = [
   {
@@ -219,6 +223,183 @@ export const GLOSSARY: GlossaryTerm[] = [
     match: { en: ['craftsmanship'], ar: ['الحِرفية'] },
     def: L('The quality of design and work shown in something made by hand.', 'جودة التصميم والعمل الظاهرة في شيء صُنع باليد.'),
   },
+  // Firm Level Economics (before Economics, so a longer term such as “average fixed cost” is marked ahead of the
+  // shorter “fixed cost” it contains)
+  {
+    id: 'scarcity',
+    course: 'firm-economics',
+    term: L('Scarcity', 'الندرة'),
+    match: { en: ['scarcity'], ar: ['الندرة'] },
+    def: L('Wanting more than the available resources can provide; every society faces it.', 'أن يريد الناس أكثر مما تستطيع الموارد المتاحة توفيره؛ ويواجهها كل مجتمع.'),
+  },
+  {
+    id: 'allocation-mechanism',
+    course: 'firm-economics',
+    term: L('Allocation mechanism', 'آلية التوزيع'),
+    match: { en: ['allocation mechanisms', 'allocation mechanism'], ar: ['آليات التوزيع', 'آلية التوزيع'] },
+    def: L('The way a society decides who gets a scarce good: price, queue, lottery, rule or merit.', 'الطريقة التي يقرر بها المجتمع من يحصل على سلعة نادرة: السعر أو الطابور أو القرعة أو القاعدة أو الجدارة.'),
+  },
+  {
+    id: 'law-of-demand',
+    course: 'firm-economics',
+    term: L('Law of demand', 'قانون الطلب'),
+    match: { en: ['law of demand'], ar: ['قانون الطلب'] },
+    def: L('When the price of a good rises, the quantity buyers want falls, everything else the same.', 'حين يرتفع سعر سلعة تنخفض الكمية التي يريدها المشترون، مع بقاء كل شيء آخر على حاله.'),
+  },
+  {
+    id: 'demand-curve',
+    course: 'firm-economics',
+    term: L('Demand curve', 'منحنى الطلب'),
+    match: { en: ['demand curves', 'demand curve'], ar: ['منحنيات الطلب', 'منحنى الطلب'] },
+    def: L('How much buyers want at each price, everything else the same; it slopes down.', 'كم يريد المشترون عند كل سعر، مع بقاء كل شيء آخر على حاله؛ وهو ينحدر إلى الأسفل.'),
+  },
+  {
+    id: 'supply-curve',
+    course: 'firm-economics',
+    term: L('Supply curve', 'منحنى العرض'),
+    match: { en: ['supply curves', 'supply curve'], ar: ['منحنيات العرض', 'منحنى العرض'] },
+    def: L('How much sellers offer at each price, everything else the same; it slopes up.', 'كم يعرض البائعون عند كل سعر، مع بقاء كل شيء آخر على حاله؛ وهو يصعد إلى الأعلى.'),
+  },
+  {
+    id: 'equilibrium',
+    course: 'firm-economics',
+    term: L('Equilibrium', 'التوازن'),
+    match: { en: ['equilibrium'], ar: ['التوازن'] },
+    def: L('The price at which the quantity buyers want equals the quantity sellers offer.', 'السعر الذي تتساوى عنده الكمية التي يريدها المشترون والكمية التي يعرضها البائعون.'),
+  },
+  {
+    id: 'substitutes',
+    course: 'firm-economics',
+    term: L('Substitutes', 'السلع البديلة'),
+    match: { en: ['substitutes'], ar: ['السلع البديلة', 'سلع بديلة'] },
+    def: L('Goods used instead of each other: when one gets dearer, demand for the other rises.', 'سلع يُستخدم بعضها بدل بعض: حين يغلو أحدها يرتفع الطلب على الآخر.'),
+  },
+  {
+    id: 'complements',
+    course: 'firm-economics',
+    term: L('Complements', 'السلع المكملة'),
+    match: { en: ['complements'], ar: ['السلع المكملة', 'سلع مكملة'] },
+    def: L('Goods used together: when one gets cheaper, demand for the other rises.', 'سلع تُستخدم معًا: حين يرخص أحدها يرتفع الطلب على الآخر.'),
+  },
+  {
+    id: 'normal-good',
+    course: 'firm-economics',
+    term: L('Normal good', 'السلعة العادية'),
+    match: { en: ['normal good'], ar: ['السلعة العادية'] },
+    def: L('A good people buy more of when their income rises.', 'سلعة يشتري الناس منها أكثر حين ترتفع دخولهم.'),
+  },
+  {
+    id: 'inferior-good',
+    course: 'firm-economics',
+    term: L('Inferior good', 'السلعة الدنيا'),
+    match: { en: ['inferior good'], ar: ['السلعة الدنيا'] },
+    def: L('A good people buy less of when their income rises.', 'سلعة يشتري الناس منها أقل حين ترتفع دخولهم.'),
+  },
+  {
+    id: 'price-floor',
+    course: 'firm-economics',
+    term: L('Price floor', 'الحد الأدنى للسعر'),
+    match: { en: ['price floors', 'price floor'], ar: ['الحد الأدنى للسعر', 'حد أدنى للسعر'] },
+    def: L('A legal minimum price; set above the market price, it creates a surplus.', 'سعر أدنى بالقانون؛ إذا وُضع فوق سعر السوق يخلق فائضًا.'),
+  },
+  {
+    id: 'excise-tax',
+    course: 'firm-economics',
+    term: L('Excise tax', 'الضريبة الانتقائية'),
+    match: { en: ['excise taxes', 'excise tax'], ar: ['الضرائب الانتقائية', 'الضريبة الانتقائية', 'ضرائب انتقائية'] },
+    def: L('A tax on one particular good, per unit or as a percentage, such as on fuel or tobacco.', 'ضريبة على سلعة بعينها، لكل وحدة أو كنسبة من السعر، مثل الضريبة على الوقود أو التبغ.'),
+  },
+  {
+    id: 'tax-incidence',
+    course: 'firm-economics',
+    term: L('Tax incidence', 'عبء الضريبة'),
+    match: { en: ['tax incidence'], ar: ['عبء الضريبة'] },
+    def: L('Who really bears a tax: the side that responds less to the price pays more, whoever the law charges.', 'من يتحمل الضريبة فعلًا: الطرف الأقل استجابة للسعر يدفع أكثر، أيًّا كان من يفرضها عليه القانون.'),
+  },
+  {
+    id: 'production-function',
+    course: 'firm-economics',
+    term: L('Production function', 'دالة الإنتاج'),
+    match: { en: ['production function'], ar: ['دالة الإنتاج', 'دالة إنتاجها'] },
+    def: L('The most output a firm can make from each combination of inputs, with the know-how it has.', 'أقصى ناتج تستطيع المنشأة صنعه من كل مزيج من المدخلات، بالمعرفة التي تملكها.'),
+  },
+  {
+    id: 'short-run',
+    course: 'firm-economics',
+    term: L('Short run', 'المدى القصير'),
+    match: { en: ['short run'], ar: ['المدى القصير'] },
+    def: L('A period in which at least one input, such as a building or a lease, cannot be changed.', 'فترة لا يمكن فيها تغيير مُدخل واحد على الأقل، مثل مبنى أو عقد إيجار.'),
+  },
+  {
+    id: 'long-run',
+    course: 'firm-economics',
+    term: L('Long run', 'المدى الطويل'),
+    match: { en: ['long run'], ar: ['المدى الطويل'] },
+    def: L('A period long enough for a firm to change every input, including its buildings and leases.', 'فترة طويلة بما يكفي لتغير المنشأة كل مدخلاتها، بما فيها المباني وعقود الإيجار.'),
+  },
+  {
+    id: 'perfect-competition',
+    course: 'firm-economics',
+    term: L('Perfect competition', 'المنافسة الكاملة'),
+    match: { en: ['perfect competition'], ar: ['المنافسة الكاملة', 'منافسة كاملة'] },
+    def: L('Many firms selling the same product, none able to move the price.', 'منشآت كثيرة تبيع المنتج نفسه، ولا تستطيع أي منها تحريك السعر.'),
+  },
+  {
+    id: 'marginal-product',
+    course: 'firm-economics',
+    term: L('Marginal product', 'الناتج الحدي'),
+    match: { en: ['marginal product'], ar: ['الناتج الحدي'] },
+    def: L('The extra output from one more unit of an input, such as one more worker.', 'الناتج الإضافي من وحدة إضافية من مُدخل ما، مثل عامل إضافي.'),
+  },
+  {
+    id: 'diminishing-returns',
+    course: 'firm-economics',
+    term: L('Diminishing marginal returns', 'تناقص الغلة الحدية'),
+    match: { en: ['diminishing marginal returns', 'diminishing returns'], ar: ['تناقص الغلة الحدية', 'تناقص الغلة'] },
+    def: L('Adding more of one input to a fixed one eventually adds less and less output.', 'إضافة المزيد من مُدخل إلى مُدخل ثابت تضيف في النهاية ناتجًا أقل فأقل.'),
+  },
+  {
+    id: 'average-fixed-cost',
+    course: 'firm-economics',
+    term: L('Average fixed cost', 'متوسط التكلفة الثابتة'),
+    match: { en: ['average fixed cost'], ar: ['متوسط التكلفة الثابتة'] },
+    def: L('Fixed cost divided by the number of units; it falls as output grows.', 'التكلفة الثابتة مقسومة على عدد الوحدات؛ وينخفض كلما زاد الإنتاج.'),
+  },
+  {
+    id: 'average-variable-cost',
+    course: 'firm-economics',
+    term: L('Average variable cost', 'متوسط التكلفة المتغيرة'),
+    match: { en: ['average variable cost'], ar: ['متوسط التكلفة المتغيرة', 'متوسط لتكلفتها المتغيرة'] },
+    def: L('Variable cost divided by the number of units; its lowest point is the shutdown price.', 'التكلفة المتغيرة مقسومة على عدد الوحدات؛ وأدنى نقطة فيه هي سعر الإغلاق.'),
+  },
+  {
+    id: 'average-total-cost',
+    course: 'firm-economics',
+    term: L('Average total cost', 'متوسط التكلفة الكلية'),
+    match: { en: ['average total cost'], ar: ['متوسط التكلفة الكلية', 'متوسط لتكلفتها الكلية'] },
+    def: L('Total cost divided by the number of units; its lowest point is the break-even price.', 'التكلفة الكلية مقسومة على عدد الوحدات؛ وأدنى نقطة فيه هي سعر التعادل.'),
+  },
+  {
+    id: 'marginal-revenue',
+    course: 'firm-economics',
+    term: L('Marginal revenue', 'الإيراد الحدي'),
+    match: { en: ['marginal revenue'], ar: ['الإيراد الحدي'] },
+    def: L('The extra revenue from selling one more unit; for a price taker it equals the price.', 'الإيراد الإضافي من بيع وحدة إضافية؛ وللآخذ للسعر يساوي السعر.'),
+  },
+  {
+    id: 'break-even-price',
+    course: 'firm-economics',
+    term: L('Break-even price', 'سعر التعادل'),
+    match: { en: ['break-even price', 'break-even point'], ar: ['سعر التعادل', 'نقطة التعادل'] },
+    def: L('The lowest average total cost: at that price profit is zero, and below it the firm makes a loss.', 'أدنى متوسط للتكلفة الكلية: عند هذا السعر يكون الربح صفرًا، وتحته تخسر المنشأة.'),
+  },
+  {
+    id: 'shutdown-price',
+    course: 'firm-economics',
+    term: L('Shutdown price', 'سعر الإغلاق'),
+    match: { en: ['shutdown price', 'shutdown point'], ar: ['سعر الإغلاق', 'نقطة الإغلاق'] },
+    def: L('The lowest average variable cost: below it, producing loses more than closing for now.', 'أدنى متوسط للتكلفة المتغيرة: تحته يخسر الإنتاج أكثر من الإغلاق المؤقت.'),
+  },
   // Economics for Decision Makers
   {
     id: 'exogenous',
@@ -236,9 +417,9 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'price-taker',
-    course: 'economics',
+    course: ['economics', 'firm-economics'],
     term: L('Price taker', 'آخذ للسعر'),
-    match: { en: ['price taker'], ar: ['آخذًا للسعر', 'آخذ للسعر'] },
+    match: { en: ['price takers', 'price taker'], ar: ['آخذًا للسعر', 'آخذ للسعر', 'آخذة للسعر'] },
     def: L('A firm too small to set the price, so it accepts the market price as it is.', 'منشأة أصغر من أن تحدد السعر، فتقبل سعر السوق كما هو.'),
   },
   {
@@ -264,7 +445,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'elasticity',
-    course: 'economics',
+    course: ['economics', 'firm-economics'],
     term: L('Elasticity', 'المرونة'),
     match: { en: ['elasticity'], ar: ['المرونة', 'مرونة'] },
     def: L('How much a quantity changes, in percent, when the price changes by 1%.', 'كم تتغير الكمية، بالنسبة المئوية، حين يتغير السعر 1%.'),
@@ -341,14 +522,14 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'deadweight-loss',
-    course: 'economics',
+    course: ['economics', 'firm-economics'],
     term: L('Deadweight loss', 'الخسارة الصافية'),
     match: { en: ['deadweight loss'], ar: ['الخسارة الصافية'] },
     def: L('The value of deals that no longer happen because of a tax or a cap; nobody gets it.', 'قيمة الصفقات التي لم تعد تحدث بسبب ضريبة أو سقف؛ لا يحصل عليها أحد.'),
   },
   {
     id: 'price-ceiling',
-    course: 'economics',
+    course: ['economics', 'firm-economics'],
     term: L('Price ceiling', 'سقف السعر'),
     match: { en: ['price ceiling', 'price ceilings'], ar: ['سقف السعر', 'سقوف الأسعار'] },
     def: L('A legal maximum price; set below the market price, it creates a shortage.', 'سعر أقصى بالقانون؛ إذا وُضع تحت سعر السوق يخلق نقصًا.'),
@@ -362,14 +543,14 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'fixed-cost',
-    course: 'economics',
+    course: ['economics', 'firm-economics'],
     term: L('Fixed cost', 'التكلفة الثابتة'),
     match: { en: ['fixed cost', 'fixed costs'], ar: ['التكلفة الثابتة', 'التكاليف الثابتة'] },
     def: L('A cost that does not change with output in the short run, such as rent.', 'تكلفة لا تتغير مع الإنتاج على المدى القصير، مثل الإيجار.'),
   },
   {
     id: 'variable-cost',
-    course: 'economics',
+    course: ['economics', 'firm-economics'],
     term: L('Variable cost', 'التكلفة المتغيرة'),
     match: { en: ['variable cost', 'variable costs'], ar: ['التكلفة المتغيرة', 'التكاليف المتغيرة'] },
     def: L('A cost that rises the more you produce, such as fuel or materials.', 'تكلفة تزيد كلما أنتجت أكثر، مثل الوقود أو المواد.'),
@@ -383,28 +564,28 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'average-cost',
-    course: 'economics',
+    course: ['economics', 'firm-economics'],
     term: L('Average cost', 'التكلفة المتوسطة'),
     match: { en: ['average cost'], ar: ['التكلفة المتوسطة'] },
     def: L('Total cost divided by the number of units.', 'إجمالي التكاليف مقسومًا على عدد الوحدات.'),
   },
   {
     id: 'marginal-cost',
-    course: 'economics',
+    course: ['economics', 'firm-economics'],
     term: L('Marginal cost', 'التكلفة الحدية'),
     match: { en: ['marginal cost'], ar: ['التكلفة الحدية'] },
     def: L('The cost of making one more unit.', 'تكلفة إنتاج وحدة إضافية واحدة.'),
   },
   {
     id: 'opportunity-cost',
-    course: 'economics',
+    course: ['economics', 'firm-economics'],
     term: L('Opportunity cost', 'تكلفة الفرصة البديلة'),
     match: { en: ['opportunity cost'], ar: ['تكلفة الفرصة البديلة'] },
     def: L('The value of the best option you gave up.', 'قيمة أفضل خيار تخليت عنه.'),
   },
   {
     id: 'shutdown-rule',
-    course: 'economics',
+    course: ['economics', 'firm-economics'],
     term: L('Shutdown rule', 'قاعدة الإغلاق'),
     match: { en: ['shutdown rule'], ar: ['قاعدة الإغلاق'] },
     def: L('Short run: keep going while revenue covers variable costs. Long run: it must cover total costs.', 'على المدى القصير: استمر ما دام الإيراد يغطي التكاليف المتغيرة. وعلى المدى الطويل: يجب أن يغطي التكاليف الكلية.'),

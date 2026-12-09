@@ -6,7 +6,7 @@ import { useParams, useSearchParams } from 'react-router-dom'
 import type { Book } from '../content/book'
 import { BOOKS } from '../content/bookLoaders'
 import { getCourse } from '../content/courses'
-import { GLOSSARY } from '../content/glossary'
+import { GLOSSARY, termInCourse } from '../content/glossary'
 import { useLocalized } from '../content/useLocalized'
 import { L } from '../content/helpers'
 import { pinLanguage } from '../i18n'
@@ -56,7 +56,7 @@ function BookView({ book }: { book: Book }) {
       live = false
     }
   }, [])
-  const terms = GLOSSARY.filter((x) => !x.course || x.course === book.courseId).sort((a, b) => t(a.term).localeCompare(t(b.term)))
+  const terms = GLOSSARY.filter((x) => termInCourse(x, book.courseId)).sort((a, b) => t(a.term).localeCompare(t(b.term)))
 
   return (
     <div className={styles.book} data-theme="light" data-ready={ready || undefined}>
