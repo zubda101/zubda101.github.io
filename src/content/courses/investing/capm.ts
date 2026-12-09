@@ -1,0 +1,234 @@
+// Original course content. Companies are fictional and every figure is an illustration, not a recommendation.
+// Portfolio science, unit 13: the capital asset pricing model and factor models. Noor (نور) and Karim (كريم) ask
+// what the best risky portfolio is if everyone uses the same maths, and which risks earn a reward.
+import type { Module } from '../../types'
+import { L, cover, diagram, exercise, formula, html, keyIdea, mcq, myth, predict, section, table, takeaways } from '../../helpers'
+
+const W = 'capm'
+const P = 'invcm'
+
+const questions = [
+  mcq(P, W, 1, 'market',
+    L('In the CAPM, the market portfolio holds…', 'في نموذج CAPM، تملك محفظة السوق…'),
+    [L('Every risky asset, in proportion to its market value', 'كل أصل خطر، بنسبة قيمته السوقية'), L('Equal amounts of every share', 'مبالغ متساوية من كل سهم'), L('Only the safest shares', 'الأسهم الأكثر أمانًا فقط')], 0,
+    L('A company worth 5% of the whole market makes up 5% of the market portfolio. That is what a broad index fund weighted by value holds.', 'الشركة التي تساوي 5% من السوق كله تشكّل 5% من محفظة السوق. وهذا ما يملكه صندوق مؤشر واسع مرجّح بالقيمة.')),
+  mcq(P, W, 2, 'market',
+    L('Why does the CAPM support low-cost passive investing?', 'لماذا يدعم نموذج CAPM الاستثمار السلبي منخفض التكلفة؟'),
+    [L('Everyone’s best risky portfolio turns out to be the whole market', 'لأن أفضل محفظة خطرة للجميع تبيّن أنها السوق كله'), L('Index funds are guaranteed to rise', 'لأن صناديق المؤشرات مضمونة الارتفاع'), L('Active funds are banned', 'لأن الصناديق النشطة محظورة')], 0,
+    L('If the market is the optimal risky portfolio, holding it cheaply and adding safety to taste is hard to beat.', 'إن كان السوق هو المحفظة الخطرة المثلى، فامتلاكه بتكلفة منخفضة وإضافة الأمان حسب الرغبة يصعب التفوق عليه.')),
+  mcq(P, W, 3, 'market',
+    L('The market is expected to return 7% and the safe rate is 2%. The market risk premium is…', 'العائد المتوقع للسوق 7% والمعدل الآمن 2%. علاوة مخاطرة السوق…'),
+    [L('5%', '5%'), L('7%', '7%'), L('9%', '9%')], 0,
+    L('It is the extra return expected from the whole market over the safe rate: 7% − 2% = 5%.', 'إنها العائد الإضافي المتوقع من السوق كله فوق المعدل الآمن: 7% − 2% = 5%.')),
+  mcq(P, W, 4, 'beta',
+    L('A share has a beta of 1.2. When the market rises 10%, the share tends to…', 'سهم له بيتا قدرها 1.2. حين يرتفع السوق 10%، يميل السهم إلى…'),
+    [L('Rise about 12%', 'الارتفاع نحو 12%'), L('Rise about 10%', 'الارتفاع نحو 10%'), L('Fall about 12%', 'الهبوط نحو 12%')], 0,
+    L('Beta measures how strongly a share moves with the market: 1.2 × 10% = 12%. It falls more than the market too.', 'بيتا تقيس قوة تحرك السهم مع السوق: 1.2 × 10% = 12%. وهو يهبط أكثر من السوق أيضًا.')),
+  mcq(P, W, 5, 'beta',
+    L('The safe rate is 2%, the market risk premium is 6% and a share’s beta is 1.5. What return does the CAPM expect?', 'المعدل الآمن 2%، وعلاوة مخاطرة السوق 6%، وبيتا السهم 1.5. ما العائد الذي يتوقعه نموذج CAPM؟'),
+    [L('11%', '11%'), L('9%', '9%'), L('8%', '8%')], 0,
+    L('E(r) = rf + β × premium = 2% + 1.5 × 6% = 2% + 9% = 11%.', 'E(r) = rf + β × العلاوة = 2% + 1.5 × 6% = 2% + 9% = 11%.')),
+  mcq(P, W, 6, 'beta',
+    L('In the CAPM, which kind of risk earns a higher expected return?', 'في نموذج CAPM، أي نوع من المخاطرة يكسب عائدًا متوقعًا أعلى؟'),
+    [L('Only systematic risk, measured by beta', 'المخاطرة المنتظمة وحدها، مقيسة ببيتا'), L('Any volatility at all', 'أي تقلب كان'), L('Only firm-specific risk', 'المخاطرة الخاصة بالشركة وحدها')], 0,
+    L('Firm-specific risk disappears in a diversified portfolio, so it earns nothing. A volatile share with a low beta is expected to earn little.', 'المخاطرة الخاصة بالشركة تختفي في محفظة متنوعة، فلا تكسب شيئًا. والسهم المتقلب ذو البيتا المنخفضة يُتوقع أن يكسب قليلًا.')),
+  mcq(P, W, 7, 'factors',
+    L('The Fama–French three-factor model explains returns with…', 'يفسّر نموذج فاما وفرنش ثلاثي العوامل العوائد بـ…'),
+    [L('The market, size and value', 'السوق والحجم والقيمة'), L('Interest rates, oil and gold', 'أسعار الفائدة والنفط والذهب'), L('Beta alone', 'بيتا وحدها')], 0,
+    L('It adds two factors to the market: small companies minus big ones (SMB), and cheap companies minus expensive ones by book-to-market (HML).', 'يضيف عاملين إلى السوق: الشركات الصغيرة ناقص الكبيرة (SMB)، والشركات الرخيصة ناقص الغالية حسب القيمة الدفترية إلى السوقية (HML).')),
+  mcq(P, W, 8, 'factors',
+    L('In factor models, “value” (HML) compares…', 'في نماذج العوامل، يقارن عامل «القيمة» (HML) بين…'),
+    [L('Companies cheap relative to their book value with expensive ones', 'شركات رخيصة نسبةً إلى قيمتها الدفترية وأخرى غالية'), L('Big companies with small ones', 'الشركات الكبيرة والصغيرة'), L('Shares with bonds', 'الأسهم والسندات')], 0,
+    L('HML is “high minus low” book-to-market: shares priced low against their accounts minus those priced high.', 'HML تعني «المرتفع ناقص المنخفض» في نسبة القيمة الدفترية إلى السوقية: أسهم منخفضة السعر قياسًا بحساباتها ناقص أسهم مرتفعة السعر.')),
+  mcq(P, W, 9, 'factors',
+    L('A fund beat the market, but it held mostly small, cheap companies. A factor model might show that…', 'تفوّق صندوق على السوق، لكنه كان يملك غالبًا شركات صغيرة ورخيصة. قد يُظهر نموذج العوامل أن…'),
+    [L('Much of its extra return came from size and value, not skill', 'كثيرًا من عائده الإضافي جاء من الحجم والقيمة لا من المهارة'), L('The manager is certainly a genius', 'المدير عبقري بلا شك'), L('The fund took no risk', 'الصندوق لم يتحمل أي مخاطرة')], 0,
+    L('Factor models separate returns that come from leaning into known factors from what is left over, the alpha, which may reflect skill.', 'نماذج العوامل تفصل العوائد الناتجة عن الميل إلى عوامل معروفة عن الباقي، أي ألفا، التي قد تعكس المهارة.')),
+]
+
+export const capm: Module = {
+  id: W,
+  courseId: 'investing',
+  order: 13,
+  cover: cover(
+    L('Portfolio science · Module 13', 'علم المحافظ · الوحدة 13'),
+    L('CAPM and factor models', 'نموذج تسعير الأصول الرأسمالية ونماذج العوامل'),
+    L('≈ 20 min', '≈ 20 دقيقة'),
+  ),
+  sections: [
+    section({
+      id: 'market-portfolio',
+      lessons: ['market-portfolio'],
+      label: L('Intro', 'مقدمة'),
+      nav: L('The market portfolio', 'محفظة السوق'),
+      title: L('If everyone did the maths', 'لو أجرى الجميع الحساب'),
+      standfirst: L('The capital asset pricing model, and why it favours holding the whole market.', 'نموذج تسعير الأصول الرأسمالية، ولماذا يفضّل امتلاك السوق كله.'),
+      time: L('6 min', '6 دقائق'),
+      blocks: [
+        html(L(
+          '<p>Karim has a thought experiment. “Suppose every investor used Noor’s method: the same forecasts, the same safe rate, each choosing the risky mix with the best Sharpe ratio. They would all pick the <strong>same risky portfolio</strong>.” Noor nods. “Then which portfolio would it have to be?”</p>',
+          '<p>لدى كريم تجربة ذهنية. «لنفترض أن كل مستثمر استخدم طريقة نور: التوقعات نفسها والمعدل الآمن نفسه، وكل منهم يختار المزيج الخطر ذا أفضل نسبة شارب. سيختارون جميعًا <strong>المحفظة الخطرة نفسها</strong>». تومئ نور: «فأي محفظة يجب أن تكون؟»</p>',
+        )),
+        predict(
+          L('If every investor held the same risky portfolio, what would it have to be?', 'لو امتلك كل المستثمرين المحفظة الخطرة نفسها، فماذا يجب أن تكون؟'),
+          [L('The whole market, each asset in proportion to its value', 'السوق كله، كل أصل بنسبة قيمته'), L('The ten safest shares', 'الأسهم العشرة الأكثر أمانًا'), L('Only fast-growing tech shares', 'أسهم التقنية سريعة النمو فقط')],
+          0,
+          L(
+            'The whole market. Every share must be owned by someone, so if everyone holds the same mix, that mix must contain every share in proportion to its market value.',
+            'السوق كله. كل سهم يجب أن يملكه أحد، فإن امتلك الجميع المزيج نفسه، وجب أن يضم كل سهم بنسبة قيمته السوقية.',
+          ),
+        ),
+        html(L(
+          '<p>This is the reasoning behind the <strong>capital asset pricing model (CAPM)</strong>. It starts from bold assumptions: investors care only about expected return and volatility, they all see the same numbers, and they can borrow and lend at one safe rate. Then the optimal risky portfolio is the <strong>market portfolio</strong>, and each investor simply chooses how much safety to mix with it.</p>',
+          '<p>هذا هو منطق <strong>نموذج تسعير الأصول الرأسمالية (CAPM)</strong>. يبدأ من افتراضات جريئة: المستثمرون لا يهتمون إلا بالعائد المتوقع والتقلب، ويرون جميعًا الأرقام نفسها، ويستطيعون الاقتراض والإقراض بمعدل آمن واحد. عندها تكون المحفظة الخطرة المثلى هي <strong>محفظة السوق</strong>، ويختار كل مستثمر ببساطة مقدار الأمان الذي يمزجه بها.</p>',
+        )),
+        diagram({
+          fig: L('Illustration', 'توضيح'),
+          title: L('A market of four companies', 'سوق من أربع شركات'),
+          src: '/diagrams/capm-weights.svg',
+          alt: L(
+            'Bar split in four: companies worth 500, 300, 150 and 50 make up 50%, 30%, 15% and 5% of the market portfolio.',
+            'شريط مقسوم إلى أربعة: شركات قيمتها 500 و300 و150 و50 تشكّل 50% و30% و15% و5% من محفظة السوق.',
+          ),
+          caption: L('Top: each company’s market value. Inside: its share of the market portfolio. Illustrative figures.', 'في الأعلى: القيمة السوقية لكل شركة. في الداخل: حصتها من محفظة السوق. أرقام توضيحية.'),
+        }),
+        html(L(
+          '<p>The conclusion is striking: a <strong>low-cost fund that tracks the whole market</strong> is efficient. Real life breaks the assumptions, but the evidence that most active funds trail their index after fees over long periods fits the idea. The reward for holding the market rather than the safe asset is the <strong>market risk premium</strong>.</p>',
+          '<p>الخلاصة لافتة: <strong>صندوق منخفض التكلفة يتتبع السوق كله</strong> صندوق كفء. الواقع يخرق الافتراضات، لكن الأدلة على أن معظم الصناديق النشطة تتخلف عن مؤشرها بعد الرسوم على المدى الطويل تتفق مع الفكرة. والمكافأة على امتلاك السوق بدل الأصل الآمن هي <strong>علاوة مخاطرة السوق</strong>.</p>',
+        )),
+        formula('Market risk premium = E(rm) − rf', L(
+          'E(rm) is the expected return of the market and rf the safe rate. Example: 8% − 3% = 5%.',
+          'حيث E(rm) العائد المتوقع للسوق وrf المعدل الآمن. مثال: 8% − 3% = 5%.',
+        )),
+        keyIdea(L(
+          '<p>In the CAPM everyone holds the <strong>market portfolio</strong>: owning the whole market cheaply is efficient, and its reward is the market risk premium.</p>',
+          '<p>في نموذج CAPM يملك الجميع <strong>محفظة السوق</strong>: امتلاك السوق كله بتكلفة منخفضة كفء، ومكافأته علاوة مخاطرة السوق.</p>',
+        )),
+        exercise('invcm-q001'),
+        exercise('invcm-q002'),
+        exercise('invcm-q003'),
+      ],
+    }),
+    section({
+      id: 'beta',
+      lessons: ['beta'],
+      label: L('Part 1', 'الجزء ١'),
+      nav: L('Beta and expected return', 'بيتا والعائد المتوقع'),
+      title: L('Beta: the only risk that pays', 'بيتا: المخاطرة الوحيدة التي تدفع'),
+      standfirst: L('A calm water company and a jumpy tech firm, priced by one line.', 'شركة مياه هادئة وشركة تقنية متقلبة، يسعّرهما خط واحد.'),
+      time: L('6 min', '6 دقائق'),
+      blocks: [
+        html(L(
+          '<p>Noor compares <strong>Oasis Water (fictional)</strong> and <strong>Desert Tech (fictional)</strong>. When the market moves 10%, Oasis Water tends to move about 5%, and Desert Tech about <strong>15%</strong>. The safe rate is <strong>3%</strong>, and investors expect the market to pay <strong>5%</strong> more than that.</p>',
+          '<p>تقارن نور بين <strong>أوايسس ووتر (خيالية)</strong> و<strong>ديزرت تك (خيالية)</strong>. حين يتحرك السوق 10%، تميل أوايسس ووتر إلى التحرك نحو 5%، وديزرت تك نحو <strong>15%</strong>. المعدل الآمن <strong>3%</strong>، ويتوقع المستثمرون أن يدفع السوق <strong>5%</strong> أكثر منه.</p>',
+        )),
+        predict(
+          L('What return should Desert Tech be expected to offer?', 'ما العائد الذي ينبغي أن يُتوقع من ديزرت تك؟'),
+          [L('8%', '8%'), L('10.5%', '10.5%'), L('15%', '15%')],
+          1,
+          L(
+            '10.5%: the safe 3% plus 1.5 times the market’s 5% premium. It carries one and a half times the market’s risk, so it must pay one and a half times the premium. (Illustrative figures.)',
+            '10.5%: الـ3% الآمنة زائد 1.5 ضعف علاوة السوق البالغة 5%. إنها تحمل مخاطرة السوق مرة ونصفًا، فعليها أن تدفع العلاوة مرة ونصفًا. (أرقام توضيحية.)',
+          ),
+        ),
+        html(L(
+          '<p>In the CAPM, only systematic risk is rewarded, and it is measured by <strong>beta</strong>: how strongly a share tends to move with the market. The market itself has a beta of 1. A beta of 0.5 means half the market’s swings; 1.5 means swings 50% bigger. A share’s own ups and downs do not count, because diversification removes them.</p>',
+          '<p>في نموذج CAPM، لا تُكافأ إلا المخاطرة المنتظمة، وتُقاس بـ<strong>بيتا</strong>: مدى قوة تحرك السهم مع السوق. بيتا السوق نفسه 1. بيتا 0.5 تعني نصف تأرجحات السوق؛ و1.5 تعني تأرجحات أكبر بنسبة 50%. أما صعود السهم وهبوطه الخاصان به فلا يُحسبان، لأن التنويع يزيلهما.</p>',
+        )),
+        formula('E(r) = rf + β × (E(rm) − rf)', L(
+          'The security market line. Oasis Water, β = 0.5: 3% + 0.5 × 5% = 5.5%. Desert Tech, β = 1.5: 3% + 1.5 × 5% = 10.5%.',
+          'خط سوق الأوراق المالية. أوايسس ووتر، β = 0.5: ‏3% + 0.5 × 5% = 5.5%. ديزرت تك، β = 1.5: ‏3% + 1.5 × 5% = 10.5%.',
+        )),
+        html(L(
+          '<p>A share expected to beat its line has a positive <strong>alpha</strong>; one below it, a negative alpha. In theory buyers rush into positive-alpha shares, their price rises and the alpha disappears. In practice beta explains less than the model hopes: low-beta shares have often done better, and high-beta shares worse, than the line predicts.</p>',
+          '<p>السهم الذي يُتوقع أن يتجاوز خطه له <strong>ألفا</strong> موجبة؛ والذي يقع تحته له ألفا سالبة. نظريًا، يندفع المشترون إلى أسهم الألفا الموجبة، فيرتفع سعرها وتختفي الألفا. وعمليًا، تفسّر بيتا أقل مما يأمله النموذج: كثيرًا ما أدت الأسهم منخفضة البيتا أفضل، والأسهم مرتفعة البيتا أسوأ، مما يتوقعه الخط.</p>',
+        )),
+        diagram({
+          fig: L('Illustration', 'توضيح'),
+          title: L('The security market line', 'خط سوق الأوراق المالية'),
+          src: '/diagrams/capm-sml.svg',
+          alt: L(
+            'Straight line of expected return against beta: beta 0 gives 3%, 0.5 gives 5.5%, 1 gives 8% and 1.5 gives 10.5%.',
+            'خط مستقيم للعائد المتوقع مقابل بيتا: بيتا 0 تعطي 3%، و0.5 تعطي 5.5%، و1 تعطي 8%، و1.5 تعطي 10.5%.',
+          ),
+          caption: L('Across: beta. Up: expected return. Green: the safe asset. Beta 1 is the market. Illustrative figures.', 'أفقيًا: بيتا. رأسيًا: العائد المتوقع. الأخضر: الأصل الآمن. بيتا 1 هي السوق. أرقام توضيحية.'),
+        }),
+        keyIdea(L(
+          '<p>In the CAPM a share’s expected return depends only on its <strong>beta</strong>: E(r) = rf + β × the market risk premium.</p>',
+          '<p>في نموذج CAPM يعتمد العائد المتوقع للسهم على <strong>بيتا</strong> وحدها: E(r) = rf + β × علاوة مخاطرة السوق.</p>',
+        )),
+        exercise('invcm-q004'),
+        exercise('invcm-q005'),
+        exercise('invcm-q006'),
+      ],
+    }),
+    section({
+      id: 'factors',
+      lessons: ['factors'],
+      label: L('Part 2', 'الجزء ٢'),
+      nav: L('Multi-factor models', 'نماذج العوامل المتعددة'),
+      title: L('More than one kind of risk', 'أكثر من نوع واحد من المخاطرة'),
+      standfirst: L('Size, value and the Fama–French three-factor model.', 'الحجم والقيمة ونموذج فاما وفرنش ثلاثي العوامل.'),
+      time: L('6 min', '6 دقائق'),
+      blocks: [
+        html(L(
+          '<p>Karim reads that, over long periods, <strong>small companies</strong> and <strong>cheap companies</strong>, priced low compared with the value in their accounts, have earned more than their betas predict. “So beta is not the whole story,” he says. Noor points out that the extra return may pay for risks of its own.</p>',
+          '<p>يقرأ كريم أن <strong>الشركات الصغيرة</strong> و<strong>الشركات الرخيصة</strong>، ذات الأسعار المنخفضة قياسًا بالقيمة في حساباتها، حققت على مدى طويل أكثر مما تتوقعه بيتا. يقول: «إذن بيتا ليست القصة كلها». وتشير نور إلى أن العائد الإضافي قد يكون ثمنًا لمخاطر خاصة به.</p>',
+        )),
+        myth(
+          L('Beta alone explains why some shares earn more than others.', 'بيتا وحدها تفسّر لماذا تكسب بعض الأسهم أكثر من غيرها.'),
+          false,
+          L(
+            'Beta explains part of it. Researchers found other common patterns, such as size and value, that help explain returns, which is why multi-factor models were built.',
+            'بيتا تفسّر جزءًا من ذلك. وجد الباحثون أنماطًا مشتركة أخرى، مثل الحجم والقيمة، تساعد في تفسير العوائد، ولهذا بُنيت نماذج العوامل المتعددة.',
+          ),
+        ),
+        html(L(
+          '<p><strong>Multi-factor models</strong> allow more than one source of systematic risk. Arbitrage pricing theory accepts several factors, such as surprises in growth, inflation or interest rates. The best known, the <strong>Fama–French three-factor model</strong> of 1993, adds two to the market: <strong>size</strong>, small companies minus big ones (SMB), and <strong>value</strong>, cheap companies minus expensive ones by book-to-market (HML).</p>',
+          '<p><strong>نماذج العوامل المتعددة</strong> تسمح بأكثر من مصدر واحد للمخاطرة المنتظمة. نظرية التسعير بالمراجحة تقبل عدة عوامل، مثل مفاجآت النمو أو التضخم أو أسعار الفائدة. وأشهرها، <strong>نموذج فاما وفرنش ثلاثي العوامل</strong> لعام 1993، يضيف عاملين إلى السوق: <strong>الحجم</strong>، الشركات الصغيرة ناقص الكبيرة (SMB)، و<strong>القيمة</strong>، الشركات الرخيصة ناقص الغالية حسب القيمة الدفترية إلى السوقية (HML).</p>',
+        )),
+        formula('E(r) − rf = β × market + s × SMB + h × HML', L(
+          'Each coefficient (β, s, h) measures how much a share or fund leans into that factor; market, SMB and HML are the factors’ premiums.',
+          'كل معامل (β وs وh) يقيس مدى ميل السهم أو الصندوق إلى ذلك العامل؛ والسوق وSMB وHML علاوات هذه العوامل.',
+        )),
+        table(
+          [L('Factor', 'العامل'), L('What it captures', 'ما يقيسه'), L('A possible reason', 'سبب محتمل')],
+          [
+            [L('Market', 'السوق'), L('The move of the whole market', 'حركة السوق كله'), L('The basic reward for market risk', 'المكافأة الأساسية على مخاطرة السوق')],
+            [L('Size (SMB)', 'الحجم (SMB)'), L('Small companies minus big ones', 'الشركات الصغيرة ناقص الكبيرة'), L('Small firms are riskier and harder to trade', 'الشركات الصغيرة أخطر وأصعب تداولًا')],
+            [L('Value (HML)', 'القيمة (HML)'), L('Cheap companies minus expensive ones', 'الشركات الرخيصة ناقص الغالية'), L('Cheap firms may be in distress, or investors overpay for glamour', 'قد تكون الشركات الرخيصة متعثرة، أو يبالغ المستثمرون في دفع ثمن البريق')],
+          ],
+        ),
+        html(L(
+          '<p>Investors use factor models to judge managers: did a fund beat the market through skill, or by holding small and cheap shares? They also build factor funds. But premiums come and go: value and size were weak for long stretches of recent decades, and newer models add more factors, such as profitability and momentum.</p>',
+          '<p>يستخدم المستثمرون نماذج العوامل للحكم على المديرين: هل تفوّق صندوق على السوق بالمهارة، أم بامتلاك أسهم صغيرة ورخيصة؟ ويبنون بها أيضًا صناديق العوامل. لكن العلاوات تأتي وتذهب: كان عاملا القيمة والحجم ضعيفين لفترات طويلة في العقود الأخيرة، وتضيف النماذج الأحدث عوامل أخرى، مثل الربحية والزخم.</p>',
+        )),
+        diagram({
+          fig: L('Illustration', 'توضيح'),
+          title: L('Three premiums, rough long-run averages', 'ثلاث علاوات، متوسطات تقريبية طويلة الأجل'),
+          src: '/diagrams/ff-factors.svg',
+          alt: L(
+            'Bar chart of average yearly premiums in percentage points: market 6, size 2 and value 3.',
+            'رسم بالأعمدة لمتوسط العلاوات السنوية بالنقاط المئوية: السوق 6، والحجم 2، والقيمة 3.',
+          ),
+          caption: L('1: market over safe bills. 2: size. 3: value. Rough, illustrative figures; they vary a lot by period and country.', '1: السوق فوق الأذونات الآمنة. 2: الحجم. 3: القيمة. أرقام تقريبية وتوضيحية؛ تختلف كثيرًا حسب الفترة والبلد.'),
+        }),
+        keyIdea(L(
+          '<p>Factor models add <strong>size and value</strong> to the market. The CAPM’s core lesson survives: extra expected return comes with risk you cannot diversify away.</p>',
+          '<p>نماذج العوامل تضيف <strong>الحجم والقيمة</strong> إلى السوق. ويبقى درس CAPM الجوهري: العائد المتوقع الإضافي يأتي مع مخاطرة لا يمكن إزالتها بالتنويع.</p>',
+        )),
+        exercise('invcm-q007'),
+        exercise('invcm-q008'),
+        exercise('invcm-q009'),
+        takeaways([
+          L('In the CAPM everyone holds the market portfolio, plus some safety', 'في نموذج CAPM يملك الجميع محفظة السوق، مع بعض الأمان'),
+          L('A low-cost fund tracking the whole market is efficient', 'الصندوق منخفض التكلفة الذي يتتبع السوق كله كفء'),
+          L('Expected return = safe rate + beta × market risk premium', 'العائد المتوقع = المعدل الآمن + بيتا × علاوة مخاطرة السوق'),
+          L('Alpha is return above the line; it tends not to last', 'ألفا هي العائد فوق الخط؛ ونادرًا ما تدوم'),
+          L('Fama–French adds size and value; factor premiums come and go', 'فاما وفرنش يضيفان الحجم والقيمة؛ وعلاوات العوامل تأتي وتذهب'),
+        ]),
+      ],
+    }),
+  ],
+  questions,
+}

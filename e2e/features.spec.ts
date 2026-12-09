@@ -93,7 +93,8 @@ test('installable and offline: the service worker keeps lessons available withou
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
   await context.setOffline(true)
   await page.goto('course/investing/basics/learn/compounding')
-  await expect(page.locator('main, [class*=card]').first()).toBeVisible()
+  // The lesson itself, not just the app shell (its scripts come from the precache)
+  await expect(page.getByText('Compounding: returns on your returns')).toBeVisible()
   await context.setOffline(false)
 })
 

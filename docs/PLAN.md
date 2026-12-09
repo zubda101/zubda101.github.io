@@ -3,7 +3,7 @@
 How the parts fit together: `docs/ARCHITECTURE.md`. The rules for every feature: `CLAUDE.md`.
 
 ## Where the app is (December 2026)
-Zubda (زبدة) offers four courses, **Investing Fundamentals** (six units, 39 lessons, EN + AR), **Digital Marketing**
+Zubda (زبدة) offers four courses, **Investing Fundamentals** (13 units, 61 lessons, EN + AR), **Digital Marketing**
 (six units, 31 longer reading lessons, EN + AR), **Economics for Decision Makers** (three units, 14 reading lessons,
 EN + AR, from the owner's book) and **Accounting Essentials** (four units, 17 reading lessons, EN + AR, following an
 introductory financial accounting syllabus), plus a play-money market
