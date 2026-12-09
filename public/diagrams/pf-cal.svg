@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 206" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- Capital allocation lines from a safe 3%: through Fund X (volatility 10%, expected 7%, blue, slope 0.40) and Fund Y (18%, 9%, rust, slope 0.33). Across: volatility. Up: expected return.
+       Numbers only: the title, caption and alt text are in the lesson, in the reader's language. -->
+  <line x1="40" y1="176" x2="308" y2="176" stroke="#D0E7E6" stroke-width="2"/>
+  <line x1="40" y1="20" x2="40" y2="176" stroke="#D0E7E6" stroke-width="2"/>
+  <line x1="40.0" y1="158" x2="283.75" y2="17.599999999999994" stroke="#4274D9" stroke-width="4" stroke-linecap="round"/>
+  <line x1="40.0" y1="158" x2="290.0" y2="38.0" stroke="#A8432B" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 0"/>
+  <circle cx="40.0" cy="158" r="6.5" fill="#2B7A58"/>
+  <text x="50.0" y="176" font-size="14" font-weight="700" fill="#2B7A58">3%</text>
+  <circle cx="165.0" cy="86" r="7" fill="#4274D9"/>
+  <text x="155.0" y="76" font-size="15" font-weight="700" fill="#4274D9" text-anchor="end">7%</text>
+  <circle cx="265.0" cy="50.0" r="7" fill="#A8432B"/>
+  <text x="275.0" y="74.0" font-size="15" font-weight="700" fill="#A8432B" text-anchor="middle">9%</text>
+  <text x="84.0" y="115.2" font-size="15" font-weight="700" fill="#4274D9" text-anchor="end">0.40</text>
+  <text x="190.0" y="112.0" font-size="15" font-weight="700" fill="#A8432B" text-anchor="start">0.33</text>
+  <text x="40.0" y="196" font-size="13" font-weight="600" fill="#5B678F" text-anchor="middle">0%</text>
+  <text x="102.5" y="196" font-size="13" font-weight="600" fill="#5B678F" text-anchor="middle">5%</text>
+  <text x="165.0" y="196" font-size="13" font-weight="600" fill="#5B678F" text-anchor="middle">10%</text>
+  <text x="227.5" y="196" font-size="13" font-weight="600" fill="#5B678F" text-anchor="middle">15%</text>
+  <text x="290.0" y="196" font-size="13" font-weight="600" fill="#5B678F" text-anchor="middle">20%</text>
+</svg>

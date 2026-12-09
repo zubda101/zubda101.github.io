@@ -44,6 +44,14 @@ export const investing: Course = {
         { id: 'trading', title: L('How markets and trading work', 'كيف تعمل الأسواق والتداول') },
       ],
     },
+    {
+      label: L('Portfolio science', 'علم المحافظ'),
+      items: [
+        { id: 'risk-return', title: L('Measuring risk and return', 'قياس المخاطرة والعائد') },
+        { id: 'portfolios', title: L('Building efficient portfolios', 'بناء محافظ كفؤة') },
+        { id: 'capm', title: L('CAPM and factor models', 'نموذج CAPM ونماذج العوامل') },
+      ],
+    },
   ],
   // Add a loader here (and a nav item above) when a module is written; items without one show "Soon".
   loaders: {
@@ -57,5 +65,8 @@ export const investing: Course = {
     'fixed-income': () => import('./fixed-income').then((m) => m.fixedIncome),
     'stocks-derivatives': () => import('./stocks-derivatives').then((m) => m.stocksDerivatives),
     trading: () => import('./trading').then((m) => m.trading),
+    'risk-return': () => import('./risk-return').then((m) => m.riskReturn),
+    portfolios: () => import('./portfolios').then((m) => m.portfolios),
+    capm: () => import('./capm').then((m) => m.capm),
   },
 }

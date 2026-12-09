@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- 1,000 over two years: steady +5% (green, 1,103), +30% then -20% (blue, 1,040), +50% then -50% (rust, 750). All three average +5% or 0% a year on paper.
+       Numbers only: the title, caption and alt text are in the lesson, in the reader's language. -->
+  <line x1="12" y1="176" x2="308" y2="176" stroke="#D0E7E6" stroke-width="2"/>
+  <polyline points="40.0,118.4 138.0,110.2 236.0,101.6" fill="none" stroke="#2B7A58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40.0" cy="118.4" r="5.5" fill="#2B7A58"/>
+  <circle cx="138.0" cy="110.2" r="5.5" fill="#2B7A58"/>
+  <circle cx="236.0" cy="101.6" r="5.5" fill="#2B7A58"/>
+  <text x="246.0" y="99.6" font-size="15" font-weight="700" fill="#2B7A58" text-anchor="start">1,103</text>
+  <polyline points="40.0,118.4 138.0,69.1 236.0,111.9" fill="none" stroke="#4274D9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40.0" cy="118.4" r="5.5" fill="#4274D9"/>
+  <circle cx="138.0" cy="69.1" r="5.5" fill="#4274D9"/>
+  <circle cx="236.0" cy="111.9" r="5.5" fill="#4274D9"/>
+  <text x="246.0" y="127.9" font-size="15" font-weight="700" fill="#4274D9" text-anchor="start">1,040</text>
+  <polyline points="40.0,118.4 138.0,36.2 236.0,159.6" fill="none" stroke="#A8432B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40.0" cy="118.4" r="5.5" fill="#A8432B"/>
+  <circle cx="138.0" cy="36.2" r="5.5" fill="#A8432B"/>
+  <circle cx="236.0" cy="159.6" r="5.5" fill="#A8432B"/>
+  <text x="246.0" y="164.6" font-size="15" font-weight="700" fill="#A8432B" text-anchor="start">750</text>
+  <text x="40.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">0</text>
+  <text x="138.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">1</text>
+  <text x="236.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">2</text>
+</svg>
