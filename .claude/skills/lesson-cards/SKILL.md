@@ -43,11 +43,15 @@ Learners read one step per screen on a phone, so every step must be worth a scre
    None is scored or pays (rules in `src/domain/activities.ts`, UI `Activity.tsx`). On a first run the lesson's Next
    waits until the activity is answered. An activity fills its own card, and shares it with a lone paragraph just
    before it (put the hook paragraph right before the guess). One activity per card.
-3. **Punchy writing**: short sentences, one surprising number per lesson, everyday examples (rent, salary, coffee,
-   a wedding, family savings). Figures are marked illustrative.
-4. **A picture in every lesson** (`diagram()`).
-5. Lesson ids and question ids never change; new questions get new ids at the end.
-6. Share slides: a myth becomes a box with its reason and a sort a table of its buckets; a guess and a choice are left
+3. **One real case** where it helps: `box('example', L('In real life', 'من الواقع'), …)`, a named, dated event from
+   public facts (a crash, a collapse, a study), with its numbers checked against a source; never a product to buy. The
+   characters stay fictional, and so do Nile Foods and Desert Tech. Keep a box to about 55 words: the guide beside it
+   narrows the text, and at 320px a longer box runs past the screen (a long case reads better as a paragraph).
+4. **Punchy writing**: short sentences, one surprising number per lesson, everyday examples (rent, salary, coffee,
+   a wedding, family savings). Story figures are marked illustrative.
+5. **A picture in every lesson** (`diagram()`).
+6. Lesson ids and question ids never change; new questions get new ids at the end.
+7. Share slides: a myth becomes a box with its reason and a sort a table of its buckets; a guess and a choice are left
    out (`stillBlock` in `src/domain/share.ts`).
 
 ## Typography (one size and face on every step)
