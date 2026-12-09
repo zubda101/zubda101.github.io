@@ -88,7 +88,7 @@ describe('carousel-engine markdown', () => {
     // every slide has a picture, and each picture is listed for copying
     for (const s of slidesOf(markdown)) expect(s).toMatch(/\nimage: assets\/\S+/)
     expect(assets).toContainEqual({ from: 'diagrams/inflation.svg', to: 'inflation.svg' })
-    expect(assets).toContainEqual({ from: 'guides/sara-point.png', to: 'sara-point.png' })
+    expect(assets).toContainEqual({ from: 'guides/sara-point.webp', to: 'sara-point.webp' })
     // plain text only, and prices are not cut at their decimal point
     expect(markdown).not.toMatch(/<(?!!-- slide)/)
     expect(markdown).toContain('2.00 today')

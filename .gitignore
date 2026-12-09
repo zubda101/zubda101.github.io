@@ -34,3 +34,9 @@ playwright-report/
 
 # Social exports (scripts/social/export-post.mjs)
 social/out/
+
+# Design spec (12.8 MB HTML): kept outside the repo in ../Courses-design/
+design/
+
+# Output of a script given an unset directory (e.g. `${undefined}/n/error-en.png`)
+/undefined/

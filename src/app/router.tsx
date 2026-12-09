@@ -19,7 +19,7 @@ const page = <K extends string>(load: () => Promise<Record<K, ComponentType>>, n
 export const router = createBrowserRouter(
   [
     {
-      // The mobile app (designs in design/): onboarding, the two tabs (Learn, Me), and full-screen lessons (the simulator lives in the practice lessons).
+      // The mobile app (designs in ../Courses-design/, outside the repo): onboarding, the two tabs (Learn, Me), and full-screen lessons (the simulator lives in the practice lessons).
       path: '/',
       element: <AppFrame />,
       errorElement: <RouteError />,

@@ -5,8 +5,8 @@ import { GUIDE_RATIO } from './guideSizes'
 
 export type { GuidePose }
 
-/** The learner's guide, Saud or Sara (`currentGuide`, random per session): `public/guides/<guide>-<pose>.webp`, made from
- *  the PNG originals by scripts/make-guides.mjs. Its width is known in advance (GUIDE_RATIO), so nothing moves as it loads.
+/** The learner's guide, Saud or Sara (`currentGuide`, random per session): `public/guides/<guide>-<pose>.webp` (the
+ *  originals, 640px tall; scripts/make-guides.mjs turns a new PNG into one). Its width is known in advance (GUIDE_RATIO), so nothing moves as it loads.
  *  Decorative (the words beside it carry the meaning). Faces the other way in RTL so the guide keeps pointing into the
  *  screen; pass `flip` to override. */
 export function Guide({

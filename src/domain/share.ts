@@ -156,7 +156,7 @@ export function carouselPost(slides: Slide[], meta: CarouselMeta): CarouselPost 
   const t = (l: Localized | undefined) => (l ? (meta.lang === 'ar' ? (l.ar ?? l.en) : l.en) : '')
   const assets = new Map<string, string>()
   const guide = (pose: GuidePose) => {
-    const name = `${meta.guide}-${pose}.png`
+    const name = `${meta.guide}-${pose}.webp`
     assets.set(`guides/${name}`, name)
     return `assets/${name}`
   }

@@ -8,7 +8,7 @@ simulator that runs on the real clock (one real week = one simulated year). Ligh
 offline. Optional accounts (Supabase) sync everything; without them the app is complete for guests.
 
 ### Built
-- **The garden design** (`design/`): Welcome, Language, Daily goal; Learn (Up next, the path of units and lessons); card
+- **The garden design** (`../Courses-design/`, outside the repo): Welcome, Language, Daily goal; Learn (Up next, the path of units and lessons); card
   lessons with quick checks; Lesson complete; Me; Settings; certificates; the courses page.
 - **Lessons as a story**: every unit follows two fictional characters, Noor and Karim. Each lesson opens on a hook with
   something to do (a guess, a "what would you do?", a sort, or a myth or fact), has a picture, and ends with a key idea

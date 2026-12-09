@@ -39,7 +39,6 @@ The build uses base path `/<repo-name>/` (currently `/Courses/`, taken from `GIT
 ```
 src/                 the app (content in src/content/courses/)
 solutions/           practice solutions by language (not part of the build)
-legacy/              old backend files kept for reference
 docs/PLAN.md         roadmap and improvement ideas
 docs/content-sources original Arabic README the first modules came from
 ```

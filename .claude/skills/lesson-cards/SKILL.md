@@ -76,8 +76,8 @@ session (`?guide=saud|sara` pins one). Every pose exists for both. The app name 
 | `streak` | the streak card on Lesson complete |
 
 New poses: one transparent PNG per guide, 640px tall, facing right (the app mirrors the guide in Arabic):
-`public/guides/saud-<pose>.png` and `public/guides/sara-<pose>.png`, and the name added to `GuidePose`
-(`src/domain/guide.ts`).
+`public/guides/saud-<pose>.png` and `public/guides/sara-<pose>.png`, then `node scripts/make-guides.mjs` (turns them
+into WebPs, deletes the PNGs, updates `guideSizes.ts`), and the name added to `GuidePose` (`src/domain/guide.ts`).
 
 ## Checklist
 
