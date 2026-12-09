@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- One yearly payment of 15,645 on a 200,000 loan at 6% over 25 years, split into interest (sky, top) and loan paid off (indigo, bottom), in years 1, 10, 20 and 25.
+       Numbers only: the title, caption and alt text are in the lesson, in the reader's language. -->
+  <line x1="12" y1="176" x2="308" y2="176" stroke="#D0E7E6" stroke-width="2"/>
+  <rect x="31.0" y="140.6" width="54" height="35.4" fill="#293681"/>
+  <rect x="31.0" y="24.0" width="54" height="116.6" fill="#95CCDD"/>
+  <text x="58.0" y="87.3" font-size="13" font-weight="700" fill="#293681" text-anchor="middle">12,000</text>
+  <text x="58.0" y="163.3" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3,645</text>
+  <text x="58.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">1</text>
+  <rect x="99.0" y="116.2" width="54" height="59.8" fill="#293681"/>
+  <rect x="99.0" y="24.0" width="54" height="92.2" fill="#95CCDD"/>
+  <text x="126.0" y="75.1" font-size="13" font-weight="700" fill="#293681" text-anchor="middle">9,487</text>
+  <text x="126.0" y="151.1" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">6,159</text>
+  <text x="126.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">10</text>
+  <rect x="167.0" y="68.8" width="54" height="107.2" fill="#293681"/>
+  <rect x="167.0" y="24.0" width="54" height="44.8" fill="#95CCDD"/>
+  <text x="194.0" y="51.4" font-size="13" font-weight="700" fill="#293681" text-anchor="middle">4,616</text>
+  <text x="194.0" y="127.4" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">11,029</text>
+  <text x="194.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">20</text>
+  <rect x="235.0" y="32.6" width="54" height="143.4" fill="#293681"/>
+  <rect x="235.0" y="24.0" width="54" height="8.6" fill="#95CCDD"/>
+  <text x="262.0" y="18.0" font-size="13" font-weight="700" fill="#293681" text-anchor="middle">886</text>
+  <text x="262.0" y="109.3" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">14,760</text>
+  <text x="262.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">25</text>
+</svg>

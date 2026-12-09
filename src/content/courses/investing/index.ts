@@ -35,6 +35,12 @@ export const investing: Course = {
         { id: 'plan', title: L('Building your investment plan', 'بناء خطتك الاستثمارية') },
       ],
     },
+    {
+      label: L('Markets and assets', 'الأسواق والأصول'),
+      items: [
+        { id: 'time-value', title: L('The time value of money', 'القيمة الزمنية للنقود') },
+      ],
+    },
   ],
   // Add a loader here (and a nav item above) when a module is written; items without one show "Soon".
   loaders: {
@@ -44,5 +50,6 @@ export const investing: Course = {
     valuation: () => import('./valuation').then((m) => m.valuation),
     retirement: () => import('./retirement').then((m) => m.retirement),
     plan: () => import('./plan').then((m) => m.plan),
+    'time-value': () => import('./time-value').then((m) => m.timeValue),
   },
 }
