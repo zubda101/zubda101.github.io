@@ -2,12 +2,30 @@
 
 exports[`lesson ids > stay the same unless the change is deliberate 1`] = `
 {
+  "accounting/concepts": [
+    "framework",
+    "accruals",
+    "conservatism",
+    "revenue",
+  ],
+  "accounting/recording": [
+    "transactions",
+    "month-one",
+    "accounts",
+    "adjustments",
+  ],
+  "accounting/short-term-assets": [
+    "receivables",
+    "bad-debts",
+    "inventories",
+    "cost-flow",
+    "walmart",
+  ],
   "accounting/statements": [
     "overview",
-    "income-statement",
     "balance-sheet",
+    "income-statement",
     "cash-flow",
-    "connections",
   ],
   "digital-marketing/democracy": [
     "what-democracy",
