@@ -1,7 +1,7 @@
 // Marks glossary terms in lesson HTML so a tap can explain them (the terms live in src/content/glossary.ts). Pure
 // string work: only text between tags is touched, never tag names or attributes, and never inside links, code,
 // headings or a term already marked. Each term is marked once per card (`seen`), at its first appearance.
-import { GLOSSARY, type GlossaryTerm } from '../content/glossary'
+import { GLOSSARY, termInCourse, type GlossaryTerm } from '../content/glossary'
 
 const SKIP = new Set(['a', 'code', 'pre', 'dfn', 'h1', 'h2', 'h3', 'h4', 'button'])
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')
@@ -45,3 +45,16 @@ export function markTerms(html: string, lang: 'en' | 'ar', seen: Set<string> = n
 }
 
 export const glossaryTerm = (id: string, glossary: GlossaryTerm[] = GLOSSARY) => glossary.find((g) => g.id === id)
+
+const forms = (g: GlossaryTerm) => [...g.match.en, ...g.match.ar].map((f) => f.toLowerCase())
+
+/** The terms marked on a course's pages: the course's own terms first, then the general ones, leaving out a general
+ *  term whose word one of the course's own terms already uses (in Accounting, الميزانية is the balance sheet, not a
+ *  budget). A term may belong to several courses (`course` as a list). Without a course, every term. */
+export function termsFor(courseId: string | undefined, glossary: GlossaryTerm[] = GLOSSARY): GlossaryTerm[] {
+  if (!courseId) return glossary
+  const own = glossary.filter((g) => g.course && termInCourse(g, courseId))
+  const taken = own.flatMap(forms)
+  const general = glossary.filter((g) => !g.course && !forms(g).some((f) => taken.some((t) => t.includes(f))))
+  return [...own, ...general]
+}

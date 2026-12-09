@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { GLOSSARY } from '../src/content/glossary'
-import { markTerms } from '../src/domain/glossary'
+import { markTerms, termsFor } from '../src/domain/glossary'
 
 describe('glossary terms in lessons', () => {
   it('every term has both languages, at least one form to match and a short definition', () => {
@@ -31,5 +31,20 @@ describe('glossary terms in lessons', () => {
     expect(markTerms('<p>Low-cost ETFs win.</p>', 'en')).toContain('>ETFs</dfn>')
     expect(markTerms('<p>A P/E of 20.</p>', 'en')).toContain('>P/E</dfn>')
     expect(markTerms('<p>وبالتضخم تتآكل القيمة.</p>', 'ar')).toContain('وب<dfn data-term="inflation" tabindex="0" role="button">التضخم</dfn>')
+  })
+  it('a course’s own term wins over a general one with the same word', () => {
+    // In Accounting الميزانية is the balance sheet; elsewhere it is still a budget
+    const html = '<p>تُظهر الميزانية العمومية الأصول. والميزانية تتوازن.</p>'
+    const out = markTerms(html, 'ar', new Set(), termsFor('accounting'))
+    expect(out).toContain('data-term="balance-sheet"')
+    expect(out).not.toContain('data-term="budget"')
+    expect(termsFor('accounting').some((g) => g.id === 'budget')).toBe(false)
+    expect(termsFor('investing').some((g) => g.id === 'budget')).toBe(true)
+    expect(termsFor('investing').some((g) => g.course === 'accounting')).toBe(false)
+    expect(termsFor(undefined)).toHaveLength(GLOSSARY.length)
+  })
+  it('a term shared by several courses is marked in each of them, and in no other', () => {
+    for (const course of ['economics', 'firm-economics']) expect(termsFor(course).some((g) => g.id === 'elasticity')).toBe(true)
+    expect(termsFor('investing').some((g) => g.id === 'elasticity')).toBe(false)
   })
 })

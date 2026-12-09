@@ -1,36 +1,51 @@
 import type { Course } from '../../courses'
 import { L } from '../../helpers'
 
+// Longer stand-alone lessons read as one page, with quick checks inline (`format: 'reading'`), like Digital Marketing
+// and Economics. The units follow an introductory financial accounting syllabus: the three statements, recording
+// transactions, the core concepts and revenue recognition, then receivables and inventories. The text is written
+// fresh. One running fictional business, Palm Grocery (بقالة النخلة), carries the numbers from unit to unit; real
+// companies are described from their published reports, with figures rounded.
 export const accounting: Course = {
   id: 'accounting',
   category: 'business',
-  audiences: ['entrepreneurs', 'professionals'],
+  audiences: ['entrepreneurs', 'professionals', 'job-seekers'],
+  format: 'reading',
   title: L('Accounting Essentials', 'أساسيات المحاسبة'),
   description: L(
-    'Read the numbers behind any business: the three financial statements, bookkeeping, key ratios and cash-flow management.',
-    'اقرأ الأرقام وراء أي عمل: القوائم المالية الثلاث، ومسك الدفاتر، والنسب الأساسية، وإدارة التدفق النقدي.',
+    'Read the numbers behind any business: the three statements, recording transactions, the rules behind them, receivables and inventories.',
+    'اقرأ الأرقام وراء أي عمل: القوائم الثلاث، وتسجيل المعاملات، والقواعد التي تحكمها، والذمم المدينة والمخزون.',
   ),
   audience: L(
-    'Founders, freelancers and anyone who wants to read a company\'s numbers with confidence — no accounting background needed.',
-    'لروّاد الأعمال والمستقلين وكل من يريد قراءة أرقام الشركات بثقة — دون الحاجة إلى خلفية محاسبية.',
+    'Founders, employees and students who want to read financial statements with confidence; no background needed.',
+    'لروّاد الأعمال والموظفين والطلاب الذين يريدون قراءة القوائم المالية بثقة، دون خلفية محاسبية.',
+  ),
+  notice: L(
+    'Educational only. Palm Grocery is fictional and its figures are illustrations; real companies’ figures are rounded from their annual reports. Tax is left out of the examples.',
+    'لأغراض تعليمية فقط. بقالة النخلة خيالية وأرقامها توضيحية، وأرقام الشركات الحقيقية مقرّبة من تقاريرها السنوية. أُغفلت الضرائب في الأمثلة.',
   ),
   groups: [
     {
-      label: L('Foundations', 'الأساسيات'),
-      items: [
-        { id: 'statements', title: L('The three financial statements', 'القوائم المالية الثلاث') },
-        { id: 'bookkeeping', title: L('Double-entry bookkeeping', 'القيد المزدوج ومسك الدفاتر') },
-      ],
+      label: L('The language of business', 'لغة الأعمال'),
+      items: [{ id: 'statements', title: L('Introduction to financial accounting', 'مدخل إلى المحاسبة المالية') }],
     },
     {
-      label: L('Using the numbers', 'استخدام الأرقام'),
-      items: [
-        { id: 'ratios', title: L('Financial ratios', 'النسب المالية') },
-        { id: 'cash-management', title: L('Managing cash flow', 'إدارة التدفق النقدي') },
-      ],
+      label: L('From transactions to statements', 'من المعاملات إلى القوائم'),
+      items: [{ id: 'recording', title: L('Recording transactions and preparing statements', 'تسجيل المعاملات وإعداد القوائم المالية') }],
+    },
+    {
+      label: L('The rules behind the numbers', 'القواعد وراء الأرقام'),
+      items: [{ id: 'concepts', title: L('Accounting concepts and revenue recognition', 'المفاهيم المحاسبية والاعتراف بالإيراد') }],
+    },
+    {
+      label: L('Short-term assets', 'الأصول قصيرة الأجل'),
+      items: [{ id: 'short-term-assets', title: L('Receivables and inventories', 'الذمم المدينة والمخزون') }],
     },
   ],
   loaders: {
     statements: () => import('./statements').then((m) => m.statements),
+    recording: () => import('./recording').then((m) => m.recording),
+    concepts: () => import('./concepts').then((m) => m.concepts),
+    'short-term-assets': () => import('./short-term-assets').then((m) => m.shortTermAssets),
   },
 }

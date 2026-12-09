@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { revolution } from '../src/content/courses/digital-marketing/revolution'
 import { causality } from '../src/content/courses/economics/causality'
+import { recording } from '../src/content/courses/accounting/recording'
 import type { Module } from '../src/content/types'
 
 // Reading courses (Digital Marketing): a lesson is one long page on a phone too, with its quick checks inline.
@@ -116,5 +117,27 @@ for (const lang of ['en', 'ar'] as const)
     expect(await readThrough(page, lang, causality)).toBeGreaterThanOrEqual(2)
     const saved = JSON.parse((await page.evaluate(() => localStorage.getItem('progress:v2')))!)
     expect(saved.lessonsDone).toContain('economics/causality/experiment')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  })
+
+// Accounting Essentials: the fourth offered course, a reading course with tables and journal entries
+for (const lang of ['en', 'ar'] as const)
+  test(`Accounting: Home offers it, its path lists the four units and a lesson reads through (${lang})`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await start(page, lang)
+    await page.goto('')
+    await page.getByRole('link', { name: lang === 'en' ? /Accounting Essentials/ : /أساسيات المحاسبة/ }).first().click()
+    await expect(page).toHaveURL(/\/course\/accounting$/)
+    const units = {
+      en: ['Introduction to financial accounting', 'Recording transactions', 'revenue recognition', 'Receivables and inventories'],
+      ar: ['مدخل إلى المحاسبة المالية', 'تسجيل المعاملات', 'الاعتراف بالإيراد', 'الذمم المدينة والمخزون'],
+    }
+    for (const unit of units[lang]) await expect(page.getByText(unit).first()).toBeVisible()
+    await page.goto('course/accounting/recording/learn/transactions')
+    await expect(page.locator('#step-0')).toBeAttached()
+    expect(await readThrough(page, lang, recording)).toBeGreaterThanOrEqual(2)
+    const saved = JSON.parse((await page.evaluate(() => localStorage.getItem('progress:v2')))!)
+    expect(saved.lessonsDone).toContain('accounting/recording/transactions')
+    // The transaction tables fit a phone
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   })
