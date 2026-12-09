@@ -32,10 +32,25 @@ exports[`lesson ids > stay the same unless the change is deliberate 1`] = `
     "democracy-ideas",
     "democracy-tips",
   ],
+  "digital-marketing/distancing": [
+    "what-distancing",
+    "distancing-tips",
+    "digital-detox",
+  ],
   "digital-marketing/efficiency": [
     "what-efficiency",
     "efficiency-ideas",
     "efficiency-tips",
+  ],
+  "digital-marketing/embracing": [
+    "what-transformation",
+    "embracing-tips",
+    "ice-cream",
+  ],
+  "digital-marketing/glocal": [
+    "what-synergy",
+    "glocal-ideas",
+    "amazon-go",
   ],
   "digital-marketing/physicality": [
     "what-physicality",
@@ -57,6 +72,11 @@ exports[`lesson ids > stay the same unless the change is deliberate 1`] = `
     "analog-digital",
     "features",
     "dominance",
+  ],
+  "digital-marketing/touchtech": [
+    "what-touchtech",
+    "touchtech-tips",
+    "ar-app",
   ],
   "economics/causality": [
     "experiment",

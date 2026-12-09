@@ -13,16 +13,16 @@ export const accounting: Course = {
   format: 'reading',
   title: L('Accounting Essentials', 'أساسيات المحاسبة'),
   description: L(
-    'Read the numbers behind any business: the three financial statements, how transactions become statements, the concepts and revenue rules behind them, and receivables and inventories in a real retailer.',
-    'اقرأ الأرقام وراء أي عمل: القوائم المالية الثلاث، وكيف تتحول المعاملات إلى قوائم، والمفاهيم وقواعد الإيراد التي تحكمها، والذمم المدينة والمخزون في شركة تجزئة حقيقية.',
+    'Read the numbers behind any business: the three statements, recording transactions, the rules behind them, receivables and inventories.',
+    'اقرأ الأرقام وراء أي عمل: القوائم الثلاث، وتسجيل المعاملات، والقواعد التي تحكمها، والذمم المدينة والمخزون.',
   ),
   audience: L(
-    'Founders, employees and students who want to read and build financial statements with confidence, with no accounting background.',
-    'لروّاد الأعمال والموظفين والطلاب الذين يريدون قراءة القوائم المالية وإعدادها بثقة، دون خلفية محاسبية.',
+    'Founders, employees and students who want to read financial statements with confidence; no background needed.',
+    'لروّاد الأعمال والموظفين والطلاب الذين يريدون قراءة القوائم المالية بثقة، دون خلفية محاسبية.',
   ),
   notice: L(
-    'Educational only. Palm Grocery is fictional and its figures are illustrations; real companies are described from their published annual reports, with figures rounded. Tax is left out of the examples to keep them simple.',
-    'لأغراض تعليمية فقط. بقالة النخلة خيالية وأرقامها توضيحية، والشركات الحقيقية موصوفة من تقاريرها السنوية المنشورة بأرقام مقرّبة. أُغفلت الضرائب في الأمثلة تبسيطًا لها.',
+    'Educational only. Palm Grocery is fictional and its figures are illustrations; real companies’ figures are rounded from their annual reports. Tax is left out of the examples.',
+    'لأغراض تعليمية فقط. بقالة النخلة خيالية وأرقامها توضيحية، وأرقام الشركات الحقيقية مقرّبة من تقاريرها السنوية. أُغفلت الضرائب في الأمثلة.',
   ),
   groups: [
     {

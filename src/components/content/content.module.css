@@ -177,19 +177,16 @@
 .example .boxLabel {
   color: var(--brand);
 }
-/* Analogy and mistake boxes: the guide small beside the tip */
+/* Analogy, mistake and example boxes: the guide small at the start of the tip, and the text wraps under it, so a
+   box keeps its full width for reading on a narrow phone */
 .tip {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-.tip > div {
-  flex: 1;
-  min-inline-size: 0;
+  display: flow-root;
 }
 .tipMascot {
-  flex-shrink: 0;
+  float: inline-start;
   margin-block-start: 2px;
+  margin-inline-end: 12px;
+  margin-block-end: 4px;
 }
 
 /* ---------- Key idea: the one thing to remember, its own card before the questions ---------- */

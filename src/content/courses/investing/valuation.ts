@@ -89,16 +89,21 @@ export const valuation: Module = {
       time: L('4 min', '4 دقائق'),
       blocks: [
         html(L(
-          '<p>Karim is bored with index funds and wants to pick companies himself. He buys 1,000 shares of <strong>Nile Foods (fictional)</strong>, a food maker with 1,000,000 shares in total. “I own part of a real company now,” he tells Noor. How big a part?</p>',
-          '<p>ملّ كريم صناديق المؤشرات ويريد أن ينتقي الشركات بنفسه. اشترى 1,000 سهم في <strong>نايل فودز (خيالية)</strong>، وهي شركة أغذية لديها 1,000,000 سهم إجمالًا. يقول لنور: «صرت أملك جزءًا من شركة حقيقية». فما حجم هذا الجزء؟</p>',
+          '<p>Karim is bored with index funds and wants to pick companies himself. He buys 75 shares of <strong>Nile Foods (fictional)</strong>, a food maker split into 75 million shares. “I own part of a real company now,” he tells Noor. How big a part?</p>',
+          '<p>ملّ كريم صناديق المؤشرات ويريد أن ينتقي الشركات بنفسه. اشترى 75 سهمًا في <strong>نايل فودز (خيالية)</strong>، وهي شركة أغذية مقسّمة إلى 75 مليون سهم. يقول لنور: «صرت أملك جزءًا من شركة حقيقية». فما حجم هذا الجزء؟</p>',
         )),
         predict(
           L('What share of Nile Foods does Karim own?', 'ما حصة كريم من نايل فودز؟'),
-          [L('0.01%', '0.01%'), L('0.1%', '0.1%'), L('1%', '1%'), L('10%', '10%')],
-          1,
+          [
+            L('A millionth (0.0001%)', 'جزء من مليون (0.0001%)'),
+            L('A thousandth (0.1%)', 'جزء من ألف (0.1%)'),
+            L('A hundredth (1%)', 'جزء من مئة (1%)'),
+            L('A tenth (10%)', 'العُشر (10%)'),
+          ],
+          0,
           L(
-            '0.1%: 1,000 of 1,000,000 shares. Small, but real: a claim on a thousandth of the company’s profits, now and in the future. (Illustrative figures.)',
-            '0.1%: ألف سهم من مليون. صغيرة لكنها حقيقية: حق في جزء من ألف من أرباح الشركة، الآن وفي المستقبل. (أرقام توضيحية.)',
+            'A millionth: 75 of 75 million shares. Small, but real: Nile Foods earned 150 million this year, and Karim’s slice of that profit is 150, a claim that lasts as long as he owns the shares. (Illustrative figures.)',
+            'جزء من مليون: 75 سهمًا من 75 مليونًا. صغيرة لكنها حقيقية: ربحت نايل فودز 150 مليونًا هذا العام، وحصة كريم من هذا الربح 150، وهو حق يبقى له ما دام يملك الأسهم. (أرقام توضيحية.)',
           ),
         ),
         html(L(
@@ -158,6 +163,10 @@ export const valuation: Module = {
         html(L(
           '<p><strong>Profit margin</strong> = profit ÷ revenue. Nile Foods keeps 150 of every 1,000 it sells: a 15% margin. Watch its direction: revenue rising while the margin falls means costs are growing faster than sales, so each new sale earns less.</p>',
           '<p><strong>هامش الربح</strong> = الربح ÷ الإيرادات. تحتفظ نايل فودز بـ150 من كل 1,000 تبيعها: هامش 15%. راقب اتجاهه: ارتفاع الإيرادات مع تراجع الهامش يعني أن التكاليف تنمو أسرع من المبيعات، فتربح كل عملية بيع جديدة أقل.</p>',
+        )),
+        box('example', L('In real life', 'من الواقع'), L(
+          'Uber shows the gap. Its revenue almost tripled between 2019, when its shares were first listed, and 2023. Yet it made an operating loss every year until 2023, when it earned its first full-year operating profit, about $1.1 billion. Growth reached profit only once costs grew more slowly than sales.',
+          'أوبر مثال على هذه الفجوة. فقد زادت إيراداتها إلى نحو ثلاثة أضعاف بين 2019، حين أُدرجت أسهمها لأول مرة، و2023. ومع ذلك سجّلت خسارة تشغيلية في كل عام حتى 2023، حين حققت أول ربح تشغيلي في عام كامل، نحو 1.1 مليار دولار. ولم يصل النمو إلى الربح إلا حين صارت التكاليف تنمو أبطأ من المبيعات.',
         )),
         keyIdea(L(
           '<p>Revenue is what comes in; <strong>profit</strong> is what is left after costs. The margin shows how much of each sale the company keeps.</p>',
@@ -258,6 +267,10 @@ export const valuation: Module = {
           'Chasing the highest yield. A very high yield often means investors fear the dividend will be cut. Dividends are never guaranteed: a company in trouble can reduce them or stop them altogether.',
           'مطاردة أعلى عائد. كثيرًا ما يعني العائد المرتفع جدًا أن المستثمرين يخشون خفض التوزيعات. التوزيعات ليست مضمونة أبدًا: الشركة المتعثرة قد تخفضها أو توقفها تمامًا.',
         )),
+        box('example', L('In real life', 'من الواقع'), L(
+          'Even famous payers cut. In April 2020, as the pandemic crushed oil prices, Shell cut its dividend by about two-thirds: its first cut since the Second World War. Shareholders who counted on that income saw it shrink overnight, and the share price had already fallen.',
+          'حتى أشهر الشركات الموزِّعة تخفّض توزيعاتها. ففي أبريل 2020، حين هوت أسعار النفط مع الجائحة، خفّضت شل توزيعاتها بنحو الثلثين: أول تخفيض منذ الحرب العالمية الثانية. ورأى المساهمون الذين اعتمدوا على هذا الدخل أنه انكمش بين ليلة وضحاها، وكان سعر السهم قد هبط قبل ذلك.',
+        )),
         formula('Dividend yield = dividend ÷ price', L('The yearly dividend per share divided by the share price', 'التوزيعات السنوية للسهم مقسومة على سعر السهم')),
         keyIdea(L(
           '<p>Dividend yield = yearly dividend ÷ price. A very high yield is often a <strong>warning</strong>, not a bargain.</p>',
@@ -305,6 +318,10 @@ export const valuation: Module = {
           '<p>Debt is not bad in itself: borrowing can help a company grow. But interest must be paid in good years and bad. If profits fall, a heavily indebted company may cut its dividend or even go bankrupt, and shareholders are paid last, after every lender.</p>',
           '<p>الديون ليست سيئة بذاتها: الاقتراض قد يساعد الشركة على النمو. لكن الفائدة يجب أن تُدفع في السنوات الجيدة والسيئة. وإذا انخفضت الأرباح، قد تخفض الشركة المثقلة بالديون توزيعاتها أو حتى تُفلس، ويأتي المساهمون في آخر الصف بعد كل المقرضين.</p>',
         )),
+        box('example', L('In real life', 'من الواقع'), L(
+          'Lehman Brothers, a US bank founded 158 years earlier, had borrowed heavily: at the end of 2007 its assets were about 31 times its equity, so a fall of only about 3% in their value could wipe that equity out. In September 2008 it filed the largest bankruptcy in US history, and its shareholders were left with almost nothing.',
+          'كان بنك ليمان براذرز الأمريكي، الذي تأسس قبل ذلك بـ158 عامًا، قد اقترض بكثافة: ففي نهاية 2007 كانت أصوله نحو 31 ضعف حقوق ملكيته، فيكفي هبوط قيمتها بنحو 3% فقط لمحو حقوق الملكية. وفي سبتمبر 2008 أعلن أكبر إفلاس في تاريخ الولايات المتحدة، ولم يبقَ لمساهميه شيء يُذكر.',
+        )),
         formula('Equity = assets − liabilities', L('What shareholders would own if every debt were paid off', 'ما سيملكه المساهمون لو سُدّدت كل الديون')),
         box('analogy', L('Analogy', 'تشبيه'), L(
           'Two families each own a house worth 300,000. One owes 50,000 on it, the other 270,000. From the street they look the same, but only one could comfortably survive losing an income.',
@@ -350,9 +367,13 @@ export const valuation: Module = {
           alt: L('Buyers hoped for 25% profit growth and got 15%; the share price fell from 60 to 45.', 'توقع المشترون نموًا في الأرباح بنسبة 25% فجاء 15%؛ وهبط سعر السهم من 60 إلى 45.'),
           caption: L('Left to right: hoped-for growth, actual growth, price before, price after. Desert Tech (fictional); illustrative.', 'من اليسار إلى اليمين: النمو المأمول، النمو الفعلي، السعر قبل، السعر بعد. ديزرت تك (خيالية)؛ توضيحي.'),
         }),
+        box('example', L('In real life', 'من الواقع'), L(
+          'In March 2000, Cisco, which makes much of the equipment the internet runs on, was briefly the world’s most valuable company, priced at more than 100 times its profits. The business kept growing for decades, yet its share price took until December 2025, more than 25 years, to get back above its 2000 peak.',
+          'في مارس 2000 كانت سيسكو، التي تصنع كثيرًا من المعدات التي يعمل عليها الإنترنت، لفترة قصيرة أعلى شركات العالم قيمة، بسعر يزيد على 100 ضعف أرباحها. وواصل عملها النمو لعقود، ومع ذلك احتاج سعر سهمها حتى ديسمبر 2025، أي أكثر من 25 عامًا، ليعود فوق قمته في عام 2000.',
+        )),
         html(L(
-          '<p>Picking winners is hard. You compete with professionals who study the same numbers full time, news reaches prices in seconds, and most fund managers fail to beat their index over long periods. An <strong>index fund</strong> owns every company for a low fee, so you hold the winners without finding them.</p>',
-          '<p>انتقاء الرابحين صعب. فأنت تنافس محترفين يدرسون الأرقام نفسها طوال الوقت، والأخبار تصل إلى الأسعار في ثوانٍ، ومعظم مديري الصناديق يفشلون في التفوق على مؤشرهم على المدى الطويل. أما <strong>صندوق المؤشر</strong> فيملك كل الشركات برسوم منخفضة، فتملك الرابحين دون البحث عنهم.</p>',
+          '<p>Picking winners is hard. You compete with professionals who study the same numbers full time, and news reaches prices in seconds. Over the 15 years to 2024, about nine in ten actively managed large US stock funds trailed the S&P 500. An <strong>index fund</strong> owns every company for a low fee, so you hold the winners without finding them.</p>',
+          '<p>انتقاء الرابحين صعب. فأنت تنافس محترفين يدرسون الأرقام نفسها طوال الوقت، والأخبار تصل إلى الأسعار في ثوانٍ. وفي السنوات الخمس عشرة حتى 2024 تخلّف نحو تسعة من كل عشرة من صناديق أسهم الشركات الأمريكية الكبرى المُدارة إدارةً نشطة عن مؤشر S&P 500. أما <strong>صندوق المؤشر</strong> فيملك كل الشركات برسوم منخفضة، فتملك الرابحين دون البحث عنهم.</p>',
         )),
         keyIdea(L(
           '<p>A great company is not always a great investment: it depends on the <strong>price</strong>. An index fund owns the whole market, so you do not have to pick winners.</p>',

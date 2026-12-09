@@ -154,8 +154,8 @@ export const plan: Module = {
           caption: L('A simple test: picture this, then ask whether you would sell, wait, or keep adding. Illustrative.', 'اختبار بسيط: تخيّل هذا، ثم اسأل نفسك هل ستبيع أم تنتظر أم تواصل الإضافة. توضيحي.'),
         }),
         box('mistake', L('Common mistake', 'خطأ شائع'), L(
-          'Judging your tolerance in a rising market. Everyone feels brave while prices climb; the real test is what you do after a fall, so answer the 6,700 question honestly, before it happens.',
-          'الحكم على تحمّلك في سوق صاعدة. الجميع يشعر بالشجاعة والأسعار ترتفع؛ أما الاختبار الحقيقي فهو ما تفعله بعد الهبوط، فأجب عن سؤال الـ6,700 بصدق قبل أن يحدث.',
+          'Judging your tolerance in a rising market. Everyone feels brave while prices climb; the real test is what you do after a fall, so picture your own 10,000 showing 6,700 and answer honestly, before it happens.',
+          'الحكم على تحمّلك في سوق صاعدة. الجميع يشعر بالشجاعة والأسعار ترتفع؛ أما الاختبار الحقيقي فهو ما تفعله بعد الهبوط، فتخيّل أن 10,000 الخاصة بك صارت 6,700، وأجب بصدق قبل أن يحدث ذلك.',
         )),
         keyIdea(L(
           '<p>Take the risk your feelings <strong>and</strong> your finances can both survive: the lower of the two sets the limit.</p>',

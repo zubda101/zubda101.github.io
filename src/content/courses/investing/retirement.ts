@@ -181,6 +181,10 @@ export const retirement: Module = {
           'Employer money sometimes becomes fully yours only after you have worked somewhere for a set time, often called vesting. Leaving earlier can mean leaving part of it behind, so read the rules before you change jobs.',
           'أحيانًا لا يصبح مال صاحب العمل ملكك بالكامل إلا بعد العمل مدة محددة، وهو ما يُسمى غالبًا الاستحقاق. المغادرة قبل ذلك قد تعني ترك جزء منه، فاقرأ القواعد قبل تغيير الوظيفة.',
         )),
+        box('example', L('In real life', 'من الواقع'), L(
+          'Making saving automatic works. In 2012 the UK began enrolling workers into workplace pensions automatically, leaving them free to opt out instead of asking them to opt in. The share of eligible private-sector employees saving in one rose from about 42% that year to 89% by 2024.',
+          'جعل الادخار تلقائيًا يؤتي ثماره. ففي عام 2012 بدأت بريطانيا تسجيل العاملين في معاشات العمل تلقائيًا، مع ترك حرية الانسحاب لهم بدل أن تطلب منهم الانضمام. وارتفعت نسبة المؤهلين من موظفي القطاع الخاص الذين يدّخرون فيها من نحو 42% في ذلك العام إلى 89% بحلول 2024.',
+        )),
         keyIdea(L(
           '<p>A matching contribution is <strong>extra money on top of yours</strong>; not taking it leaves part of your pay unclaimed.</p>',
           '<p>المساهمة المطابقة <strong>مال إضافي فوق مالك</strong>؛ وعدم الاستفادة منها يترك جزءًا من أجرك دون مطالبة.</p>',
@@ -282,6 +286,10 @@ export const retirement: Module = {
           '<p><strong>Pay yourself first</strong>: on payday a set percentage moves to savings automatically, and only the rest is for spending. A commonly quoted guide for retirement is around 10–15% of income, counting any employer match. It is a rough starting point; starting smaller and adding a point a year also works.</p>',
           '<p><strong>ادفع لنفسك أولًا</strong>: يوم الراتب تنتقل نسبة محددة إلى الادخار تلقائيًا، ولا يُنفق إلا الباقي. إرشاد شائع للتقاعد هو نحو 10% إلى 15% من الدخل، مع احتساب أي مساهمة من صاحب العمل. وهو نقطة بداية تقريبية؛ والبدء بنسبة أصغر مع إضافة نقطة كل عام ينجح أيضًا.</p>',
         )),
+        box('example', L('In real life', 'من الواقع'), L(
+          'Raising the rate with each raise works. In a famous study by the economists Richard Thaler and Shlomo Benartzi, employees agreed in advance to save part of each future pay rise. Over about 40 months, their saving rate climbed from 3.5% to 13.6%, and their take-home pay never went down.',
+          'رفع النسبة مع كل زيادة ينجح فعلًا. ففي دراسة شهيرة للاقتصاديَّين ريتشارد ثالر وشلومو بينارتزي، وافق موظفون مسبقًا على ادخار جزء من كل زيادة مقبلة في رواتبهم. وخلال نحو 40 شهرًا ارتفعت نسبة ادخارهم من 3.5% إلى 13.6%، ولم ينخفض صافي رواتبهم قط.',
+        )),
         html(L(
           '<p>Taking money out of a retirement account early often costs three times: a <strong>penalty</strong> in many countries, <strong>income tax</strong>, and the <strong>growth</strong> it would have earned. 10,000 taken out at 35 would have grown to about 76,000 by 65 at 7% a year. (Illustrative figures.)</p>',
           '<p>سحب المال من حساب التقاعد مبكرًا يكلّف غالبًا ثلاث مرات: <strong>غرامة</strong> في دول كثيرة، و<strong>ضريبة الدخل</strong>، و<strong>النمو</strong> الذي كان سيحققه. 10,000 تُسحب في سن 35 كانت ستنمو إلى نحو 76,000 عند سن 65 بعائد 7% سنويًا. (أرقام توضيحية.)</p>',
@@ -337,6 +345,10 @@ export const retirement: Module = {
           alt: L('Share in stocks: 90% with 40 years to go, 75% at 20, 60% at 10 and 40% at the target year.', 'حصة الأسهم: 90% قبل 40 سنة، و75% قبل 20، و60% قبل 10، و40% في السنة المستهدفة.'),
           caption: L('Years to the target; the rest is bonds and cash. Illustrative figures.', 'السنوات حتى الهدف؛ والباقي سندات ونقد. أرقام توضيحية.'),
         }),
+        box('example', L('In real life', 'من الواقع'), L(
+          '2008 put the idea to the test. US target-date funds aimed at 2010, only two years away, lost almost 25% on average that year, and one lost 41%, the US securities regulator told Congress. Two funds with the same date can hold very different mixes, so read what is inside.',
+          'عام 2008 وضع الفكرة على المحك. فصناديق التاريخ المستهدف الأمريكية الموجّهة لعام 2010، أي بعد عامين فقط، خسرت قرابة 25% في المتوسط ذلك العام، وخسر أحدها 41%، بحسب ما أبلغت به هيئة الأوراق المالية الأمريكية الكونغرس. فصندوقان يحملان التاريخ نفسه قد يحملان مزيجين مختلفين جدًا، لذا اقرأ ما بداخله.',
+        )),
         html(L(
           '<p>The trade-offs: one path is set for everyone born around the same year, fees differ from fund to fund, and the mix inside is worth reading. Some savers want options that follow <strong>Islamic finance</strong> principles; Sharia-compliant plans exist in many markets, still carry market risk, and the same habits apply.</p>',
           '<p>المفاضلات: مسار واحد يُحدد لكل من وُلدوا في السنوات نفسها تقريبًا، والرسوم تختلف من صندوق لآخر، والمزيج الذي بداخله يستحق القراءة. ويريد بعض المدّخرين خيارات تتبع مبادئ <strong>التمويل الإسلامي</strong>؛ والخطط المتوافقة مع الشريعة موجودة في أسواق كثيرة، وتحمل مخاطر السوق أيضًا، وتنطبق عليها العادات نفسها.</p>',
@@ -384,8 +396,8 @@ export const retirement: Module = {
           caption: L('Age. Illustrative figures at 3% inflation a year.', 'العمر. أرقام توضيحية بتضخم 3% سنويًا.'),
         }),
         html(L(
-          '<p>The <strong>4% rule</strong> is a rough illustration from studies of past US markets: take 4% of savings in the first year, then the same amount raised with inflation each year, and in most past periods the money lasted 30 years. For Noor’s 20,000, that means a pot of about 500,000: 25 times her yearly spending.</p>',
-          '<p><strong>قاعدة 4%</strong> توضيح تقريبي مستخلص من دراسات لأسواق الولايات المتحدة في الماضي: اسحب 4% من المدخرات في السنة الأولى، ثم المبلغ نفسه مرفوعًا مع التضخم كل عام، وفي معظم الفترات السابقة دام المال 30 سنة. ولـ20,000 التي تحتاجها نور، يعني ذلك رصيدًا يقارب 500,000: أي 25 ضعف إنفاقها السنوي.</p>',
+          '<p>The <strong>4% rule</strong> is a rough illustration from a 1994 study by the US financial planner William Bengen, using market data back to 1926: take 4% of savings in the first year, then the same amount raised with inflation each year, and in most past periods the money lasted 30 years. For Noor’s 20,000, that means a pot of about 500,000: 25 times her yearly spending.</p>',
+          '<p><strong>قاعدة 4%</strong> توضيح تقريبي مستخلص من دراسة أجراها المخطط المالي الأمريكي ويليام بنغن عام 1994 على بيانات الأسواق الأمريكية منذ 1926: اسحب 4% من المدخرات في السنة الأولى، ثم المبلغ نفسه مرفوعًا مع التضخم كل عام، وفي معظم الفترات السابقة دام المال 30 سنة. ولـ20,000 التي تحتاجها نور، يعني ذلك رصيدًا يقارب 500,000: أي 25 ضعف إنفاقها السنوي.</p>',
         )),
         box('mistake', L('Common mistake', 'خطأ شائع'), L(
           'Treating the 4% rule as a promise. Future returns, fees, taxes and how long you live can all differ from the past, so it is a first rough estimate, not a guarantee that the money will last.',

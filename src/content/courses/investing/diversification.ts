@@ -108,6 +108,14 @@ export const diversification: Module = {
           ),
           caption: L('Left: one company. Right: twenty companies, one fails. Illustrative.', 'يسارًا: شركة واحدة. يمينًا: عشرون شركة تفشل إحداها. توضيحي.'),
         }),
+        box('example', L('In real life', 'من الواقع'), L(
+          'In 2001 the energy giant Enron collapsed in a fraud. Its shares, near $90 the year before, fell below $1. Many of its employees had most of their retirement savings in Enron shares: the same company that paid their salaries. They lost their jobs and their savings at once.',
+          'في عام 2001 انهارت شركة الطاقة العملاقة إنرون في قضية احتيال. وهبطت أسهمها، التي اقتربت من 90 دولارًا قبل ذلك بعام، إلى ما دون دولار واحد. وكان كثير من موظفيها يضعون معظم مدخرات تقاعدهم في أسهم إنرون: الشركة نفسها التي تدفع رواتبهم. فخسروا وظائفهم ومدخراتهم دفعة واحدة.',
+        )),
+        box('example', L('In real life', 'من الواقع'), L(
+          'Spreading across <strong>countries</strong> matters too. Japan’s main share index, the Nikkei 225, peaked at the end of 1989 and did not close above that level again until February 2024, 34 years later. Someone who owned only Japanese shares watched the index stay below its peak for a generation, while other markets took very different paths.',
+          'والتنويع بين <strong>الدول</strong> مهم أيضًا. فقد بلغ مؤشر الأسهم الياباني الرئيسي، نيكاي 225، ذروته في نهاية 1989، ولم يُغلق فوق ذلك المستوى مجددًا حتى فبراير 2024، أي بعد 34 عامًا. ومن اقتصر على الأسهم اليابانية رأى المؤشر دون قمته جيلًا كاملًا، بينما سلكت أسواق أخرى طرقًا مختلفة جدًا.',
+        )),
         keyIdea(L(
           '<p>Diversification shrinks the damage from <strong>one bad company</strong>, but not from a fall of the whole market.</p>',
           '<p>التنويع يقلّص ضرر <strong>شركة سيئة واحدة</strong>، لا ضرر هبوط السوق كله.</p>',
@@ -154,6 +162,10 @@ export const diversification: Module = {
           alt: L('Worst-year falls: 30% stocks / 70% bonds −8%, 60/40 −18%, 90/10 −30%.', 'هبوط أسوأ عام: 30% أسهم / 70% سندات −8%، و60/40 −18%، و90/10 −30%.'),
           caption: L('Stocks / bonds, in a bad year. Illustrative figures, not forecasts.', 'أسهم / سندات، في عام سيئ. أرقام توضيحية لا توقعات.'),
         }),
+        box('example', L('In real life', 'من الواقع'), L(
+          'In 2008, US shares lost about 37%. A simple mix of 60% US shares and 40% US bonds lost about 20%, because bonds gained that year. Both recovered in the years after, but the 60/40 investor had a smaller fall to sit through, and that often decides whether someone sells.',
+          'في عام 2008 خسرت الأسهم الأمريكية نحو 37%. أما مزيج بسيط من 60% أسهم أمريكية و40% سندات أمريكية فخسر نحو 20%، لأن السندات ربحت في ذلك العام. وتعافى الاثنان في السنوات التالية، لكن صاحب مزيج 60/40 واجه هبوطًا أصغر يصبر عليه، وهذا كثيرًا ما يحدد هل يبيع المستثمر أم لا.',
+        )),
         box('keypoint', L('Not a recommendation', 'ليست توصية'), L(
           'These mixes only show the trade-off between growth and swings. The right one for anyone depends on their own goals, time and nerves.',
           'هذه الأمزجة توضح المفاضلة بين النمو والتقلبات فقط. المزيج المناسب لأي شخص يعتمد على أهدافه ووقته وأعصابه.',
@@ -202,6 +214,10 @@ export const diversification: Module = {
           ),
           caption: L('Years from now. Dark: 0.1% fee. Light: 1% fee. Illustrative figures.', 'السنوات من الآن. الداكن: رسوم 0.1%. الفاتح: رسوم 1%. أرقام توضيحية.'),
         }),
+        box('example', L('In real life', 'من الواقع'), L(
+          'Investors have noticed. The average yearly fee on US stock mutual funds, weighted by the money in them, fell from about 1% in the mid-1990s to 0.40% in 2024, according to the Investment Company Institute, the funds’ own trade group. Much of the drop came from savers moving to low-cost index funds.',
+          'وقد انتبه المستثمرون لذلك. فمتوسط الرسوم السنوية لصناديق الأسهم الاستثمارية الأمريكية، مرجّحًا بحجم الأموال فيها، انخفض من نحو 1% في منتصف التسعينيات إلى 0.40% في 2024، بحسب معهد شركات الاستثمار، الهيئة التي تمثّل الصناديق نفسها. وجاء جزء كبير من هذا الانخفاض من انتقال المدخرين إلى صناديق المؤشرات منخفضة التكلفة.',
+        )),
         box('example', L('Example', 'مثال'), L(
           'Like a phone subscription you forgot to cancel, a fund fee is small each time but never stops. And unlike the subscription, it also takes the growth that money would have earned.',
           'مثل اشتراك هاتف نسيت إلغاءه، رسوم الصندوق صغيرة في كل مرة لكنها لا تتوقف. وعلى عكس الاشتراك، تأخذ أيضًا النمو الذي كان سيحققه ذلك المال.',
@@ -306,6 +322,10 @@ export const diversification: Module = {
             [L('Herd behaviour / FOMO', 'سلوك القطيع / الخوف من الفوات'), L('Buying because everyone is talking about it', 'الشراء لأن الجميع يتحدث عنه'), L('Ask: does this fit my goals?', 'اسأل: هل يناسب أهدافي؟')],
           ],
         ),
+        box('example', L('In real life', 'من الواقع'), L(
+          'Behaviour has a measurable cost. Morningstar compared US funds’ returns with what their investors actually earned over the ten years to 2025. The funds returned 9.9% a year; the average dollar in them earned 8.7%, because money tended to arrive after rises and leave after falls. The gap was widest in the most volatile funds.',
+          'للسلوك ثمن يمكن قياسه. فقد قارنت شركة مورنينغستار عوائد الصناديق الأمريكية بما حققه مستثمروها فعلًا خلال السنوات العشر حتى 2025. حققت الصناديق 9.9% سنويًا، بينما حقق متوسط الدولار المستثمر فيها 8.7%، لأن الأموال كانت تميل إلى الدخول بعد الارتفاعات والخروج بعد الهبوط. وكانت الفجوة أوسع في الصناديق الأكثر تقلبًا.',
+        )),
         box('analogy', L('Analogy', 'تشبيه'), L(
           'Investing is like growing a tree: digging it up every week to check the roots does not make it grow faster.',
           'الاستثمار كزراعة شجرة: اقتلاعها كل أسبوع لفحص الجذور لا يجعلها تنمو أسرع.',

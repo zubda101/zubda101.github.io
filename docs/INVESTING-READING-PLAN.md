@@ -12,7 +12,7 @@ date or a badge, and no progress migration is needed. Not started yet; this file
 - Text lessons are 160–345 English words each. Each has:
   - an activity: `predict`, `choice`, `sort` or `myth`;
   - a diagram;
-  - often a box or table;
+  - often a box or table, and in most lessons an "In real life" box: a real, dated case (keep these);
   - a `keyIdea`.
 - Every unit is one story with Noor and Karim.
 - The course book (`investing/book/ch1–ch6` and `appendix`) holds the longer text, about 1,000–1,200 words per chapter

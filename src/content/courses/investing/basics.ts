@@ -97,6 +97,10 @@ export const basics: Module = {
           'Noor’s morning coffee costs 2.00 today. At 3% inflation, the same cup costs about 4.07 in 24 years. Keep 2.00 in the drawer for her older self, and one day it buys only half a cup. (Illustrative figures.)',
           'قهوة نور الصباحية تكلّف اليوم 2.00. بتضخم 3% سيكلّف الكوب نفسه نحو 4.07 بعد 24 سنة. احتفظ بـ2.00 في الدرج لنور في كِبرها، وسيأتي يوم لا تشتري فيه إلا نصف كوب. (أرقام توضيحية.)',
         )),
+        box('example', L('In real life', 'من الواقع'), L(
+          'Inflation is not just a textbook number. In Egypt, prices in cities rose a record 38% in the year to September 2023, according to the national statistics agency. Cash that sat still through that year lost more than a quarter of its buying power: 1,000 bought what about 725 had bought a year before.',
+          'التضخم ليس رقمًا في الكتب فقط. ففي مصر ارتفعت الأسعار في المدن بنسبة قياسية بلغت 38% في العام المنتهي في سبتمبر 2023، بحسب جهاز الإحصاء الوطني. والنقود التي بقيت ساكنة طوال ذلك العام فقدت أكثر من ربع قوتها الشرائية: صارت 1,000 تشتري ما كانت تشتريه نحو 725 قبل عام.',
+        )),
         html(L(
           '<p>So should Noor invest everything? No. <strong>Saving</strong> keeps money safe and close for the next few years. <strong>Investing</strong> puts money to work for many years, and accepts ups and downs on the way. Most people need both. The real question is which money goes where.</p>',
           '<p>إذن هل تستثمر نور كل شيء؟ لا. <strong>الادخار</strong> يحفظ المال آمنًا وقريبًا للسنوات القليلة القادمة. و<strong>الاستثمار</strong> يُشغّل المال لسنوات طويلة، ويقبل الصعود والهبوط على الطريق. معظم الناس يحتاجون الاثنين. السؤال الحقيقي: أي مال يذهب إلى أين؟</p>',
@@ -168,8 +172,8 @@ export const basics: Module = {
           '<p>أعجبت نور الفكرة، لكن ليس لديها مبلغ كبير. يمكنها بدلًا من ذلك استثمار <strong>200 شهريًا</strong>. على مدى 30 سنة بعائد 7% سنويًا، يصل ذلك إلى نحو <strong>244,000</strong>، منها 72,000 فقط من مالها. المبالغ الصغيرة المنتظمة تتراكم أيضًا. (أرقام توضيحية.)</p>',
         )),
         box('mistake', L('Common mistake', 'خطأ شائع'), L(
-          'Treating 7% as a promise. Real returns change every year and some years are negative; the examples show how compounding works, not what will happen.',
-          'اعتبار 7% وعدًا. العوائد الحقيقية تتغير كل عام وبعض السنوات سالبة؛ الأمثلة توضّح كيف تعمل الفائدة المركبة، لا ما سيحدث.',
+          'Treating 7% as a promise. It is roughly the yearly average for large US company shares after inflation since 1926: about one year in four ended lower, and 2008 alone lost 37%.',
+          'اعتبار 7% وعدًا. إنها تقريبًا المتوسط السنوي لأسهم الشركات الأمريكية الكبرى بعد احتساب التضخم منذ عام 1926: نحو عام من كل أربعة أعوام انتهى على خسارة، وفي عام 2008 وحده كانت الخسارة 37%.',
         )),
         compoundCalculator,
         myth(
@@ -258,6 +262,10 @@ export const basics: Module = {
           'A short trip by car versus a long road trip: on a short trip one traffic jam ruins your timing; on a long trip the delays average out over the journey.',
           'رحلة قصيرة بالسيارة مقابل رحلة طويلة: في الرحلة القصيرة، زحمة واحدة تفسد موعدك؛ أما في الطويلة فتتوزع التأخيرات على الطريق كله.',
         )),
+        box('example', L('In real life', 'من الواقع'), L(
+          'Karim’s 30% fall is not far-fetched. From October 2007 to March 2009, the S&P 500, an index of large US companies, fell about 57%, and it did not get back to its old high until March 2013. In 2020 it fell 34% in just over a month, then set a new record by August.',
+          'هبوط كريم بنسبة 30% ليس مبالغة. فمن أكتوبر 2007 إلى مارس 2009 هبط مؤشر S&P 500، الذي يضم كبرى الشركات الأمريكية، بنحو 57%، ولم يستعد قمته السابقة حتى مارس 2013. وفي عام 2020 هبط 34% في ما يزيد قليلًا على شهر، ثم سجّل رقمًا قياسيًا جديدًا بحلول أغسطس.',
+        )),
         keyIdea(L(
           '<p>Higher expected return comes with <strong>bigger falls</strong> along the way, so match the risk to when you need the money.</p>',
           '<p>العائد المتوقع الأعلى يأتي مع <strong>هبوط أكبر</strong> على الطريق، فاجعل المخاطرة تناسب موعد حاجتك للمال.</p>',
@@ -319,9 +327,13 @@ export const basics: Module = {
             'كثير من الصناديق يمكن بيعها في أي يوم عمل. سبب ترك المال لسنوات هو التقلبات: البيع أثناء الهبوط يحوّله إلى خسارة حقيقية.',
           ),
         ),
+        html(L(
+          '<p>Fraud is the other danger. For years, Bernard Madoff’s clients got statements showing <strong>unusually steady gains</strong>, even when markets fell. In December 2008 it emerged that there were no real investments: earlier investors had been paid with newer investors’ money, and about $65 billion on paper did not exist.</p>',
+          '<p>والاحتيال هو الخطر الآخر. فلسنوات تلقّى عملاء برنارد مادوف كشوف حسابات تُظهر <strong>أرباحًا ثابتة على نحو غير معتاد</strong>، حتى حين كانت الأسواق تهبط. وفي ديسمبر 2008 تبيّن أنه لا توجد استثمارات حقيقية: كان المستثمرون القدامى يُدفع لهم من أموال الجدد، ونحو 65 مليار دولار على الورق لم يكن لها وجود.</p>',
+        )),
         box('mistake', L('Watch out', 'انتبه'), L(
-          'Promises of high, guaranteed returns are a classic sign of a scam. Real investments never guarantee high returns.',
-          'وعود العوائد المرتفعة والمضمونة علامة تقليدية على الاحتيال. الاستثمارات الحقيقية لا تضمن عوائد مرتفعة أبدًا.',
+          'Promises of high, guaranteed returns are a classic sign of a scam. Returns that never wobble are a warning too.',
+          'وعود العوائد المرتفعة والمضمونة علامة تقليدية على الاحتيال. والعوائد التي لا تتذبذب أبدًا علامة تحذير أيضًا.',
         )),
         keyIdea(L(
           '<p>Build an <strong>emergency fund</strong> and clear expensive debt first; invest money you can leave alone for years.</p>',
