@@ -41,6 +41,7 @@ export const investing: Course = {
         { id: 'time-value', title: L('The time value of money', 'القيمة الزمنية للنقود') },
         { id: 'fixed-income', title: L('Bonds up close', 'السندات عن قرب') },
         { id: 'stocks-derivatives', title: L('Stocks, derivatives and alternatives', 'الأسهم والمشتقات والبدائل') },
+        { id: 'trading', title: L('How markets and trading work', 'كيف تعمل الأسواق والتداول') },
       ],
     },
   ],
@@ -55,5 +56,6 @@ export const investing: Course = {
     'time-value': () => import('./time-value').then((m) => m.timeValue),
     'fixed-income': () => import('./fixed-income').then((m) => m.fixedIncome),
     'stocks-derivatives': () => import('./stocks-derivatives').then((m) => m.stocksDerivatives),
+    trading: () => import('./trading').then((m) => m.trading),
   },
 }

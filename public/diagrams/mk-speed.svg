@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- Seconds one trade takes, log scale: (1) a person clicking, about 1; (2) an ordinary trading program, about 0.001; (3) a high-frequency trader, about 0.000001.
+       Numbers only: the title, caption and alt text are in the lesson, in the reader's language. -->
+  <line x1="12" y1="176" x2="308" y2="176" stroke="#D0E7E6" stroke-width="2"/>
+  <rect x="39.3" y="34" width="60" height="142" rx="8" fill="#293681"/>
+  <text x="69.3" y="24" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">1</text>
+  <text x="69.3" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">1</text>
+  <rect x="130.0" y="97" width="60" height="79" rx="8" fill="#4274D9"/>
+  <text x="160.0" y="87" font-size="16" font-weight="700" fill="#4274D9" text-anchor="middle">0.001</text>
+  <text x="160.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">2</text>
+  <rect x="220.7" y="160" width="60" height="16" rx="8" fill="#A8432B"/>
+  <text x="250.7" y="150" font-size="16" font-weight="700" fill="#A8432B" text-anchor="middle">0.000001</text>
+  <text x="250.7" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">3</text>
+</svg>
