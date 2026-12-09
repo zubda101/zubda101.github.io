@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- Share price from P = D1 / (r - g) with D1 = 3 and r = 8%, for growth of 0% to 4% a year: 37.50, 42.86, 50, 60, 75.
+       Numbers only: the title, caption and alt text are in the lesson, in the reader's language. -->
+  <line x1="12" y1="176" x2="308" y2="176" stroke="#D0E7E6" stroke-width="2"/>
+  <rect x="34.3" y="103.0" width="33.7" height="73.0" rx="8.0" fill="#95CCDD"/>
+  <text x="51.2" y="95.0" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">37.50</text>
+  <text x="51.2" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">0%</text>
+  <rect x="88.7" y="92.6" width="33.7" height="83.4" rx="8.0" fill="#4274D9"/>
+  <text x="105.6" y="84.6" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">42.86</text>
+  <text x="105.6" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">1%</text>
+  <rect x="143.1" y="78.7" width="33.7" height="97.3" rx="8.0" fill="#293681"/>
+  <text x="160.0" y="70.7" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">50</text>
+  <text x="160.0" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">2%</text>
+  <rect x="197.5" y="59.2" width="33.7" height="116.8" rx="8.0" fill="#4274D9"/>
+  <text x="214.4" y="51.2" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">60</text>
+  <text x="214.4" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">3%</text>
+  <rect x="251.9" y="30.0" width="33.7" height="146.0" rx="8.0" fill="#A8432B"/>
+  <text x="268.8" y="22.0" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">75</text>
+  <text x="268.8" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">4%</text>
+</svg>

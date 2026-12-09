@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- An order book. Left, green: bids, buyers waiting at 9.98 (500 shares), 9.97 (800), 9.96 (1,200). Right, rust: asks, sellers at 10.02 (400), 10.03 (900), 10.04 (1,500). Each label: price · shares.
+       Numbers only: the title, caption and alt text are in the lesson, in the reader's language. -->
+  <line x1="160" y1="10" x2="160" y2="190" stroke="#D0E7E6" stroke-width="2"/>
+  <rect x="120.7" y="26" width="33.3" height="22" rx="5" fill="#2B7A58"/>
+  <rect x="166" y="26" width="26.7" height="22" rx="5" fill="#A8432B"/>
+  <text x="152" y="68" font-size="14" font-weight="700" fill="#2B7A58" text-anchor="end">9.98 · 500</text>
+  <text x="168" y="68" font-size="14" font-weight="700" fill="#A8432B">10.02 · 400</text>
+  <rect x="100.7" y="84" width="53.3" height="22" rx="5" fill="#2B7A58"/>
+  <rect x="166" y="84" width="60.0" height="22" rx="5" fill="#A8432B"/>
+  <text x="152" y="126" font-size="14" font-weight="700" fill="#2B7A58" text-anchor="end">9.97 · 800</text>
+  <text x="168" y="126" font-size="14" font-weight="700" fill="#A8432B">10.03 · 900</text>
+  <rect x="74.0" y="142" width="80.0" height="22" rx="5" fill="#2B7A58"/>
+  <rect x="166" y="142" width="100.0" height="22" rx="5" fill="#A8432B"/>
+  <text x="152" y="184" font-size="14" font-weight="700" fill="#2B7A58" text-anchor="end">9.96 · 1,200</text>
+  <text x="168" y="184" font-size="14" font-weight="700" fill="#A8432B">10.04 · 1,500</text>
+</svg>

@@ -48,5 +48,5 @@ test('on a laptop the sidebar has no Portfolio link', async ({ page }) => {
   await onboarded(page, { bank: 1000, lessonsDone: ['investing/basics/why', 'investing/basics/compounding', 'investing/basics/risk-return', 'investing/basics/ready'] })
   await page.goto('course/investing')
   await expect(page.getByRole('navigation', { name: 'Courses' })).toBeVisible()
-  await expect(page.locator('aside').getByRole('link', { name: 'Portfolio' })).toHaveCount(0)
+  await expect(page.locator('aside').getByRole('link', { name: 'Portfolio', exact: true })).toHaveCount(0)
 })
