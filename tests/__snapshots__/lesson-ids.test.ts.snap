@@ -145,7 +145,14 @@ exports[`lesson ids > stay the same unless the change is deliberate 1`] = `
   "investing/capm": [
     "market-portfolio",
     "beta",
+    "capm-test",
     "factors",
+  ],
+  "investing/company-value": [
+    "multiples",
+    "dcf",
+    "growth",
+    "liabilities",
   ],
   "investing/diversification": [
     "diversify",
@@ -160,6 +167,12 @@ exports[`lesson ids > stay the same unless the change is deliberate 1`] = `
     "zero-coupon",
     "coupon-bonds",
     "credit",
+  ],
+  "investing/performance": [
+    "alpha-beta",
+    "luck-skill",
+    "fair-compare",
+    "efficiency",
   ],
   "investing/plan": [
     "goals",

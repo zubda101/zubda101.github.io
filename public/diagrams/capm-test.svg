@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 206" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- Testing the CAPM, illustrative: the theory line (blue) from 3% at beta 0 to 13% at beta 2 (market premium 5%), against a flatter measured line (rust, dashed) from 6% to 9%, with groups of shares at beta 0.5, 1 and 1.5. Across: beta. Up: average return.
+       Numbers only: the title, caption and alt text are in the lesson, in the reader's language. -->
+  <line x1="40" y1="176" x2="308" y2="176" stroke="#D0E7E6" stroke-width="2"/>
+  <line x1="40" y1="20" x2="40" y2="176" stroke="#D0E7E6" stroke-width="2"/>
+  <line x1="40" y1="142.6" x2="300" y2="31.1" stroke="#4274D9" stroke-width="4" stroke-linecap="round"/>
+  <line x1="40" y1="109.1" x2="300" y2="75.7" stroke="#A8432B" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 7"/>
+  <circle cx="105" cy="100.8" r="6.5" fill="#A8432B"/>
+  <circle cx="170" cy="92.4" r="6.5" fill="#A8432B"/>
+  <circle cx="235" cy="84.1" r="6.5" fill="#A8432B"/>
+  <text x="296" y="27.1" font-size="15" font-weight="700" fill="#4274D9" text-anchor="end">13%</text>
+  <text x="296" y="97.7" font-size="15" font-weight="700" fill="#A8432B" text-anchor="end">9%</text>
+  <text x="48" y="158.6" font-size="15" font-weight="700" fill="#4274D9">3%</text>
+  <text x="48" y="101.1" font-size="15" font-weight="700" fill="#A8432B">6%</text>
+  <text x="40" y="196" font-size="13" font-weight="600" fill="#5B678F" text-anchor="middle">0</text>
+  <text x="105" y="196" font-size="13" font-weight="600" fill="#5B678F" text-anchor="middle">0.5</text>
+  <text x="170" y="196" font-size="13" font-weight="600" fill="#5B678F" text-anchor="middle">1</text>
+  <text x="235" y="196" font-size="13" font-weight="600" fill="#5B678F" text-anchor="middle">1.5</text>
+  <text x="300" y="196" font-size="13" font-weight="600" fill="#5B678F" text-anchor="middle">2</text>
+</svg>

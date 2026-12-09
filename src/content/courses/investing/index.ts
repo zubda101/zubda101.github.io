@@ -52,6 +52,13 @@ export const investing: Course = {
         { id: 'capm', title: L('CAPM and factor models', 'نموذج تسعير الأصول الرأسمالية ونماذج العوامل') },
       ],
     },
+    {
+      label: L('Judging and valuing', 'الحكم والتقييم'),
+      items: [
+        { id: 'performance', title: L('Judging a fund’s performance', 'الحكم على أداء الصندوق') },
+        { id: 'company-value', title: L('Valuing a whole company', 'تقييم شركة كاملة') },
+      ],
+    },
   ],
   // Add a loader here (and a nav item above) when a module is written; items without one show "Soon".
   loaders: {
@@ -68,5 +75,7 @@ export const investing: Course = {
     'risk-return': () => import('./risk-return').then((m) => m.riskReturn),
     portfolios: () => import('./portfolios').then((m) => m.portfolios),
     capm: () => import('./capm').then((m) => m.capm),
+    performance: () => import('./performance').then((m) => m.performance),
+    'company-value': () => import('./company-value').then((m) => m.companyValue),
   },
 }

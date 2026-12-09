@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- Sahara Snacks (fictional), value of its shares in millions from three multiples of its peers, illustrative: (1) 12 x profit of 10 = 120, (2) 8 x EBITDA of 15 = 120, less debt 20, plus cash 5 = 105, (3) 1.5 x sales of 100 = 150.
+       Numbers only: the title, caption and alt text are in the lesson, in the reader's language. -->
+  <line x1="12" y1="176" x2="308" y2="176" stroke="#D0E7E6" stroke-width="2"/>
+  <rect x="30.7" y="59.2" width="61.2" height="116.8" rx="8" fill="#293681"/>
+  <text x="61.3" y="51.2" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">120</text>
+  <text x="61.3" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">1</text>
+  <rect x="129.4" y="73.8" width="61.2" height="102.2" rx="8" fill="#4274D9"/>
+  <text x="160" y="65.8" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">105</text>
+  <text x="160" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">2</text>
+  <rect x="228.1" y="30" width="61.2" height="146" rx="8" fill="#95CCDD"/>
+  <text x="258.7" y="22" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">150</text>
+  <text x="258.7" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">3</text>
+</svg>

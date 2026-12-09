@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- Cedar Fund (fictional), illustrative: its yearly alpha measured (1) against the market index, 3 points, and (2) against a model with the market, size and value, 0.5 points.
+       Numbers only: the title, caption and alt text are in the lesson, in the reader's language. -->
+  <line x1="12" y1="176" x2="308" y2="176" stroke="#D0E7E6" stroke-width="2"/>
+  <rect x="54" y="30" width="64" height="146" rx="8" fill="#293681"/>
+  <text x="86" y="22" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">3</text>
+  <text x="86" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">1</text>
+  <rect x="202" y="151.7" width="64" height="24.3" rx="8" fill="#4274D9"/>
+  <text x="234" y="143.7" font-size="16" font-weight="700" fill="#293681" text-anchor="middle">0.5</text>
+  <text x="234" y="198" font-size="14" font-weight="600" fill="#5B678F" text-anchor="middle">2</text>
+</svg>
