@@ -217,6 +217,16 @@ export const markets: Module = {
           `<h3>Equilibrium: no tendency to change</h3><p>Drop a marble into a bowl. It rolls around and comes to rest at the bottom. Nudge it, and it rolls back. Economists call that resting point an <strong>equilibrium</strong>: a state with no tendency to change.</p><p>In a market, the equilibrium is the price at which the quantity buyers want equals the quantity sellers offer. Put both curves on one graph, and it is where they cross. In the picture below, that is a price of 8 and 600 units a day.</p>`,
           `<h3>التوازن: لا ميل إلى التغير</h3><p>أسقط كرة زجاجية صغيرة في وعاء. ستتدحرج ثم تستقر في القاع. وإذا دفعتها قليلًا عادت. يسمي الاقتصاديون نقطة الاستقرار هذه <strong>توازنًا</strong>: حالة لا ميل فيها إلى التغير.</p><p>في السوق، التوازن هو السعر الذي تتساوى عنده الكمية التي يريدها المشترون والكمية التي يعرضها البائعون. ضع المنحنيين على رسم واحد، فيكون التوازن حيث يتقاطعان. في الرسم أدناه هو سعر 8 و600 وحدة يوميًا.</p>`,
         )),
+        diagram({
+          fig: L('Illustration', 'توضيح'),
+          title: L('Where supply meets demand', 'حيث يلتقي العرض بالطلب'),
+          src: '/diagrams/fe-market.svg',
+          alt: L(
+            'A falling demand line and a rising supply line cross at a price of 8 and 600 units. At a price of 10, a double arrow runs from 400 units on demand to 800 on supply; at 6, from 400 units on supply to 800 on demand.',
+            'خط طلب منحدر وخط عرض صاعد يتقاطعان عند سعر 8 و600 وحدة. عند سعر 10 يمتد سهم مزدوج من 400 وحدة على الطلب إلى 800 على العرض، وعند 6 من 400 وحدة على العرض إلى 800 على الطلب.',
+          ),
+          caption: L('Side: price. Bottom: units a day. Dark line: demand. Light line: supply. They cross at 8 and 600, the equilibrium. At 10, sellers offer 400 more than buyers want, a surplus; at 6, buyers want 400 more than sellers offer, a shortage. Illustrative numbers.', 'على الجانب: السعر. في الأسفل: الوحدات يوميًا. الخط الداكن: الطلب. الخط الفاتح: العرض. يتقاطعان عند 8 و600، وهذا هو التوازن. عند 10 يعرض البائعون 400 وحدة أكثر مما يريده المشترون، أي فائض، وعند 6 يريد المشترون 400 وحدة أكثر مما يعرضه البائعون، أي نقص. أرقام توضيحية.'),
+        }),
         html(L(
           `<h3>Why the market goes there</h3><p>The proof is by trying any other price. At 10, sellers offer 800 units but buyers want only 400: a <strong>surplus</strong>. Unsold goods pile up, and sellers cut prices to move them. At 6, buyers want 800 but only 400 are offered: a <strong>shortage</strong>. Buyers outbid one another and sellers raise prices.</p><p>Only at 8 does every unit offered find a buyer and every buyer who will pay 8 find a unit. Nothing pushes the price away, so it stays. Nobody has to plan it.</p>`,
           `<h3>لماذا تتجه السوق إلى هناك</h3><p>البرهان أن نجرب أي سعر آخر. عند 10 يعرض البائعون 800 وحدة لكن المشترين لا يريدون إلا 400: <strong>فائض</strong>. تتكدس السلع غير المبيعة، فيخفض البائعون الأسعار لتصريفها. وعند 6 يريد المشترون 800 ولا يُعرض إلا 400: <strong>نقص</strong>. يزايد المشترون بعضهم على بعض ويرفع البائعون الأسعار.</p><p>عند 8 فقط تجد كل وحدة معروضة مشتريًا، ويجد كل مشترٍ مستعد لدفع 8 وحدة. لا شيء يدفع السعر بعيدًا، فيبقى. ولا يحتاج أحد إلى التخطيط لذلك.</p>`,
