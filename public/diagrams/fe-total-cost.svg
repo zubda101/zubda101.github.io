@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
-  <!-- Wadi Farm (fictional): fixed cost (sky) flat at 120; variable cost (blue) 48 a worker; total cost (indigo) = both, 216 at 28 crates and 312 at 48. -->
+  <!-- Illustrative line: fixed cost (sky) flat at 120; variable cost (blue) 48 a worker; total cost (indigo) = both, 216 at 28 cases and 312 at 48. -->
   <line x1="50" y1="180" x2="300" y2="180" stroke="#D0E7E6" stroke-width="2"/>
   <line x1="50" y1="180" x2="50" y2="14" stroke="#D0E7E6" stroke-width="2"/>
   <line x1="50.0" y1="140.0" x2="278.8" y2="140.0" stroke="#95CCDD" stroke-width="4" stroke-linecap="round"/>

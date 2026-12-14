@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
-  <!-- Demand Q = 1400 − 100P (solid). A fall in price from 10 to 6 moves along it from 400 to 800 crates; a shift (dashed, Q = 1800 − 100P) means 800 crates at the same price of 10. -->
+  <!-- Demand Q = 1400 − 100P (solid). A fall in price from 10 to 6 moves along it from 400 to 800 units; a shift (dashed, Q = 1800 − 100P) means 800 units at the same price of 10. -->
   <line x1="50" y1="180" x2="300" y2="180" stroke="#D0E7E6" stroke-width="2"/>
   <line x1="50" y1="180" x2="50" y2="14" stroke="#D0E7E6" stroke-width="2"/>
   <line x1="144.3" y1="26.2" x2="272.9" y2="118.5" stroke="#293681" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 7"/>

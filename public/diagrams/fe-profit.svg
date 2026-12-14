@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
-  <!-- Wadi Farm (fictional) at a price of 10 (dashed): price meets marginal cost (indigo) at 54 crates, where average total cost (blue) is 6.67. The shaded area, (10 − 6.67) × 54 = 180, is the profit. -->
+  <!-- Illustrative line at a price of 10 (dashed): price meets marginal cost (indigo) at 54 cases, where average total cost (blue) is 6.67. The shaded area, (10 − 6.67) × 54 = 180, is the profit. -->
   <line x1="50" y1="180" x2="300" y2="180" stroke="#D0E7E6" stroke-width="2"/>
   <line x1="50" y1="180" x2="50" y2="14" stroke="#D0E7E6" stroke-width="2"/>
   <rect x="50.0" y="61.5" width="202.5" height="39.5" fill="#95CCDD"/>
