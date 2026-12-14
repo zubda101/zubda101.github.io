@@ -161,20 +161,20 @@ export const production: Module = {
           L('Economic profit versus accounting profit, and total revenue', 'الربح الاقتصادي مقابل الربح المحاسبي، والإيراد الكلي'),
         ]),
         html(L(
-          `<h3>Three kinds of firm</h3><p>Before asking what firms want, it helps to know what they are. In US law there are three main legal forms. A <strong>sole proprietorship</strong> has one owner, who in law is the business. A <strong>partnership</strong> has two or more owners who share it. A <strong>corporation</strong> is a separate legal person, owned by shareholders.</p><p>These are legal forms, not kinds of market: a corporation can be a small family company or a global giant. The table shows how the forms compare in number and in revenue.</p>`,
-          `<h3>ثلاثة أنواع من المنشآت</h3><p>قبل أن نسأل ماذا تريد المنشآت، يفيد أن نعرف ما هي. في القانون الأمريكي ثلاثة أشكال قانونية رئيسية. <strong>المنشأة الفردية</strong> لها مالك واحد، وهو في نظر القانون المنشأة نفسها. و<strong>شركة التضامن</strong> لها مالكان أو أكثر يتشاركونها. و<strong>الشركة المساهمة</strong> شخص قانوني مستقل يملكه المساهمون.</p><p>هذه أشكال قانونية، لا أنواع أسواق: فالشركة المساهمة قد تكون شركة عائلية صغيرة أو عملاقًا عالميًا. ويبيّن الجدول كيف تتقارن هذه الأشكال في العدد والإيرادات.</p>`,
+          `<h3>Three kinds of firm</h3><p>Before asking what firms want, it helps to know what they are. In US law there are three main legal forms. A <strong>sole proprietorship</strong> has one owner, who in law is the business. A <strong>partnership</strong> has two or more owners who share it. A <strong>corporation</strong> is a separate legal person, owned by shareholders.</p><p>These are legal forms, not kinds of market: a corporation can be a small family company or a global giant. The table compares them, with an everyday example of each.</p>`,
+          `<h3>ثلاثة أنواع من المنشآت</h3><p>قبل أن نسأل ماذا تريد المنشآت، يفيد أن نعرف ما هي. في القانون الأمريكي ثلاثة أشكال قانونية رئيسية. <strong>المنشأة الفردية</strong> لها مالك واحد، وهو في نظر القانون المنشأة نفسها. و<strong>شركة التضامن</strong> لها مالكان أو أكثر يتشاركونها. و<strong>الشركة المساهمة</strong> شخص قانوني مستقل يملكه المساهمون.</p><p>هذه أشكال قانونية، لا أنواع أسواق: فالشركة المساهمة قد تكون شركة عائلية صغيرة أو عملاقًا عالميًا. ويقارن الجدول بينها، مع مثال يومي لكل منها.</p>`,
         )),
         table(
-          [L('Form', 'الشكل'), L('Number of firms', 'عدد المنشآت'), L('Revenue', 'الإيرادات'), L('Owners can lose', 'ما قد يخسره المالكون')],
+          [L('Form', 'الشكل'), L('Owners', 'المالكون'), L('An everyday example', 'مثال يومي'), L('Owners can lose', 'ما قد يخسره المالكون')],
           [
-            [L('Sole proprietorships', 'المنشآت الفردية'), L('24.1 million (72%)', '24.1 مليون (72%)'), L('$1.3 trillion (4%)', '1.3 تريليون دولار (4%)'), L('Everything they own', 'كل ما يملكون')],
-            [L('Partnerships', 'شركات التضامن'), L('3.5 million (10%)', '3.5 مليون (10%)'), L('$5.1 trillion (15%)', '5.1 تريليون دولار (15%)'), L('Everything they own', 'كل ما يملكون')],
-            [L('Corporations', 'الشركات المساهمة'), L('5.9 million (18%)', '5.9 مليون (18%)'), L('$26.9 trillion (81%)', '26.9 تريليون دولار (81%)'), L('What they put in', 'ما وضعوه فيها')],
+            [L('Sole proprietorship', 'منشأة فردية'), L('One', 'مالك واحد'), L('A plumber who works alone', 'سباك يعمل وحده'), L('Everything they own', 'كل ما يملكون')],
+            [L('Partnership', 'شركة تضامن'), L('Two or more', 'اثنان أو أكثر'), L('Two friends who run a café together', 'صديقان يديران مقهى معًا'), L('Everything they own', 'كل ما يملكون')],
+            [L('Corporation', 'شركة مساهمة'), L('Shareholders, any number', 'مساهمون بأي عدد'), L('A small family company, or a global giant', 'شركة عائلية صغيرة، أو عملاق عالمي'), L('What they put in', 'ما وضعوه فيها')],
           ],
         ),
         html(L(
-          `<p>The figures are rounded US tax-return data from the Statistical Abstract of the United States, 2013 edition. Most firms are small sole proprietorships, but most of the money flows through corporations.</p>`,
-          `<p>الأرقام بيانات إقرارات ضريبية أمريكية مقربة، من الملخص الإحصائي للولايات المتحدة، طبعة 2013. معظم المنشآت منشآت فردية صغيرة، لكن معظم المال يمر عبر الشركات المساهمة.</p>`,
+          `<p>Count firms, and one-owner businesses are by far the most common. Count sales, and corporations take most of the money: nearly every large firm is one.</p>`,
+          `<p>إذا عددت المنشآت كانت المنشآت ذات المالك الواحد هي الأكثر بفارق كبير. وإذا عددت المبيعات أخذت الشركات المساهمة معظم المال: فكل منشأة كبيرة تقريبًا شركة مساهمة.</p>`,
         )),
         html(L(
           `<h3>Liability: how much can the owners lose?</h3><p>Take a small tree-trimming business. One day a tree comes down the wrong way, onto a house and the car parked beside it: $300,000 of damage. If the business is a sole proprietorship, the owner is personally liable. Once the business’s money runs out, the owner’s savings and even home can go to pay. In a partnership, each partner is on the hook in the same way.</p><p>If the business is a corporation whose owners bought 10 shares at $100 each, they can lose that $1,000 and no more. The company may fail, but their homes are safe. That is <strong>limited liability</strong>, and it is why people will invest in firms they do not run.</p>`,
