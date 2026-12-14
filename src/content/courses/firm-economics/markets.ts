@@ -1,5 +1,6 @@
 // Firm Level Economics, Unit 1: scarcity, allocation, demand, supply and equilibrium. It follows the outline and the
-// examples of the course's lectures (module 1), written anew. Market numbers are illustrations, used again in Unit 2.
+// examples of the course's lectures (module 1), written anew. Its market numbers follow one illustrative market, 5-kilo boxes of tomatoes at a
+// city's wholesale market (demand 1,400 − 100P, supply 100P − 200: $8 a box, 600 boxes a day), used again in Unit 2.
 import type { Module } from '../../types'
 import { L, box, cover, diagram, exercise, formula, html, mcq, objectives, section, table, takeaways } from '../../helpers'
 
@@ -20,8 +21,8 @@ const questions = [
     [L('About $1,000 of interest he gave up', 'نحو 1,000 دولار من الفوائد التي تخلى عنها'), L('Nothing, because he borrowed nothing', 'لا شيء، لأنه لم يقترض شيئًا'), L('$20,000 a second time', '20,000 دولار مرة أخرى')], 0,
     L('Cash has an opportunity cost. The $20,000 could have kept earning 5%, about $1,000 a year. He pays that interest too, to himself, by giving it up.', 'للنقد تكلفة فرصة بديلة. كان يمكن أن تبقى الـ 20,000 دولار تكسب 5%، أي نحو 1,000 دولار في السنة. هو يدفع هذه الفائدة أيضًا، لنفسه، حين يتخلى عنها.')),
   mcq(P, W, 4, 'read-demand',
-    L('On the demand curve in the picture, the price falls from 10 to 6. What happens?', 'على منحنى الطلب في الرسم، ينخفض السعر من 10 إلى 6. ماذا يحدث؟'),
-    [L('The quantity demanded rises from 400 to 800: a move along the curve', 'ترتفع الكمية المطلوبة من 400 إلى 800: حركة على المنحنى نفسه'), L('Demand shifts to the right', 'ينتقل منحنى الطلب إلى اليمين'), L('The quantity demanded falls', 'تنخفض الكمية المطلوبة')], 0,
+    L('On the demand curve in the picture, the price of a box of tomatoes falls from $10 to $6. What happens?', 'على منحنى الطلب في الرسم، ينخفض سعر صندوق الطماطم من 10 إلى 6 دولارات. ماذا يحدث؟'),
+    [L('The quantity demanded rises from 400 to 800 boxes a day: a move along the curve', 'ترتفع الكمية المطلوبة من 400 إلى 800 صندوق يوميًا: حركة على المنحنى نفسه'), L('Demand shifts to the right', 'ينتقل منحنى الطلب إلى اليمين'), L('The quantity demanded falls', 'تنخفض الكمية المطلوبة')], 0,
     L('A change in the good’s own price moves buyers along the same curve. That is a change in quantity demanded. The curve itself stays where it is.', 'تغير سعر السلعة نفسها يحرك المشترين على المنحنى نفسه. وهذا تغير في الكمية المطلوبة. أما المنحنى نفسه فيبقى مكانه.')),
   mcq(P, W, 5, 'tomato-study',
     L('A medical study reports that eating tomatoes lowers the risk of heart disease. In the tomato market, this is…', 'تقول دراسة طبية إن أكل الطماطم يخفض خطر أمراض القلب. في سوق الطماطم، هذا…'),
@@ -36,9 +37,9 @@ const questions = [
     [L('It shifts back: fewer bushels are offered at every price', 'ينتقل إلى الخلف: يُعرض عدد أقل من البوشلات عند كل سعر'), L('Farmers move down along the same supply curve', 'يتحرك المزارعون نزولًا على منحنى العرض نفسه'), L('It shifts right, because farmers need more income', 'ينتقل إلى اليمين، لأن المزارعين يحتاجون دخلًا أكبر')], 0,
     L('The drought is not the price of corn; it changes what farmers can grow. At any price, they now bring less to market, so the whole supply curve moves back, a change in supply.', 'الجفاف ليس سعر الذرة، بل يغير ما يستطيع المزارعون زراعته. عند أي سعر يجلبون الآن أقل إلى السوق، فينتقل منحنى العرض كله إلى الخلف، أي يتغير العرض.')),
   mcq(P, W, 8, 'surplus',
-    L('In the market in the picture the price is 10, above the equilibrium of 8. What happens next?', 'في السوق التي في الرسم السعر 10، فوق سعر التوازن 8. ماذا يحدث بعد ذلك؟'),
-    [L('Sellers offer 800 but buyers want 400, so sellers cut the price', 'يعرض البائعون 800 لكن المشترين يريدون 400، فيخفض البائعون السعر'), L('Buyers want more than is offered, so the price rises', 'يريد المشترون أكثر من المعروض، فيرتفع السعر'), L('Nothing: any price can last', 'لا شيء: أي سعر يمكن أن يستمر')], 0,
-    L('Above equilibrium there is a surplus: goods pile up unsold. Sellers who want to sell them cut prices, and that pressure lasts until the price is back at 8.', 'فوق التوازن يوجد فائض: تتكدس سلع لا تُباع. والبائعون الذين يريدون بيعها يخفضون الأسعار، ويستمر هذا الضغط حتى يعود السعر إلى 8.')),
+    L('In the tomato market in the picture, the price is $10 a box, above the equilibrium of $8. What happens next?', 'في سوق الطماطم التي في الرسم السعر 10 دولارات للصندوق، فوق سعر التوازن 8 دولارات. ماذا يحدث بعد ذلك؟'),
+    [L('Growers offer 800 boxes but buyers want 400, so sellers cut the price', 'يعرض المزارعون 800 صندوق لكن المشترين يريدون 400، فيخفض البائعون السعر'), L('Buyers want more than is offered, so the price rises', 'يريد المشترون أكثر من المعروض، فيرتفع السعر'), L('Nothing: any price can last', 'لا شيء: أي سعر يمكن أن يستمر')], 0,
+    L('Above equilibrium there is a surplus: boxes pile up unsold. Sellers who want to sell them cut prices, and that pressure lasts until the price is back at $8.', 'فوق التوازن يوجد فائض: تتكدس صناديق لا تُباع. والبائعون الذين يريدون بيعها يخفضون الأسعار، ويستمر هذا الضغط حتى يعود السعر إلى 8 دولارات.')),
   mcq(P, W, 9, 'harvest',
     L('Bad weather and disease cut the cocoa harvest in West Africa, where most of the world’s cocoa grows. What happens in the cocoa market?', 'قلّص الطقس السيئ والأمراض محصول الكاكاو في غرب أفريقيا، حيث يُزرع معظم كاكاو العالم. ماذا يحدث في سوق الكاكاو؟'),
     [L('Supply shifts back: the price rises and the quantity sold falls', 'ينتقل العرض إلى الخلف: يرتفع السعر وتنخفض الكمية المبيعة'), L('Demand shifts back: the price and the quantity both fall', 'ينتقل الطلب إلى الخلف: ينخفض السعر والكمية معًا'), L('The price stays the same, but shops run out', 'يبقى السعر كما هو، لكن المتاجر تنفد منها السلعة')], 0,
@@ -148,24 +149,28 @@ export const markets: Module = {
           `<p>Every demand curve carries a silent condition. While we change the price, incomes, tastes and the prices of other goods stay frozen. Economists use the Latin phrase <em>ceteris paribus</em>, “other things equal”. When one of those other things changes, the curve itself moves, which is the second half of this lesson.</p>`,
           `<p>كل منحنى طلب يحمل شرطًا صامتًا. بينما نغير السعر تبقى الدخول والأذواق وأسعار السلع الأخرى ثابتة. ويستخدم الاقتصاديون العبارة اللاتينية <em>ceteris paribus</em>، أي «مع بقاء الأشياء الأخرى متساوية». وحين يتغير أحد هذه الأشياء الأخرى ينتقل المنحنى نفسه، وهذا هو النصف الثاني من هذا الدرس.</p>`,
         )),
+        html(L(
+          `<h3>A market to follow: tomatoes</h3><p>Numbers are easier to read with a real good behind them. So this unit and the next follow one market: boxes of tomatoes, 5 kilos each, at a city’s wholesale vegetable market, priced in dollars. Shops, restaurants and families buy there. At $10 a box, buyers take 400 boxes a day; at $6 a box, they take 800. The picture below draws that demand line.</p>`,
+          `<h3>سوق نتابعها: الطماطم</h3><p>تسهل قراءة الأرقام حين تقف وراءها سلعة حقيقية. لذلك تتابع هذه الوحدة والتي تليها سوقًا واحدة: صناديق طماطم وزن كل منها 5 كيلوغرامات في سوق الخضار بالجملة في إحدى المدن، وأسعارها بالدولار. يشتري منها أصحاب المتاجر والمطاعم والأسر. عند 10 دولارات للصندوق يأخذ المشترون 400 صندوق يوميًا، وعند 6 دولارات يأخذون 800. والرسم أدناه يمثل خط الطلب هذا.</p>`,
+        )),
         diagram({
           fig: L('Illustration', 'توضيح'),
           title: L('Moving along demand, and shifting it', 'الحركة على منحنى الطلب، وانتقاله'),
           src: '/diagrams/fe-demand.svg',
           alt: L(
-            'A straight demand line sloping down. A fall in price from 10 to 6 moves along it from 400 to 800 units. A dashed line to the right shows 800 units wanted at the same price of 10.',
-            'خط طلب مستقيم ينحدر إلى الأسفل. انخفاض السعر من 10 إلى 6 يتحرك عليه من 400 إلى 800 وحدة. وخط متقطع إلى اليمين يبيّن أن 800 وحدة مطلوبة عند السعر نفسه 10.',
+            'A straight demand line for boxes of tomatoes, sloping down. A fall in price from $10 to $6 a box moves along it from 400 to 800 boxes a day. A dashed line to the right shows 800 boxes wanted at the same price of $10.',
+            'خط طلب مستقيم على صناديق الطماطم ينحدر إلى الأسفل. انخفاض السعر من 10 إلى 6 دولارات للصندوق يتحرك عليه من 400 إلى 800 صندوق يوميًا. وخط متقطع إلى اليمين يبيّن أن 800 صندوق مطلوبة عند السعر نفسه، 10 دولارات.',
           ),
-          caption: L('Side: price. Bottom: units a day. Grey arrow: a lower price, more bought, on the same line. Blue arrow: the whole line moves right, so more is wanted at the same price. Illustrative numbers.', 'على الجانب: السعر. في الأسفل: الوحدات يوميًا. السهم الرمادي: سعر أقل وشراء أكثر على الخط نفسه. السهم الأزرق: الخط كله ينتقل إلى اليمين، فيُطلب أكثر عند السعر نفسه. أرقام توضيحية.'),
+          caption: L('Side: price, in dollars a box. Bottom: boxes of tomatoes a day. Grey arrow: a lower price, more boxes bought, on the same line. Blue arrow: the whole line moves right, so buyers want 800 boxes even at $10. Illustrative numbers.', 'على الجانب: السعر بالدولار للصندوق. في الأسفل: صناديق الطماطم يوميًا. السهم الرمادي: سعر أقل وصناديق أكثر على الخط نفسه. السهم الأزرق: الخط كله ينتقل إلى اليمين، فيريد المشترون 800 صندوق حتى عند 10 دولارات. أرقام توضيحية.'),
         }),
         exercise('fmkt-q004'),
         html(L(
-          `<h3>Where demand curves come from</h3><p>No two buyers are alike. At a price of 10, one family buys none, another buys three. The demand curve shows the quantity to expect at each price, an average over many buyers; individual choices scatter around it, most close by and a few far off.</p><p>Firms work hard to learn that average. A supermarket loyalty card records what each household buys, and at what price, week after week. Records of home sale prices are public in many places. Census data show incomes and family sizes street by street. Statisticians turn all this into estimated demand curves.</p>`,
-          `<h3>من أين تأتي منحنيات الطلب</h3><p>لا يتشابه مشتريان. عند سعر 10 لا تشتري أسرة شيئًا، وتشتري أخرى ثلاث وحدات. منحنى الطلب يبيّن الكمية المتوقعة عند كل سعر، أي متوسطًا لكثير من المشترين. وتتوزع الاختيارات الفردية حوله: معظمها قريب، وقليل منها بعيد.</p><p>والمنشآت تبذل جهدًا كبيرًا لمعرفة هذا المتوسط. بطاقة الولاء في المتجر الكبير تسجل ما تشتريه كل أسرة، وبأي سعر، أسبوعًا بعد أسبوع. وسجلات أسعار بيع المنازل علنية في أماكن كثيرة. وبيانات التعداد تبيّن الدخول وأحجام الأسر شارعًا بشارع. ويحول الإحصائيون كل ذلك إلى منحنيات طلب تقديرية.</p>`,
+          `<h3>Where demand curves come from</h3><p>No two buyers are alike. At $10 a box of tomatoes, one family buys none, another buys three. The demand curve shows the quantity to expect at each price, an average over many buyers; individual choices scatter around it, most close by and a few far off.</p><p>Firms work hard to learn that average. A supermarket loyalty card records what each household buys, and at what price, week after week. Records of home sale prices are public in many places. Census data show incomes and family sizes street by street. Statisticians turn all this into estimated demand curves.</p>`,
+          `<h3>من أين تأتي منحنيات الطلب</h3><p>لا يتشابه مشتريان. عند 10 دولارات لصندوق الطماطم لا تشتري أسرة شيئًا، وتشتري أخرى ثلاثة صناديق. منحنى الطلب يبيّن الكمية المتوقعة عند كل سعر، أي متوسطًا لكثير من المشترين. وتتوزع الاختيارات الفردية حوله: معظمها قريب، وقليل منها بعيد.</p><p>والمنشآت تبذل جهدًا كبيرًا لمعرفة هذا المتوسط. بطاقة الولاء في المتجر الكبير تسجل ما تشتريه كل أسرة، وبأي سعر، أسبوعًا بعد أسبوع. وسجلات أسعار بيع المنازل علنية في أماكن كثيرة. وبيانات التعداد تبيّن الدخول وأحجام الأسر شارعًا بشارع. ويحول الإحصائيون كل ذلك إلى منحنيات طلب تقديرية.</p>`,
         )),
         html(L(
-          `<h3>Two kinds of change</h3><p>Economists use two phrases that sound alike and mean different things. A <strong>change in quantity demanded</strong> is a move along a fixed curve. Only one thing causes it: a change in the good’s own price.</p><p>A <strong>change in demand</strong> is a shift of the whole curve. Anything other than the good’s own price can cause it: tastes, incomes, the prices of other goods, news. Suppose a medical study reports that tomatoes help prevent heart disease. At every price, people now want more tomatoes. The curve moves right.</p>`,
-          `<h3>نوعان من التغير</h3><p>يستخدم الاقتصاديون عبارتين متشابهتين في اللفظ مختلفتين في المعنى. <strong>التغير في الكمية المطلوبة</strong> حركة على منحنى ثابت. ولا يسببه إلا شيء واحد: تغير سعر السلعة نفسها.</p><p>أما <strong>التغير في الطلب</strong> فهو انتقال المنحنى كله. ويسببه أي شيء غير سعر السلعة نفسها: الأذواق والدخول وأسعار السلع الأخرى والأخبار. افترض أن دراسة طبية قالت إن الطماطم تساعد على الوقاية من أمراض القلب. عند كل سعر صار الناس يريدون طماطم أكثر. فينتقل المنحنى إلى اليمين.</p>`,
+          `<h3>Two kinds of change</h3><p>Economists use two phrases that sound alike and mean different things. A <strong>change in quantity demanded</strong> is a move along a fixed curve. Only one thing causes it: a change in the good’s own price.</p><p>A <strong>change in demand</strong> is a shift of the whole curve. Anything other than the good’s own price can cause it: tastes, incomes, the prices of other goods, news. Suppose a medical study reports that tomatoes help prevent heart disease. At every price, people now want more tomatoes. The curve moves right: in the picture, buyers who took 400 boxes a day at $10 now want 800.</p>`,
+          `<h3>نوعان من التغير</h3><p>يستخدم الاقتصاديون عبارتين متشابهتين في اللفظ مختلفتين في المعنى. <strong>التغير في الكمية المطلوبة</strong> حركة على منحنى ثابت. ولا يسببه إلا شيء واحد: تغير سعر السلعة نفسها.</p><p>أما <strong>التغير في الطلب</strong> فهو انتقال المنحنى كله. ويسببه أي شيء غير سعر السلعة نفسها: الأذواق والدخول وأسعار السلع الأخرى والأخبار. افترض أن دراسة طبية قالت إن الطماطم تساعد على الوقاية من أمراض القلب. عند كل سعر صار الناس يريدون طماطم أكثر. فينتقل المنحنى إلى اليمين: في الرسم، المشترون الذين كانوا يأخذون 400 صندوق يوميًا عند 10 دولارات صاروا يريدون 800.</p>`,
         )),
         table(
           [L('What happens', 'ما يحدث'), L('On the graph', 'على الرسم'), L('The right words', 'التعبير الصحيح')],
@@ -204,8 +209,8 @@ export const markets: Module = {
           L('How to predict what a shock does to price and quantity', 'كيف نتوقع أثر صدمة في السعر والكمية'),
         ]),
         html(L(
-          `<h3>The supply curve</h3><p>The <strong>supply</strong> of a good is the list of how much sellers are willing to offer at each price, with everything else held the same. Like demand, it is a relationship, not a number.</p><p>Supply slopes up. To make more, a firm has to hire extra workers, run overtime at higher pay, or use machines and land less suited to the job. Each extra unit costs more to make than the one before, so sellers offer more only at a higher price.</p>`,
-          `<h3>منحنى العرض</h3><p><strong>العرض</strong> من سلعة هو قائمة الكميات التي يرغب البائعون في عرضها عند كل سعر، مع بقاء كل شيء آخر على حاله. وهو مثل الطلب علاقة، لا رقم.</p><p>العرض يصعد إلى الأعلى. لكي تنتج المنشأة أكثر عليها أن توظف عمالًا إضافيين، أو تشغّل ساعات إضافية بأجر أعلى، أو تستخدم آلات وأراضي أقل ملاءمة للعمل. كل وحدة إضافية تكلف أكثر من سابقتها، فلا يعرض البائعون أكثر إلا بسعر أعلى.</p>`,
+          `<h3>The supply curve</h3><p>The <strong>supply</strong> of a good is the list of how much sellers are willing to offer at each price, with everything else held the same. Like demand, it is a relationship, not a number.</p><p>Supply slopes up. To make more, a firm has to hire extra workers, run overtime at higher pay, or use machines and land less suited to the job. Each extra unit costs more to make than the one before, so sellers offer more only at a higher price. For tomato growers that means more pickers and more greenhouse space: they send 800 boxes a day to market at $10 a box, but only 400 at $6.</p>`,
+          `<h3>منحنى العرض</h3><p><strong>العرض</strong> من سلعة هو قائمة الكميات التي يرغب البائعون في عرضها عند كل سعر، مع بقاء كل شيء آخر على حاله. وهو مثل الطلب علاقة، لا رقم.</p><p>العرض يصعد إلى الأعلى. لكي تنتج المنشأة أكثر عليها أن توظف عمالًا إضافيين، أو تشغّل ساعات إضافية بأجر أعلى، أو تستخدم آلات وأراضي أقل ملاءمة للعمل. كل وحدة إضافية تكلف أكثر من سابقتها، فلا يعرض البائعون أكثر إلا بسعر أعلى. وبالنسبة لمزارعي الطماطم يعني ذلك مزيدًا من عمال القطف ومن مساحة البيوت المحمية: يرسلون إلى السوق 800 صندوق يوميًا عند 10 دولارات للصندوق، و400 فقط عند 6 دولارات.</p>`,
         )),
         formula('Qs = h(P)', L('The quantity supplied, Qs, depends on the price, P. A higher price brings out more.', 'الكمية المعروضة Qs تعتمد على السعر P. والسعر الأعلى يستدعي كمية أكبر.')),
         html(L(
@@ -214,29 +219,29 @@ export const markets: Module = {
         )),
         exercise('fmkt-q007'),
         html(L(
-          `<h3>Equilibrium: no tendency to change</h3><p>Drop a marble into a bowl. It rolls around and comes to rest at the bottom. Nudge it, and it rolls back. Economists call that resting point an <strong>equilibrium</strong>: a state with no tendency to change.</p><p>In a market, the equilibrium is the price at which the quantity buyers want equals the quantity sellers offer. Put both curves on one graph, and it is where they cross. In the picture below, that is a price of 8 and 600 units a day.</p>`,
-          `<h3>التوازن: لا ميل إلى التغير</h3><p>أسقط كرة زجاجية صغيرة في وعاء. ستتدحرج ثم تستقر في القاع. وإذا دفعتها قليلًا عادت. يسمي الاقتصاديون نقطة الاستقرار هذه <strong>توازنًا</strong>: حالة لا ميل فيها إلى التغير.</p><p>في السوق، التوازن هو السعر الذي تتساوى عنده الكمية التي يريدها المشترون والكمية التي يعرضها البائعون. ضع المنحنيين على رسم واحد، فيكون التوازن حيث يتقاطعان. في الرسم أدناه هو سعر 8 و600 وحدة يوميًا.</p>`,
+          `<h3>Equilibrium: no tendency to change</h3><p>Drop a marble into a bowl. It rolls around and comes to rest at the bottom. Nudge it, and it rolls back. Economists call that resting point an <strong>equilibrium</strong>: a state with no tendency to change.</p><p>In a market, the equilibrium is the price at which the quantity buyers want equals the quantity sellers offer. Put both curves on one graph, and it is where they cross. In the tomato market, the picture below shows it at $8 a box and 600 boxes a day.</p>`,
+          `<h3>التوازن: لا ميل إلى التغير</h3><p>أسقط كرة زجاجية صغيرة في وعاء. ستتدحرج ثم تستقر في القاع. وإذا دفعتها قليلًا عادت. يسمي الاقتصاديون نقطة الاستقرار هذه <strong>توازنًا</strong>: حالة لا ميل فيها إلى التغير.</p><p>في السوق، التوازن هو السعر الذي تتساوى عنده الكمية التي يريدها المشترون والكمية التي يعرضها البائعون. ضع المنحنيين على رسم واحد، فيكون التوازن حيث يتقاطعان. وفي سوق الطماطم يبيّن الرسم أدناه أنه 8 دولارات للصندوق و600 صندوق يوميًا.</p>`,
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
           title: L('Where supply meets demand', 'حيث يلتقي العرض بالطلب'),
           src: '/diagrams/fe-market.svg',
           alt: L(
-            'A falling demand line and a rising supply line cross at a price of 8 and 600 units. At a price of 10, a double arrow runs from 400 units on demand to 800 on supply; at 6, from 400 units on supply to 800 on demand.',
-            'خط طلب منحدر وخط عرض صاعد يتقاطعان عند سعر 8 و600 وحدة. عند سعر 10 يمتد سهم مزدوج من 400 وحدة على الطلب إلى 800 على العرض، وعند 6 من 400 وحدة على العرض إلى 800 على الطلب.',
+            'A falling demand line and a rising supply line for boxes of tomatoes cross at $8 a box and 600 boxes a day. At $10, a double arrow runs from 400 boxes on demand to 800 on supply; at $6, from 400 boxes on supply to 800 on demand.',
+            'خط طلب منحدر وخط عرض صاعد لصناديق الطماطم يتقاطعان عند 8 دولارات للصندوق و600 صندوق يوميًا. عند 10 دولارات يمتد سهم مزدوج من 400 صندوق على الطلب إلى 800 على العرض، وعند 6 دولارات من 400 صندوق على العرض إلى 800 على الطلب.',
           ),
-          caption: L('Side: price. Bottom: units a day. Dark line: demand. Light line: supply. They cross at 8 and 600, the equilibrium. At 10, sellers offer 400 more than buyers want, a surplus; at 6, buyers want 400 more than sellers offer, a shortage. Illustrative numbers.', 'على الجانب: السعر. في الأسفل: الوحدات يوميًا. الخط الداكن: الطلب. الخط الفاتح: العرض. يتقاطعان عند 8 و600، وهذا هو التوازن. عند 10 يعرض البائعون 400 وحدة أكثر مما يريده المشترون، أي فائض، وعند 6 يريد المشترون 400 وحدة أكثر مما يعرضه البائعون، أي نقص. أرقام توضيحية.'),
+          caption: L('Side: dollars a box. Bottom: boxes a day. Dark line: demand. Light line: supply. They cross at $8 and 600 boxes, the equilibrium. At $10, growers offer 400 boxes more than buyers want, a surplus; at $6, buyers want 400 boxes more than growers offer, a shortage. Illustrative numbers.', 'على الجانب: الدولارات للصندوق. في الأسفل: الصناديق يوميًا. الخط الداكن: الطلب. الخط الفاتح: العرض. يتقاطعان عند التوازن: 8 دولارات و600 صندوق. عند 10 دولارات يعرض المزارعون 400 صندوق أكثر مما يريده المشترون، أي فائض، وعند 6 دولارات يريد المشترون 400 صندوق أكثر من المعروض، أي نقص. أرقام توضيحية.'),
         }),
         html(L(
-          `<h3>Why the market goes there</h3><p>The proof is by trying any other price. At 10, sellers offer 800 units but buyers want only 400: a <strong>surplus</strong>. Unsold goods pile up, and sellers cut prices to move them. At 6, buyers want 800 but only 400 are offered: a <strong>shortage</strong>. Buyers outbid one another and sellers raise prices.</p><p>Only at 8 does every unit offered find a buyer and every buyer who will pay 8 find a unit. Nothing pushes the price away, so it stays. Nobody has to plan it.</p>`,
-          `<h3>لماذا تتجه السوق إلى هناك</h3><p>البرهان أن نجرب أي سعر آخر. عند 10 يعرض البائعون 800 وحدة لكن المشترين لا يريدون إلا 400: <strong>فائض</strong>. تتكدس السلع غير المبيعة، فيخفض البائعون الأسعار لتصريفها. وعند 6 يريد المشترون 800 ولا يُعرض إلا 400: <strong>نقص</strong>. يزايد المشترون بعضهم على بعض ويرفع البائعون الأسعار.</p><p>عند 8 فقط تجد كل وحدة معروضة مشتريًا، ويجد كل مشترٍ مستعد لدفع 8 وحدة. لا شيء يدفع السعر بعيدًا، فيبقى. ولا يحتاج أحد إلى التخطيط لذلك.</p>`,
+          `<h3>Why the market goes there</h3><p>The proof is by trying any other price. At $10 a box, growers bring 800 boxes but buyers want only 400: a <strong>surplus</strong>. Unsold tomatoes pile up and start to go soft, so sellers cut prices to move them. At $6, buyers want 800 boxes but only 400 are offered: a <strong>shortage</strong>. Buyers outbid one another and sellers raise prices.</p><p>Only at $8 does every box offered find a buyer and every buyer who will pay $8 find a box. Nothing pushes the price away, so it stays. Nobody has to plan it.</p>`,
+          `<h3>لماذا تتجه السوق إلى هناك</h3><p>البرهان أن نجرب أي سعر آخر. عند 10 دولارات للصندوق يجلب المزارعون 800 صندوق لكن المشترين لا يريدون إلا 400: <strong>فائض</strong>. تتكدس الطماطم غير المبيعة وتبدأ في التلف، فيخفض البائعون الأسعار لتصريفها. وعند 6 دولارات يريد المشترون 800 صندوق ولا يُعرض إلا 400: <strong>نقص</strong>. يزايد المشترون بعضهم على بعض ويرفع البائعون الأسعار.</p><p>عند 8 دولارات فقط يجد كل صندوق معروض مشتريًا، ويجد كل مشترٍ مستعد لدفع 8 دولارات صندوقًا. لا شيء يدفع السعر بعيدًا، فيبقى. ولا يحتاج أحد إلى التخطيط لذلك.</p>`,
         )),
         table(
-          [L('Price', 'السعر'), L('Buyers want', 'يريد المشترون'), L('Sellers offer', 'يعرض البائعون'), L('Result', 'النتيجة')],
+          [L('Price per box', 'سعر الصندوق'), L('Buyers want (boxes a day)', 'يريد المشترون (صناديق يوميًا)'), L('Growers offer (boxes a day)', 'يعرض المزارعون (صناديق يوميًا)'), L('Result', 'النتيجة')],
           [
-            [L('10', '10'), L('400', '400'), L('800', '800'), L('Surplus of 400: price falls', 'فائض 400: ينخفض السعر')],
-            [L('8', '8'), L('600', '600'), L('600', '600'), L('Equilibrium: price stays', 'توازن: يبقى السعر')],
-            [L('6', '6'), L('800', '800'), L('400', '400'), L('Shortage of 400: price rises', 'نقص 400: يرتفع السعر')],
+            [L('$10', '10 دولارات'), L('400', '400'), L('800', '800'), L('Surplus of 400 boxes: price falls', 'فائض 400 صندوق: ينخفض السعر')],
+            [L('$8', '8 دولارات'), L('600', '600'), L('600', '600'), L('Equilibrium: price stays', 'توازن: يبقى السعر')],
+            [L('$6', '6 دولارات'), L('800', '800'), L('400', '400'), L('Shortage of 400 boxes: price rises', 'نقص 400 صندوق: يرتفع السعر')],
           ],
         ),
         exercise('fmkt-q008'),
@@ -249,10 +254,10 @@ export const markets: Module = {
           title: L('A bad harvest moves supply back', 'المحصول السيئ ينقل العرض إلى الخلف'),
           src: '/diagrams/fe-equilibrium.svg',
           alt: L(
-            'A falling demand line and a rising supply line cross at a price of 8 and 600 units. A dashed supply line further left crosses demand at 10 and 400 units.',
-            'خط طلب منحدر وخط عرض صاعد يتقاطعان عند سعر 8 و600 وحدة. وخط عرض متقطع إلى اليسار يقطع الطلب عند 10 و400 وحدة.',
+            'A falling demand line and a rising supply line for boxes of tomatoes cross at $8 a box and 600 boxes a day. A dashed supply line further left crosses demand at $10 and 400 boxes.',
+            'خط طلب منحدر وخط عرض صاعد لصناديق الطماطم يتقاطعان عند 8 دولارات للصندوق و600 صندوق يوميًا. وخط عرض متقطع إلى اليسار يقطع الطلب عند 10 دولارات و400 صندوق.',
           ),
-          caption: L('Dark line: demand. Light line: supply, crossing at 8 and 600. After the bad harvest, supply (dashed) moves back: the price rises to 10 and the quantity falls to 400. Illustrative numbers.', 'الخط الداكن: الطلب. الخط الفاتح: العرض، ويتقاطعان عند 8 و600. بعد المحصول السيئ ينتقل العرض (المتقطع) إلى الخلف: يرتفع السعر إلى 10 وتنخفض الكمية إلى 400. أرقام توضيحية.'),
+          caption: L('The tomato market again. Dark line: demand. Light line: supply, crossing at $8 a box and 600 boxes a day. If a heatwave ruins part of the crop, supply (dashed) moves back: the price rises to $10 and sales fall to 400 boxes. Cocoa took the same path. Illustrative numbers.', 'سوق الطماطم مرة أخرى. الخط الداكن: الطلب. الخط الفاتح: العرض، ويتقاطعان عند 8 دولارات للصندوق و600 صندوق يوميًا. إذا أتلفت موجة حر جزءًا من المحصول ينتقل العرض (المتقطع) إلى الخلف: يرتفع السعر إلى 10 دولارات وتنخفض المبيعات إلى 400 صندوق. وقد سلك الكاكاو الطريق نفسه. أرقام توضيحية.'),
         }),
         box('keypoint', L('An analyst’s three steps', 'خطوات المحلل الثلاث'), L(
           `<p>First, decide which curve the news moves: what buyers want, or what sellers can offer. Second, decide which way it moves. Third, find the new crossing and read off what happens to the price and to the quantity. For the cocoa harvest: supply, back, so the price rises and the quantity falls.</p>`,
