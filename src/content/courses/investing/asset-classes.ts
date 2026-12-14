@@ -149,8 +149,8 @@ export const assetClasses: Module = {
           caption: L('Years from purchase. Dark: the 50 paid. Blue: the price rise. Light: the dividend. Illustrative figures.', 'السنوات منذ الشراء. الداكن: الـ50 المدفوعة. الأزرق: ارتفاع السعر. الفاتح: التوزيعات. أرقام توضيحية.'),
         }),
         box('example', L('In real life', 'من الواقع'), L(
-          'Kodak was a household name for a century, and one of its engineers built the first digital camera in 1975. Yet as film sales collapsed, the company filed for bankruptcy in 2012. When it came out in 2013, its old shares were cancelled: the people who owned them got nothing.',
-          'كانت كوداك اسمًا مألوفًا في كل بيت طوال قرن، وصنع أحد مهندسيها أول كاميرا رقمية عام 1975. ومع ذلك، حين انهارت مبيعات الأفلام، أشهرت الشركة إفلاسها عام 2012. وعندما خرجت منه عام 2013 أُلغيت أسهمها القديمة: لم يحصل أصحابها على شيء.',
+          'Bed Bath &amp; Beyond was a well-known US home-goods chain for more than 50 years. In April 2023 it filed for bankruptcy and began closing its shops. That September a court approved a plan that cancelled its shares: the people who owned them got nothing.',
+          'كانت Bed Bath &amp; Beyond سلسلة أمريكية معروفة لمتاجر الأدوات المنزلية طوال أكثر من 50 عامًا. وفي أبريل 2023 أشهرت إفلاسها وبدأت تغلق متاجرها. وفي سبتمبر من العام نفسه وافقت المحكمة على خطة ألغت أسهمها: لم يحصل أصحابها على شيء.',
         )),
         box('mistake', L('Common mistake', 'خطأ شائع'), L(
           'Putting everything into one company you love. Bakeries close, and a single company can go to zero. A broad mix of hundreds of companies very rarely does.',
