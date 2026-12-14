@@ -11,10 +11,10 @@ const questions = [
     L('An economist calls a good scarce when…', 'يصف الاقتصادي سلعة بأنها نادرة حين…'),
     [L('At a price of zero, people would want more than there is', 'يريد الناس منها أكثر من الموجود لو كان سعرها صفرًا'), L('Only a handful of it exists anywhere', 'لا يوجد منها إلا عدد قليل في العالم'), L('It is expensive', 'يكون سعرها مرتفعًا')], 0,
     L('Scarce does not mean rare. Salt and water are common, yet if they were free people would use more than there is, so someone has to decide who gets them.', 'النادر لا يعني القليل. الملح والماء شائعان، لكن لو كانا مجانيين لاستخدم الناس منهما أكثر من الموجود، فلا بد أن يقرر أحد من يحصل عليهما.')),
-  mcq(P, W, 2, 'tents',
-    L('Student tickets to a sold-out college game cost nothing, so students camp outside for weeks to get one. What is deciding who gets a seat?', 'تذاكر الطلاب لمباراة جامعية نفدت مقاعدها مجانية، فيخيم الطلاب في الخارج أسابيع للحصول على واحدة. ما الذي يقرر من يحصل على مقعد؟'),
-    [L('Time: whoever is willing to wait longest', 'الوقت: من يقبل أن ينتظر أطول'), L('Nothing, because the tickets are free', 'لا شيء، لأن التذاكر مجانية'), L('A lottery run by the university', 'قرعة تجريها الجامعة')], 0,
-    L('A zero price does not remove scarcity; it only stops money from rationing the seats. Something else takes over, and here it is the queue. Students pay in days spent in a tent instead of dollars.', 'السعر الصفري لا يزيل الندرة، بل يمنع المال فقط من توزيع المقاعد. فيحل محله شيء آخر، وهو هنا الطابور. يدفع الطلاب أيامًا في الخيمة بدل الدولارات.')),
+  mcq(P, W, 2, 'queue',
+    L('Free tickets to a summer play in a city park run out every day, so people line up for hours before they are handed out. What decides who gets a seat?', 'تنفد كل يوم التذاكر المجانية لمسرحية صيفية في حديقة المدينة، فيقف الناس في الطابور ساعات قبل توزيعها. ما الذي يقرر من يحصل على مقعد؟'),
+    [L('Time: whoever is willing to wait longest', 'الوقت: من يقبل أن ينتظر أطول'), L('Nothing, because the tickets are free', 'لا شيء، لأن التذاكر مجانية'), L('Money: whoever can pay the most', 'المال: من يستطيع أن يدفع أكثر')], 0,
+    L('A zero price does not remove scarcity; it only stops money from rationing the seats. Something else takes over, and here it is the queue. People pay in hours of waiting instead of dollars.', 'السعر الصفري لا يزيل الندرة، بل يمنع المال فقط من توزيع المقاعد. فيحل محله شيء آخر، وهو هنا الطابور. يدفع الناس ساعات من الانتظار بدل الدولارات.')),
   mcq(P, W, 3, 'cash-car',
     L('Omar pays $20,000 cash for a car and says, “At least I pay no interest.” His savings earned 5% a year. What did the car cost him in the first year, beyond the price?', 'دفع عمر 20,000 دولار نقدًا ثمنًا لسيارة وقال: «على الأقل لا أدفع فوائد». كانت مدخراته تكسب 5% في السنة. كم كلفته السيارة في السنة الأولى، فوق ثمنها؟'),
     [L('About $1,000 of interest he gave up', 'نحو 1,000 دولار من الفوائد التي تخلى عنها'), L('Nothing, because he borrowed nothing', 'لا شيء، لأنه لم يقترض شيئًا'), L('$20,000 a second time', '20,000 دولار مرة أخرى')], 0,
@@ -39,10 +39,10 @@ const questions = [
     L('In the market in the picture the price is 10, above the equilibrium of 8. What happens next?', 'في السوق التي في الرسم السعر 10، فوق سعر التوازن 8. ماذا يحدث بعد ذلك؟'),
     [L('Sellers offer 800 but buyers want 400, so sellers cut the price', 'يعرض البائعون 800 لكن المشترين يريدون 400، فيخفض البائعون السعر'), L('Buyers want more than is offered, so the price rises', 'يريد المشترون أكثر من المعروض، فيرتفع السعر'), L('Nothing: any price can last', 'لا شيء: أي سعر يمكن أن يستمر')], 0,
     L('Above equilibrium there is a surplus: goods pile up unsold. Sellers who want to sell them cut prices, and that pressure lasts until the price is back at 8.', 'فوق التوازن يوجد فائض: تتكدس سلع لا تُباع. والبائعون الذين يريدون بيعها يخفضون الأسعار، ويستمر هذا الضغط حتى يعود السعر إلى 8.')),
-  mcq(P, W, 9, 'frost',
-    L('A hard frost destroys about a third of the oranges grown for juice. What happens in the orange juice market?', 'صقيع شديد يتلف نحو ثلث البرتقال المزروع للعصير. ماذا يحدث في سوق عصير البرتقال؟'),
+  mcq(P, W, 9, 'harvest',
+    L('Bad weather and disease cut the cocoa harvest in West Africa, where most of the world’s cocoa grows. What happens in the cocoa market?', 'قلّص الطقس السيئ والأمراض محصول الكاكاو في غرب أفريقيا، حيث يُزرع معظم كاكاو العالم. ماذا يحدث في سوق الكاكاو؟'),
     [L('Supply shifts back: the price rises and the quantity sold falls', 'ينتقل العرض إلى الخلف: يرتفع السعر وتنخفض الكمية المبيعة'), L('Demand shifts back: the price and the quantity both fall', 'ينتقل الطلب إلى الخلف: ينخفض السعر والكمية معًا'), L('The price stays the same, but shops run out', 'يبقى السعر كما هو، لكن المتاجر تنفد منها السلعة')], 0,
-    L('The frost moves the supply curve back. At the old price there is a shortage, so the price rises until buyers want only what is left. Some drinkers switch to other drinks along the way.', 'الصقيع يحرك منحنى العرض إلى الخلف. عند السعر القديم يحدث نقص، فيرتفع السعر حتى لا يريد المشترون إلا ما تبقى. وفي الطريق يتحول بعض الشاربين إلى مشروبات أخرى.')),
+    L('The poor harvest moves the supply curve back. At the old price there is a shortage, so the price rises until buyers want only what is left. That is what happened in 2024, when the cocoa price more than doubled in a few months.', 'المحصول الضعيف ينقل منحنى العرض إلى الخلف. عند السعر القديم يحدث نقص، فيرتفع السعر حتى لا يريد المشترون إلا ما تبقى. وهذا ما حدث في عام 2024، حين زاد سعر الكاكاو على الضعف في بضعة أشهر.')),
 ]
 
 export const markets: Module = {
@@ -66,16 +66,16 @@ export const markets: Module = {
           L('Opportunity cost: the value of the next best thing you give up', 'تكلفة الفرصة البديلة: قيمة أفضل خيار تالٍ تتخلى عنه'),
         ]),
         html(L(
-          `<h3>From $2,599 to a few dollars</h3><p>In 1990, a computer magazine compared what it cost to add memory to an office PC. Buying the upgrade from the computer’s maker cost about $2,599. Independent sellers offered the same job for about $2,299, $1,495 or $1,100.</p><p>Today a memory chip many hundreds of times larger sells online for a few dollars. What happened in between? New firms, many of them in Silicon Valley, saw high prices and rushed in. They built more and more memory, and each new seller pushed the price down.</p>`,
-          `<h3>من 2,599 دولارًا إلى بضعة دولارات</h3><p>في عام 1990 قارنت مجلة حواسيب تكلفة إضافة ذاكرة إلى حاسوب مكتبي. كان شراء الترقية من الشركة الصانعة للحاسوب يكلف نحو 2,599 دولارًا. وعرض بائعون مستقلون المهمة نفسها بنحو 2,299 أو 1,495 أو 1,100 دولار.</p><p>اليوم تُباع عبر الإنترنت رقاقة ذاكرة أكبر بمئات المرات ببضعة دولارات. ماذا حدث بين الزمنين؟ رأت شركات جديدة، كثير منها في وادي السيليكون، الأسعار المرتفعة فاندفعت إلى السوق. صنعت ذاكرة أكثر فأكثر، وكل بائع جديد دفع السعر إلى الأسفل.</p>`,
+          `<h3>Masks: scarce in March, cheap by July</h3><p>Early in 2020, as COVID-19 spread, the world suddenly wanted far more face masks than it had, and their prices shot up. A high price is a signal: there is money to be made here. Firms answered fast. BYD, a Chinese carmaker, set up mask lines in February, and by mid-March it said it was making 5 million masks a day.</p><p>Thousands of new makers joined in. By July, wholesale mask prices in China had fallen by around 90% from their March peak.</p>`,
+          `<h3>الكمامات: نادرة في مارس، رخيصة في يوليو</h3><p>في أوائل عام 2020، ومع انتشار كوفيد-19، صار العالم فجأة يريد من الكمامات أكثر بكثير مما لديه، فقفزت أسعارها. والسعر المرتفع إشارة: هنا مال يمكن كسبه. واستجابت الشركات بسرعة. أقامت «بي واي دي»، وهي شركة سيارات صينية، خطوطًا لصنع الكمامات في فبراير، وفي منتصف مارس قالت إنها تصنع 5 ملايين كمامة يوميًا.</p><p>وانضم آلاف المصنّعين الجدد. وبحلول يوليو كانت أسعار الجملة للكمامات في الصين قد انخفضت بنحو 90% عن ذروتها في مارس.</p>`,
         )),
         html(L(
           `<p>This course is about stories like that one: how buyers and sellers meet, how prices form, and how a single firm decides how much to make. It all starts from one fact that no economy has ever escaped.</p>`,
           `<p>هذا المساق عن قصص كهذه: كيف يلتقي المشترون والبائعون، وكيف تتكون الأسعار، وكيف تقرر منشأة واحدة كم تنتج. وكل ذلك يبدأ من حقيقة واحدة لم يفلت منها أي اقتصاد.</p>`,
         )),
         html(L(
-          `<h3>What scarcity means</h3><p>A good is <strong>scarce</strong> when there is not enough of it to go around: if it were free, people would want more than there is. Scarce does not mean rare. There is one Mona Lisa, and it is scarce. In 2016 two Rembrandt portraits sold for €160 million. A bottle from a top Bordeaux estate is scarce too.</p><p>But so are ordinary things. Salt was once valuable enough to be carried across deserts. Clean air is scarce: cars must carry costly catalytic converters to keep it clean. Water is scarce: some farm regions pump underground water faster than rain refills it.</p>`,
-          `<h3>ما معنى الندرة</h3><p>تكون السلعة <strong>نادرة</strong> حين لا يوجد منها ما يكفي الجميع: لو كانت مجانية لأراد الناس منها أكثر من الموجود. والنادر لا يعني القليل. هناك موناليزا واحدة، وهي نادرة. وفي عام 2016 بيعت لوحتان لرامبرانت بـ 160 مليون يورو. وزجاجة من أرقى مزارع بوردو نادرة أيضًا.</p><p>لكن الأشياء العادية نادرة كذلك. كان الملح يومًا ثمينًا بما يكفي لتحمله القوافل عبر الصحارى. والهواء النظيف نادر: يجب أن تحمل السيارات محولات حفازة مكلفة كي يبقى نظيفًا. والماء نادر: بعض المناطق الزراعية تضخ المياه الجوفية أسرع مما يعيدها المطر.</p>`,
+          `<h3>What scarcity means</h3><p>A good is <strong>scarce</strong> when there is not enough of it to go around: if it were free, people would want more than there is. Scarce does not mean rare. There is one Mona Lisa, and it is scarce. So is a seat at a World Cup final.</p><p>But so are ordinary things. Salt was once valuable enough to be carried across deserts. Clean air is scarce: cars must carry costly catalytic converters to keep it clean. Water is scarce: some farm regions pump underground water faster than rain refills it.</p>`,
+          `<h3>ما معنى الندرة</h3><p>تكون السلعة <strong>نادرة</strong> حين لا يوجد منها ما يكفي الجميع: لو كانت مجانية لأراد الناس منها أكثر من الموجود. والنادر لا يعني القليل. هناك موناليزا واحدة، وهي نادرة. وكذلك مقعد في نهائي كأس العالم.</p><p>لكن الأشياء العادية نادرة كذلك. كان الملح يومًا ثمينًا بما يكفي لتحمله القوافل عبر الصحارى. والهواء النظيف نادر: يجب أن تحمل السيارات محولات حفازة مكلفة كي يبقى نظيفًا. والماء نادر: بعض المناطق الزراعية تضخ المياه الجوفية أسرع مما يعيدها المطر.</p>`,
         )),
         exercise('fmkt-q001'),
         html(L(
@@ -92,8 +92,8 @@ export const markets: Module = {
           ],
         ),
         html(L(
-          `<h3>When the price is zero: tents in the snow</h3><p>Duke University’s basketball arena, Cameron Indoor Stadium, has fewer than 10,000 seats. For the yearly home game against North Carolina, far more students want in than there are seats, and student tickets cost nothing.</p><p>So the price cannot ration the seats, and time does instead. Students pitch tents on the grass outside, a camp known as Krzyzewskiville, sometimes for weeks before the game. They pay in cold nights instead of dollars. Scarcity was not wished away; only the currency changed.</p>`,
-          `<h3>حين يكون السعر صفرًا: خيام في الثلج</h3><p>ملعب كرة السلة في جامعة ديوك، كاميرون إندور ستاديوم، فيه أقل من 10,000 مقعد. وفي المباراة السنوية على أرضه أمام نورث كارولينا يريد الدخول طلاب أكثر بكثير من المقاعد، وتذاكر الطلاب مجانية.</p><p>فلا يستطيع السعر توزيع المقاعد، ويقوم الوقت بذلك بدلًا منه. ينصب الطلاب خيامًا على العشب في الخارج، في مخيم يُعرف باسم كرزيزيفسكي فيل، أحيانًا لأسابيع قبل المباراة. يدفعون ليالي باردة بدل الدولارات. لم تختفِ الندرة بالتمني، بل تغيرت العملة فقط.</p>`,
+          `<h3>When the price is zero: a line in the park</h3><p>For more than sixty years, New York’s Public Theater has staged Shakespeare in the summer at an open-air theatre in Central Park, and given the tickets away. Far more people want to go than there are seats.</p><p>So the price cannot ration the seats, and time does instead. People join the line when the park opens at 6 a.m., hours before the tickets are handed out at noon. They pay in a morning of waiting instead of dollars. Scarcity was not wished away; only the currency changed.</p>`,
+          `<h3>حين يكون السعر صفرًا: طابور في الحديقة</h3><p>منذ أكثر من ستين عامًا يقدّم «المسرح العام» في نيويورك مسرحيات شكسبير في الصيف على مسرح مكشوف في سنترال بارك، ويوزع تذاكرها مجانًا. ويريد الحضور أناس أكثر بكثير من المقاعد.</p><p>فلا يستطيع السعر توزيع المقاعد، ويقوم الوقت بذلك بدلًا منه. ينضم الناس إلى الطابور حين تفتح الحديقة في السادسة صباحًا، قبل ساعات من توزيع التذاكر عند الظهر. يدفعون صباحًا من الانتظار بدل الدولارات. لم تختفِ الندرة بالتمني، بل تغيرت العملة فقط.</p>`,
         )),
         box('example', L('Paying with money instead of time', 'الدفع بالمال بدل الوقت'), L(
           `<p>Many theme parks sell a front-of-the-line pass. Rides are scarce at peak hours, and most visitors pay for them in time, standing in line. The pass lets those who value their time more pay in money instead. Same scarcity, two ways to ration it.</p>`,
@@ -195,7 +195,7 @@ export const markets: Module = {
       label: L('Lesson 3', 'الدرس 3'),
       nav: L('Supply and equilibrium', 'العرض والتوازن'),
       title: L('Supply, and where the market settles', 'العرض، وأين تستقر السوق'),
-      standfirst: L('The sellers’ side of the market, the one price at which nothing wants to change, and how to predict what a frost will do.', 'جانب البائعين في السوق، والسعر الوحيد الذي لا يميل عنده شيء إلى التغير، وكيف نتوقع ما سيفعله الصقيع.'),
+      standfirst: L('The sellers’ side of the market, the one price at which nothing wants to change, and how to predict what a bad harvest will do.', 'جانب البائعين في السوق، والسعر الوحيد الذي لا يميل عنده شيء إلى التغير، وكيف نتوقع ما سيفعله محصول سيئ.'),
       blocks: [
         objectives([
           L('What a supply curve shows, and why it slopes up', 'ماذا يبيّن منحنى العرض، ولماذا يصعد إلى الأعلى'),
@@ -231,22 +231,22 @@ export const markets: Module = {
         ),
         exercise('fmkt-q008'),
         html(L(
-          `<h3>Predicting a frost</h3><p>Equilibrium is useful because it lets you predict. Suppose a hard frost destroys about a third of the oranges grown for juice. Supply shifts back. At the old price there is now a shortage, so the price rises until buyers want only what is left.</p><p>Watch both sides adjust. Growers send more of their surviving fruit to juice and less to fresh sale. Some shoppers switch to other drinks, a move up along their demand curve. An analyst who knows the curves can say which way price and quantity will move before the market does.</p>`,
-          `<h3>توقع أثر الصقيع</h3><p>التوازن مفيد لأنه يتيح التوقع. افترض أن صقيعًا شديدًا أتلف نحو ثلث البرتقال المزروع للعصير. ينتقل العرض إلى الخلف. عند السعر القديم يحدث الآن نقص، فيرتفع السعر حتى لا يريد المشترون إلا ما تبقى.</p><p>راقب الجانبين يتكيفان. يرسل المزارعون نصيبًا أكبر من الثمار الناجية إلى العصير ونصيبًا أقل إلى البيع طازجًا. ويتحول بعض المتسوقين إلى مشروبات أخرى، وهي حركة صعودًا على منحنى طلبهم. والمحلل الذي يعرف المنحنيين يستطيع أن يقول في أي اتجاه سيتحرك السعر والكمية قبل أن تتحرك السوق.</p>`,
+          `<h3>Predicting a bad harvest</h3><p>Equilibrium is useful because it lets you predict. In 2023 and 2024, bad weather and disease hit the cocoa farms of Ghana and Côte d’Ivoire, where most of the world’s cocoa grows. Supply shifted back. At the old price there was a shortage, so the price rose until buyers wanted only what was left: early in 2024 it more than doubled in about three months.</p><p>Watch both sides adjust. Chocolate makers paid more for beans and raised their own prices, and some shoppers bought less chocolate, a move up along their demand curve. An analyst who knows the curves can say which way price and quantity will move before the market does.</p>`,
+          `<h3>توقع أثر محصول سيئ</h3><p>التوازن مفيد لأنه يتيح التوقع. في عامي 2023 و2024 ضرب الطقس السيئ والأمراض مزارع الكاكاو في غانا وساحل العاج، حيث يُزرع معظم كاكاو العالم. فانتقل العرض إلى الخلف. عند السعر القديم حدث نقص، فارتفع السعر حتى لم يعد المشترون يريدون إلا ما تبقى: في أوائل 2024 زاد على الضعف في نحو ثلاثة أشهر.</p><p>راقب الجانبين يتكيفان. دفع صانعو الشوكولاتة ثمنًا أعلى للحبوب ورفعوا أسعارهم، واشترى بعض المتسوقين شوكولاتة أقل، وهي حركة صعودًا على منحنى طلبهم. والمحلل الذي يعرف المنحنيين يستطيع أن يقول في أي اتجاه سيتحرك السعر والكمية قبل أن تتحرك السوق.</p>`,
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
-          title: L('A frost moves supply back', 'الصقيع ينقل العرض إلى الخلف'),
+          title: L('A bad harvest moves supply back', 'المحصول السيئ ينقل العرض إلى الخلف'),
           src: '/diagrams/fe-equilibrium.svg',
           alt: L(
             'A falling demand line and a rising supply line cross at a price of 8 and 600 units. A dashed supply line further left crosses demand at 10 and 400 units.',
             'خط طلب منحدر وخط عرض صاعد يتقاطعان عند سعر 8 و600 وحدة. وخط عرض متقطع إلى اليسار يقطع الطلب عند 10 و400 وحدة.',
           ),
-          caption: L('Dark line: demand. Light line: supply, crossing at 8 and 600. After the frost, supply (dashed) moves back: the price rises to 10 and the quantity falls to 400. Illustrative numbers.', 'الخط الداكن: الطلب. الخط الفاتح: العرض، ويتقاطعان عند 8 و600. بعد الصقيع ينتقل العرض (المتقطع) إلى الخلف: يرتفع السعر إلى 10 وتنخفض الكمية إلى 400. أرقام توضيحية.'),
+          caption: L('Dark line: demand. Light line: supply, crossing at 8 and 600. After the bad harvest, supply (dashed) moves back: the price rises to 10 and the quantity falls to 400. Illustrative numbers.', 'الخط الداكن: الطلب. الخط الفاتح: العرض، ويتقاطعان عند 8 و600. بعد المحصول السيئ ينتقل العرض (المتقطع) إلى الخلف: يرتفع السعر إلى 10 وتنخفض الكمية إلى 400. أرقام توضيحية.'),
         }),
         box('keypoint', L('An analyst’s three steps', 'خطوات المحلل الثلاث'), L(
-          `<p>First, decide which curve the news moves: what buyers want, or what sellers can offer. Second, decide which way it moves. Third, find the new crossing and read off what happens to the price and to the quantity. For the frost: supply, back, so the price rises and the quantity falls.</p>`,
-          `<p>أولًا، حدد أي منحنى يحركه الخبر: ما يريده المشترون، أم ما يستطيع البائعون عرضه. ثانيًا، حدد في أي اتجاه يتحرك. ثالثًا، جد نقطة التقاطع الجديدة واقرأ ما يحدث للسعر والكمية. في حالة الصقيع: العرض، إلى الخلف، فيرتفع السعر وتنخفض الكمية.</p>`,
+          `<p>First, decide which curve the news moves: what buyers want, or what sellers can offer. Second, decide which way it moves. Third, find the new crossing and read off what happens to the price and to the quantity. For the cocoa harvest: supply, back, so the price rises and the quantity falls.</p>`,
+          `<p>أولًا، حدد أي منحنى يحركه الخبر: ما يريده المشترون، أم ما يستطيع البائعون عرضه. ثانيًا، حدد في أي اتجاه يتحرك. ثالثًا، جد نقطة التقاطع الجديدة واقرأ ما يحدث للسعر والكمية. في حالة محصول الكاكاو: العرض، إلى الخلف، فيرتفع السعر وتنخفض الكمية.</p>`,
         )),
         exercise('fmkt-q009'),
         takeaways([
