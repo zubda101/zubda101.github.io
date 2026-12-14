@@ -6,7 +6,8 @@ import { lessonsFor } from '../src/domain/lessons'
 
 // Reading courses (`format: 'reading'`): one longer lesson per section, read as one page, with its quick checks inline.
 // The shape follows a stand-alone lesson: what you will learn, three to five parts with a check after some of them,
-// then the key takeaways.
+// then the key takeaways. Investing's chapters join two or three of its earlier short lessons, each part keeping its own
+// checks, so a chapter can carry up to seven.
 async function readingModules() {
   const mods: Module[] = []
   for (const course of checkedCourses) if (course.format === 'reading') for (const load of Object.values(course.loaders)) mods.push(await load())
@@ -41,13 +42,13 @@ describe('reading lessons', () => {
     expect(off).toEqual([])
   })
 
-  it('every lesson has 2 to 4 quick checks, inline: never first, and no run of more than 900 words without one', async () => {
+  it('every lesson has 2 to 7 quick checks, inline: never first, and no run of more than 900 words without one', async () => {
     const off: string[] = []
     for (const mod of await readingModules())
       for (const lesson of lessonsFor(mod)) {
         const where = `${mod.courseId}/${mod.id}/${lesson.id}`
         const checks = lesson.steps.filter((s) => s.kind === 'question').length
-        if (checks < 2 || checks > 4) off.push(`${where}: ${checks} checks`)
+        if (checks < 2 || checks > 7) off.push(`${where}: ${checks} checks`)
         if (lesson.steps[0]?.kind !== 'content') off.push(`${where}: starts with a question`)
         // The text after the last check is the wrap-up, so only runs that end in a check count
         let run = 0

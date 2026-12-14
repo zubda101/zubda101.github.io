@@ -2,7 +2,7 @@
 // Markets and assets, unit 10: how trading works. Karim (كريم) learns what happens after he taps Buy; Noor (نور)
 // looks behind the screen at dealers, exchanges, algorithms, margin and short selling.
 import type { Module } from '../../types'
-import { L, box, cover, diagram, exercise, formula, html, keyIdea, mcq, predict, section, sort, table, takeaways } from '../../helpers'
+import { L, box, cover, diagram, exercise, formula, html, keyIdea, mcq, objectives, predict, section, sort, table, takeaways } from '../../helpers'
 
 const W = 'trading'
 const P = 'invm'
@@ -71,15 +71,20 @@ export const trading: Module = {
     section({
       id: 'market-players',
       lessons: ['market-players'],
-      label: L('Intro', 'مقدمة'),
-      nav: L('Who is in the market', 'من في السوق'),
-      title: L('Who is in the market, and where prices come from', 'من في السوق، ومن أين تأتي الأسعار'),
-      standfirst: L('Desert Tech lists its shares. Karim buys some a month later. Who gets his money?', 'تُدرج ديزرت تك أسهمها. ويشتري كريم بعضها بعد شهر. من يأخذ ماله؟'),
-      time: L('5 min', '5 دقائق'),
+      label: L('Lesson 1', 'الدرس 1'),
+      nav: L('Markets, prices and orders', 'الأسواق والأسعار والأوامر'),
+      title: L('Who trades, and what happens when you tap Buy', 'من يتداول، وماذا يحدث حين تضغط «شراء»'),
+      standfirst: L('Primary and secondary markets, bids and asks, and the ways to place a trade.', 'السوق الأولية والثانوية، وأسعار الطلب والعرض، وطرق تنفيذ صفقة.'),
       blocks: [
+        objectives([
+          L('How companies raise money in an initial public offering, and where trading happens after', 'كيف تجمع الشركات المال في الطرح العام الأولي، وأين يجري التداول بعده'),
+          L('How trading discovers prices', 'كيف يكتشف التداول الأسعار'),
+          L('Bids, asks, the spread and the order book', 'أسعار الطلب والعرض والفارق وسجل الأوامر'),
+          L('Market, limit and stop orders', 'أوامر السوق والأوامر محددة السعر وأوامر الإيقاف'),
+        ]),
         html(L(
-          '<p><strong>Desert Tech (fictional)</strong> goes public. In its <strong>initial public offering (IPO)</strong> it sells 10 million new shares at <strong>20</strong>, raising 200 million to build a factory. A month later Karim buys 100 shares on the exchange at <strong>26</strong>, paying 2,600. He is proud to be “funding” the factory.</p>',
-          '<p>تطرح <strong>ديزرت تك (خيالية)</strong> أسهمها للعموم. في <strong>طرحها العام الأولي</strong> تبيع 10 ملايين سهم جديد بسعر <strong>20</strong>، فتجمع 200 مليون لبناء مصنع. وبعد شهر يشتري كريم 100 سهم في البورصة بسعر <strong>26</strong>، فيدفع 2,600. ويفخر بأنه «يموّل» المصنع.</p>',
+          '<h3>Who is in the market, and where prices come from</h3><p><strong>Desert Tech (fictional)</strong> goes public. In its <strong>initial public offering (IPO)</strong> it sells 10 million new shares at <strong>20</strong>, raising 200 million to build a factory. A month later Karim buys 100 shares on the exchange at <strong>26</strong>, paying 2,600. He is proud to be “funding” the factory.</p>',
+          '<h3>من في السوق، ومن أين تأتي الأسعار</h3><p>تطرح <strong>ديزرت تك (خيالية)</strong> أسهمها للعموم. في <strong>طرحها العام الأولي</strong> تبيع 10 ملايين سهم جديد بسعر <strong>20</strong>، فتجمع 200 مليون لبناء مصنع. وبعد شهر يشتري كريم 100 سهم في البورصة بسعر <strong>26</strong>، فيدفع 2,600. ويفخر بأنه «يموّل» المصنع.</p>',
         )),
         predict(
           L('How much of Karim’s 2,600 goes to Desert Tech?', 'كم من الـ2,600 التي دفعها كريم يذهب إلى ديزرت تك؟'),
@@ -119,20 +124,9 @@ export const trading: Module = {
         exercise('invm-q001'),
         exercise('invm-q002'),
         exercise('invm-q003'),
-      ],
-    }),
-    section({
-      id: 'orders',
-      lessons: ['orders'],
-      label: L('Part 1', 'الجزء ١'),
-      nav: L('Bids, asks and order types', 'أسعار الطلب والعرض وأنواع الأوامر'),
-      title: L('What happens when you tap Buy', 'ماذا يحدث حين تضغط «شراء»'),
-      standfirst: L('Two prices on every screen, and three ways to ask for a trade.', 'سعران على كل شاشة، وثلاث طرق لطلب صفقة.'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>Karim wants 100 shares of <strong>Nile Foods (fictional)</strong>. His app shows two prices: <strong>9.98</strong> and <strong>10.02</strong>. He taps Buy “at market”, then changes his mind and sells the 100 shares straight away, also at market. In those few seconds, nothing in the news or the price has changed.</p>',
-          '<p>يريد كريم 100 سهم من <strong>نايل فودز (خيالية)</strong>. يُظهر تطبيقه سعرين: <strong>9.98</strong> و<strong>10.02</strong>. يضغط «شراء» بسعر السوق، ثم يغيّر رأيه ويبيع الأسهم المئة فورًا، بسعر السوق أيضًا. وخلال تلك الثواني القليلة، لم يتغير شيء في الأخبار ولا في السعر.</p>',
+          '<h3>What happens when you tap Buy</h3><p>Karim wants 100 shares of <strong>Nile Foods (fictional)</strong>. His app shows two prices: <strong>9.98</strong> and <strong>10.02</strong>. He taps Buy “at market”, then changes his mind and sells the 100 shares straight away, also at market. In those few seconds, nothing in the news or the price has changed.</p>',
+          '<h3>ماذا يحدث حين تضغط «شراء»</h3><p>يريد كريم 100 سهم من <strong>نايل فودز (خيالية)</strong>. يُظهر تطبيقه سعرين: <strong>9.98</strong> و<strong>10.02</strong>. يضغط «شراء» بسعر السوق، ثم يغيّر رأيه ويبيع الأسهم المئة فورًا، بسعر السوق أيضًا. وخلال تلك الثواني القليلة، لم يتغير شيء في الأخبار ولا في السعر.</p>',
         )),
         predict(
           L('What does Karim get back from the round trip?', 'ماذا يسترد كريم من هذه الجولة؟'),
@@ -176,20 +170,32 @@ export const trading: Module = {
         exercise('invm-q004'),
         exercise('invm-q005'),
         exercise('invm-q006'),
+        takeaways([
+          L('Companies raise money in the primary market; investors trade in the secondary market.', 'الشركات تجمع المال في السوق الأولية، والمستثمرون يتداولون في السوق الثانوية.'),
+          L('Trading discovers prices from what buyers and sellers know.', 'التداول يكتشف الأسعار مما يعرفه المشترون والبائعون.'),
+          L('You buy at the ask and sell at the bid; the spread is a cost.', 'تشتري بسعر العرض وتبيع بسعر الطلب، والفارق تكلفة.'),
+          L('A market order is fast; a limit order fixes the price but may never fill; a stop order is a trigger.', 'أمر السوق سريع، والأمر محدد السعر يثبّت السعر لكنه قد لا يُنفَّذ أبدًا، وأمر الإيقاف زناد.'),
+        ]),
       ],
     }),
+
     section({
       id: 'venues',
       lessons: ['venues'],
-      label: L('Part 2', 'الجزء ٢'),
-      nav: L('Dealers, exchanges and algorithms', 'المتعاملون والبورصات والخوارزميات'),
-      title: L('Who is on the other side of your trade?', 'من في الطرف الآخر من صفقتك؟'),
-      standfirst: L('Dealers, auctions, algorithms and dark pools.', 'متعاملون ومزادات وخوارزميات وتجمعات مظلمة.'),
-      time: L('6 min', '6 دقائق'),
+      label: L('Lesson 2', 'الدرس 2'),
+      nav: L('Trading venues, margin and shorting', 'منصات التداول والهامش والبيع على المكشوف'),
+      title: L('The other side of the trade, and borrowing to trade', 'الطرف الآخر من الصفقة، والاقتراض للتداول'),
+      standfirst: L('Dealers, auctions and algorithms, then the two ways traders magnify a bet.', 'المتعاملون والمزادات والخوارزميات، ثم الطريقتان اللتان يضخّم بهما المتداولون رهانهم.'),
       blocks: [
+        objectives([
+          L('How dealer markets and auction markets differ', 'كيف تختلف أسواق المتعاملين عن أسواق المزاد'),
+          L('What algorithmic and high-frequency trading do, and what dark pools are', 'ماذا يفعل التداول الخوارزمي وعالي التردد، وما التجمعات المظلمة'),
+          L('How buying on margin magnifies gains and losses', 'كيف يضخّم الشراء بالهامش المكاسب والخسائر'),
+          L('How short selling works, and why its loss has no limit', 'كيف يعمل البيع على المكشوف، ولماذا لا حد لخسارته'),
+        ]),
         html(L(
-          '<p>Noor wonders who actually sells her a share when she taps Buy. Is it a person, a bank, a computer? Karim says it depends on what she buys and where. Markets are organised in two main ways: some run through <strong>dealers</strong>, others through <strong>auctions</strong> that match buyers with sellers.</p>',
-          '<p>تتساءل نور: من يبيعها السهم فعلًا حين تضغط «شراء»؟ شخص أم بنك أم حاسوب؟ يقول كريم إن ذلك يعتمد على ما تشتريه وأين. تُنظَّم الأسواق بطريقتين رئيسيتين: بعضها يعمل عبر <strong>المتعاملين</strong>، وبعضها عبر <strong>مزادات</strong> تطابق المشترين مع البائعين.</p>',
+          '<h3>Who is on the other side of your trade?</h3><p>Noor wonders who actually sells her a share when she taps Buy. Is it a person, a bank, a computer? Karim says it depends on what she buys and where. Markets are organised in two main ways: some run through <strong>dealers</strong>, others through <strong>auctions</strong> that match buyers with sellers.</p>',
+          '<h3>من في الطرف الآخر من صفقتك؟</h3><p>تتساءل نور: من يبيعها السهم فعلًا حين تضغط «شراء»؟ شخص أم بنك أم حاسوب؟ يقول كريم إن ذلك يعتمد على ما تشتريه وأين. تُنظَّم الأسواق بطريقتين رئيسيتين: بعضها يعمل عبر <strong>المتعاملين</strong>، وبعضها عبر <strong>مزادات</strong> تطابق المشترين مع البائعين.</p>',
         )),
         sort(
           L('Dealer market or auction market?', 'سوق متعاملين أم سوق مزاد؟'),
@@ -234,20 +240,9 @@ export const trading: Module = {
         exercise('invm-q007'),
         exercise('invm-q008'),
         exercise('invm-q009'),
-      ],
-    }),
-    section({
-      id: 'margin-short',
-      lessons: ['margin-short'],
-      label: L('Part 3', 'الجزء ٣'),
-      nav: L('Margin and short selling', 'الشراء بالهامش والبيع على المكشوف'),
-      title: L('Borrowing to buy, and selling what you do not own', 'الاقتراض للشراء، وبيع ما لا تملك'),
-      standfirst: L('Karim’s broker offers to double his stake. Noor runs the numbers.', 'يعرض وسيط كريم مضاعفة مبلغه. وتحسب نور الأرقام.'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>Karim has <strong>10,000</strong>. His broker offers to lend him another <strong>10,000</strong>, so he can buy 20,000 of shares. “Twice the shares, twice the gains,” he says. Noor asks about the other direction. A few months later the shares are down <strong>25%</strong>.</p>',
-          '<p>لدى كريم <strong>10,000</strong>. يعرض وسيطه إقراضه <strong>10,000</strong> أخرى، ليشتري أسهمًا بـ20,000. يقول: «ضعف الأسهم، ضعف المكاسب». وتسأله نور عن الاتجاه الآخر. وبعد بضعة أشهر تنخفض الأسهم <strong>25%</strong>.</p>',
+          '<h3>Borrowing to buy, and selling what you do not own</h3><p>Karim has <strong>10,000</strong>. His broker offers to lend him another <strong>10,000</strong>, so he can buy 20,000 of shares. “Twice the shares, twice the gains,” he says. Noor asks about the other direction. A few months later the shares are down <strong>25%</strong>.</p>',
+          '<h3>الاقتراض للشراء، وبيع ما لا تملك</h3><p>لدى كريم <strong>10,000</strong>. يعرض وسيطه إقراضه <strong>10,000</strong> أخرى، ليشتري أسهمًا بـ20,000. يقول: «ضعف الأسهم، ضعف المكاسب». وتسأله نور عن الاتجاه الآخر. وبعد بضعة أشهر تنخفض الأسهم <strong>25%</strong>.</p>',
         )),
         predict(
           L('What is left of Karim’s own 10,000?', 'ماذا يتبقى من الـ10,000 الخاصة بكريم؟'),
@@ -292,12 +287,10 @@ export const trading: Module = {
         exercise('invm-q011'),
         exercise('invm-q012'),
         takeaways([
-          L('Companies raise money in the primary market; investors trade in the secondary market', 'الشركات تجمع المال في السوق الأولية؛ والمستثمرون يتداولون في السوق الثانوية'),
-          L('Trading discovers prices from what buyers and sellers know', 'التداول يكتشف الأسعار مما يعرفه المشترون والبائعون'),
-          L('You buy at the ask and sell at the bid; the spread is a cost', 'تشتري بسعر العرض وتبيع بسعر الطلب؛ والفارق تكلفة'),
-          L('Market orders are fast, limit orders fix the price, stop orders are triggers', 'أوامر السوق سريعة، والأوامر محددة السعر تثبّته، وأوامر الإيقاف زناد'),
-          L('Dealers trade from stock; auctions match orders; algorithms do much of it', 'المتعاملون يتداولون من المخزون؛ والمزادات تطابق الأوامر؛ والخوارزميات تقوم بالكثير منه'),
-          L('Margin magnifies losses; short selling has no loss limit', 'الهامش يضخّم الخسائر؛ والبيع على المكشوف بلا حد للخسارة'),
+          L('Dealers trade from their own stock and earn the spread; auctions match buyers and sellers.', 'المتعاملون يتداولون من مخزونهم ويربحون الفارق، والمزادات تطابق المشترين والبائعين.'),
+          L('Most trading today is electronic, much of it by algorithms.', 'معظم التداول اليوم إلكتروني، وكثير منه بالخوارزميات.'),
+          L('Margin magnifies losses and can force a sale at the bottom.', 'الهامش يضخّم الخسائر وقد يجبرك على البيع في القاع.'),
+          L('A short sale profits from a fall, but its loss has no limit.', 'البيع على المكشوف يربح من الهبوط، لكن خسارته بلا حد.'),
         ]),
       ],
     }),

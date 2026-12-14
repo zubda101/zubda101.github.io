@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { readStep } from './activity'
 
 // The laptop layout (≥1024px): the course sidebar beside a wider page, and no tab bar. Phones are covered by the rest of
 // the suite, which runs at phone size.
@@ -20,17 +21,17 @@ test('Learn shows the sidebar, its outline marks finished lessons, and the tab b
   // The tab bar's links now live in the sidebar
   await expect(page.getByRole('navigation', { name: 'Zubda' })).toHaveCount(1)
   await expect(page.getByRole('navigation', { name: 'Zubda' }).getByRole('link', { name: 'Me', exact: true })).toBeVisible()
-  // The first lesson is done, the second is next and opens, the third is locked
+  // The first chapter is done, the second is next and opens, the third is locked
   const unit = outline(page).getByRole('region', { name: /How investing works/ })
-  await expect(unit.getByRole('link', { name: 'Saving vs investing Completed' })).toBeVisible()
-  await expect(unit.getByRole('link', { name: /Risk and return/ })).toHaveCount(0)
-  await expect(unit.getByText('Risk and return')).toBeVisible()
-  await unit.getByRole('link', { name: /Compounding/ }).click()
-  await expect(page).toHaveURL(/basics\/learn\/compounding$/)
-  await expect(outline(page).getByRole('link', { name: /Compounding/ })).toHaveAttribute('aria-current', 'page')
+  await expect(unit.getByRole('link', { name: 'Why invest, and how money grows Completed' })).toBeVisible()
+  await expect(unit.getByRole('link', { name: /Your first investment/ })).toHaveCount(0)
+  await expect(unit.getByText('Your first investment')).toBeVisible()
+  await unit.getByRole('link', { name: /Risk, return and getting ready/ }).click()
+  await expect(page).toHaveURL(/basics\/learn\/risk-return$/)
+  await expect(outline(page).getByRole('link', { name: /Risk, return and getting ready/ })).toHaveAttribute('aria-current', 'page')
   // The lesson's bottom bar lines up with the page, beside the sidebar, not under it
   const side = await page.locator('aside').filter({ has: page.getByRole('navigation') }).boundingBox()
-  const next = await page.getByRole('button', { name: 'Next', exact: true }).boundingBox()
+  const next = await page.getByRole('button', { name: 'Continue reading', exact: true }).boundingBox()
   expect(next!.x).toBeGreaterThan(side!.x + side!.width)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
 })
@@ -132,7 +133,7 @@ for (const theme of ['light', 'dark'] as const)
 
 // Part 3: a lesson reads as one page on a laptop
 const current = (page: Page) => page.locator('section[aria-current="step"]')
-const nextBtn = (page: Page) => page.getByRole('button', { name: 'Next', exact: true })
+const nextBtn = (page: Page) => page.getByRole('button', { name: 'Continue reading', exact: true })
 
 /** Answer the activity on the current step, if any (first option; sort: everything in the first bucket). */
 async function answerHere(page: Page) {
@@ -149,7 +150,7 @@ async function answerHere(page: Page) {
 test('a lesson reads as one page: activities still wait, earlier steps stay, and scoring is the same as on a phone', async ({ page }) => {
   await start(page)
   await page.goto('course/investing/basics/learn/why')
-  // The hook and its guess come first, and Next waits for the guess
+  // The hook and its guess come first, and Continue reading waits for the guess
   await expect(current(page).getByRole('region', { name: 'Guess first' })).toBeVisible()
   await expect(nextBtn(page)).toBeDisabled()
   await answerHere(page)
@@ -175,11 +176,15 @@ test('a lesson reads as one page: activities still wait, earlier steps stay, and
   await expect(page.getByRole('radio', { name: 'It shrinks' })).toBeDisabled()
   await current(page).getByRole('radio', { name: 'An emergency fund you might need next month' }).click()
   await page.getByRole('button', { name: 'Check answer' }).click()
-  await page.getByRole('button', { name: 'Finish' }).click()
+  // The chapter reads on into its second part, to the end
+  for (let i = 0; i < 40 && !(await page.getByRole('button', { name: 'Next lesson' }).isVisible()); i++) await readStep(page)
   await expect(page.getByRole('button', { name: 'Next lesson' })).toBeVisible()
   const saved = JSON.parse((await page.evaluate(() => localStorage.getItem('progress:v2')))!)
   expect(saved.lessonsDone).toContain('investing/basics/why')
-  expect(saved.bank).toBe(1010) // one right first try, $10
+  // Only right first tries pay, $10 each: the wrong first try above pays nothing
+  const right = Object.values(saved.answers as Record<string, { correct: boolean }>).filter((a) => a.correct).length
+  expect(saved.answers['invb-q001'].correct).toBe(false)
+  expect(saved.bank).toBe(1000 + 10 * right)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
 })
 

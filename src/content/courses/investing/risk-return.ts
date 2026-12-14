@@ -2,7 +2,7 @@
 // rounded, rough averages. Portfolio science, unit 11: measuring risk and return. Karim (كريم) learns why an average
 // can mislead; Noor (نور) learns to measure how bumpy a ride is, and what history says about the reward.
 import type { Module } from '../../types'
-import { L, box, choice, cover, diagram, exercise, formula, html, keyIdea, mcq, predict, section, table, takeaways } from '../../helpers'
+import { L, box, choice, cover, diagram, exercise, formula, html, keyIdea, mcq, objectives, predict, section, table, takeaways } from '../../helpers'
 
 const W = 'risk-return'
 const P = 'invrr'
@@ -59,15 +59,20 @@ export const riskReturn: Module = {
     section({
       id: 'averages',
       lessons: ['averages'],
-      label: L('Intro', 'مقدمة'),
-      nav: L('Arithmetic and geometric averages', 'المتوسط الحسابي والهندسي'),
-      title: L('When the average lies', 'حين يكذب المتوسط'),
-      standfirst: L('Karim’s fund “averaged 0%”. So why is his money down a quarter?', 'صندوق كريم «متوسطه 0%». فلماذا خسر ماله الربع؟'),
-      time: L('5 min', '5 دقائق'),
+      label: L('Lesson 1', 'الدرس 1'),
+      nav: L('Averages and volatility', 'المتوسطات والتقلب'),
+      title: L('Measuring return and risk', 'قياس العائد والمخاطرة'),
+      standfirst: L('Which average your money really earns, and how to measure a bumpy ride.', 'أي متوسط يحققه مالك فعلًا، وكيف تقيس رحلة مضطربة.'),
       blocks: [
+        objectives([
+          L('The difference between the arithmetic and the geometric average', 'الفرق بين المتوسط الحسابي والمتوسط الهندسي'),
+          L('Why swings in returns have a cost', 'لماذا للتأرجح في العوائد ثمن'),
+          L('How standard deviation measures volatility', 'كيف يقيس الانحراف المعياري التقلب'),
+          L('Why crashes come more often than the bell curve suggests', 'لماذا تأتي الانهيارات أكثر مما يوحي به منحنى الجرس'),
+        ]),
         html(L(
-          '<p>Karim put <strong>1,000</strong> into a fund that rose <strong>50%</strong> in its first year and fell <strong>50%</strong> in its second. The fund’s leaflet proudly says its average return was 0%: (+50% − 50%) ÷ 2. Karim relaxes. Nothing lost, nothing gained. Then he opens his statement.</p>',
-          '<p>وضع كريم <strong>1,000</strong> في صندوق ارتفع <strong>50%</strong> في عامه الأول وهبط <strong>50%</strong> في عامه الثاني. تقول نشرة الصندوق بفخر إن متوسط عائده كان 0%: (+50% − 50%) ÷ 2. يرتاح كريم: لا خسارة ولا ربح. ثم يفتح كشف حسابه.</p>',
+          '<h3>When the average lies</h3><p>Karim put <strong>1,000</strong> into a fund that rose <strong>50%</strong> in its first year and fell <strong>50%</strong> in its second. The fund’s leaflet proudly says its average return was 0%: (+50% − 50%) ÷ 2. Karim relaxes. Nothing lost, nothing gained. Then he opens his statement.</p>',
+          '<h3>حين يكذب المتوسط</h3><p>وضع كريم <strong>1,000</strong> في صندوق ارتفع <strong>50%</strong> في عامه الأول وهبط <strong>50%</strong> في عامه الثاني. تقول نشرة الصندوق بفخر إن متوسط عائده كان 0%: (+50% − 50%) ÷ 2. يرتاح كريم: لا خسارة ولا ربح. ثم يفتح كشف حسابه.</p>',
         )),
         predict(
           L('What is Karim’s 1,000 worth after the two years?', 'كم تساوي الـ1,000 لدى كريم بعد العامين؟'),
@@ -111,20 +116,9 @@ export const riskReturn: Module = {
         exercise('invrr-q001'),
         exercise('invrr-q002'),
         exercise('invrr-q003'),
-      ],
-    }),
-    section({
-      id: 'volatility',
-      lessons: ['volatility'],
-      label: L('Part 1', 'الجزء ١'),
-      nav: L('Volatility and other risk measures', 'التقلب ومقاييس المخاطرة الأخرى'),
-      title: L('How bumpy is the ride?', 'ما مدى اضطراب الرحلة؟'),
-      standfirst: L('Two funds, the same 6% average, very different journeys.', 'صندوقان، متوسط 6% نفسه، ورحلتان مختلفتان جدًا.'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>Noor compares two funds. Both averaged <strong>6% a year</strong> over the past twenty years. Fund A’s years ranged from about 0% to 12%. Fund B’s ranged from about −24% to +36%. She has money she will need for a flat deposit in two years.</p>',
-          '<p>تقارن نور بين صندوقين. كلاهما حقق متوسط <strong>6% سنويًا</strong> خلال العشرين سنة الماضية. سنوات الصندوق A تراوحت بين نحو 0% و12%. وسنوات الصندوق B تراوحت بين نحو −24% و+36%. ولديها مال ستحتاجه لدفعة شقة بعد عامين.</p>',
+          '<h3>How bumpy is the ride?</h3><p>Noor compares two funds. Both averaged <strong>6% a year</strong> over the past twenty years. Fund A’s years ranged from about 0% to 12%. Fund B’s ranged from about −24% to +36%. She has money she will need for a flat deposit in two years.</p>',
+          '<h3>ما مدى اضطراب الرحلة؟</h3><p>تقارن نور بين صندوقين. كلاهما حقق متوسط <strong>6% سنويًا</strong> خلال العشرين سنة الماضية. سنوات الصندوق A تراوحت بين نحو 0% و12%. وسنوات الصندوق B تراوحت بين نحو −24% و+36%. ولديها مال ستحتاجه لدفعة شقة بعد عامين.</p>',
         )),
         choice(L('Where would you put money needed in two years?', 'أين تضع مالًا ستحتاجه بعد عامين؟'), [
           [
@@ -178,17 +172,29 @@ export const riskReturn: Module = {
         exercise('invrr-q004'),
         exercise('invrr-q005'),
         exercise('invrr-q006'),
+        takeaways([
+          L('Your money earns the geometric average, not the arithmetic one.', 'مالك يحقق المتوسط الهندسي لا الحسابي.'),
+          L('The more returns swing, the further the geometric average falls below the arithmetic one.', 'كلما زاد تأرجح العوائد، ابتعد المتوسط الهندسي أكثر تحت الحسابي.'),
+          L('Volatility (standard deviation) measures how widely returns swing.', 'التقلب (الانحراف المعياري) يقيس مدى تأرجح العوائد.'),
+          L('The average ± 2 standard deviations covers about 19 years in 20, but crashes come more often than that: watch drawdowns.', 'المتوسط ± انحرافين معياريين يغطي نحو 19 عامًا من 20، لكن الانهيارات تأتي أكثر من ذلك: راقب التراجعات.'),
+        ]),
       ],
     }),
+
     section({
       id: 'history',
       lessons: ['history'],
-      label: L('Part 2', 'الجزء ٢'),
+      label: L('Lesson 2', 'الدرس 2'),
       nav: L('The historical record', 'السجل التاريخي'),
       title: L('What a century of markets says', 'ماذا يقول قرن من الأسواق'),
       standfirst: L('If shares are so risky, why does anyone own them?', 'إن كانت الأسهم بهذه الخطورة، فلماذا يملكها أحد؟'),
-      time: L('5 min', '5 دقائق'),
       blocks: [
+        objectives([
+          L('What the risk premium is', 'ما علاوة المخاطرة'),
+          L('Roughly how shares, bonds and bills have done over the long run', 'كيف كان أداء الأسهم والسندات والأذونات تقريبًا على المدى الطويل'),
+          L('Why bad decades happen even when the long-run average is good', 'لماذا تحدث العقود السيئة حتى حين يكون المتوسط طويل الأجل جيدًا'),
+          L('How survivorship bias flatters the record', 'كيف يجمّل انحياز البقاء السجل التاريخي'),
+        ]),
         html(L(
           '<p>“If shares can fall a third in a year,” Karim asks, “why does anyone hold them instead of safe government bills?” Noor finds long histories that track many countries’ markets for more than a century. The rough answer sits in the averages, after inflation.</p>',
           '<p>يسأل كريم: «إن كانت الأسهم قد تهبط الثلث في عام، فلماذا يملكها أحد بدل أذونات الحكومة الآمنة؟» تجد نور سجلات تاريخية طويلة تتبع أسواق دول كثيرة لأكثر من قرن. والجواب التقريبي في المتوسطات، بعد التضخم.</p>',
@@ -224,6 +230,14 @@ export const riskReturn: Module = {
           'Reading history as a promise. Long-run figures often come from markets that survived and thrived; markets that were wiped out by war or revolution drop out of many datasets, which flatters the average. This is survivorship bias. Use history as a guide to what is plausible, not to what is certain.',
           'قراءة التاريخ على أنه وعد. الأرقام طويلة الأجل تأتي غالبًا من أسواق نجت وازدهرت؛ أما الأسواق التي محتها الحروب أو الثورات فتسقط من كثير من البيانات، فيبدو المتوسط أجمل. هذا انحياز البقاء. استخدم التاريخ دليلًا على ما هو معقول، لا على ما هو مؤكد.',
         )),
+        box('example', L('In real life', 'من الواقع'), L(
+          'The 2000s earned the name “the lost decade”. Put 10,000 into the S&amp;P 500, an index of large US companies, on 1 January 2000, reinvest every dividend, and at the end of 2009 it was worth about 9,100: close to −1% a year for ten years. Safe government bills paid interest in every one of those years.',
+          'استحق العقد الأول من الألفية لقب «العقد الضائع». ضع 10,000 في مؤشر S&amp;P 500 لكبرى الشركات الأمريكية في 1 يناير 2000، وأعد استثمار كل توزيعات الأرباح، وستجدها في نهاية 2009 نحو 9,100: قرابة −1% سنويًا طوال عشر سنوات. أما أذونات الحكومة الآمنة فدفعت فائدة في كل سنة من تلك السنوات.',
+        )),
+        html(L(
+          '<p>So what should Noor and Karim make of a premium that is real but unreliable? Treat it as a reason to hold shares for goals that are decades away, not as a number to bank on. Careful planners assume only a few points a year, and check what happens if a bad decade comes first. Money needed within a few years stays in safer assets, where a bad decade cannot catch it.</p>',
+          '<p>فماذا تفعل نور وكريم بعلاوة حقيقية لكنها غير مضمونة؟ الجواب أن تكون سببًا لامتلاك الأسهم من أجل أهداف تبعد عقودًا، لا رقمًا يُعتمد عليه. يفترض المخططون الحذرون نقاطًا قليلة فقط في السنة، ويختبرون ما يحدث لو جاء عقد سيئ أولًا. أما المال المطلوب خلال بضع سنوات فيبقى في أصول أكثر أمانًا، حيث لا يستطيع عقد سيئ أن يدركه.</p>',
+        )),
         keyIdea(L(
           '<p>Riskier assets have earned more on average over the long run, the <strong>risk premium</strong>, but only on average, and only over long periods: bad decades happen.</p>',
           '<p>حققت الأصول الأخطر أكثر في المتوسط على المدى الطويل، وهي <strong>علاوة المخاطرة</strong>، لكن في المتوسط فقط، وعلى مدى طويل فقط: العقود السيئة تحدث.</p>',
@@ -232,11 +246,11 @@ export const riskReturn: Module = {
         exercise('invrr-q008'),
         exercise('invrr-q009'),
         takeaways([
-          L('Your money earns the geometric average, not the arithmetic one', 'مالك يحقق المتوسط الهندسي لا الحسابي'),
-          L('Volatility (standard deviation) measures how widely returns swing', 'التقلب (الانحراف المعياري) يقيس مدى تأرجح العوائد'),
-          L('Average ± 2 standard deviations covers about 19 years in 20', 'المتوسط ± انحرافين معياريين يغطي نحو 19 عامًا من 20'),
-          L('Crashes are more common than the bell curve says: watch drawdowns', 'الانهيارات أكثر مما يقول منحنى الجرس: راقب التراجعات'),
-          L('Risk has paid a premium over the long run, never every year', 'المخاطرة دفعت علاوة على المدى الطويل، لا كل عام'),
+          L('Riskier assets have earned more on average over the long run: the risk premium.', 'حققت الأصول الأخطر أكثر في المتوسط على المدى الطويل: هذه علاوة المخاطرة.'),
+          L('The premium shows up over decades, never every year.', 'تظهر العلاوة على مدى عقود، لا كل عام.'),
+          L('Bad decades happen: large US shares lost money from 2000 to 2009.', 'العقود السيئة تحدث: خسرت أسهم كبرى الشركات الأمريكية من 2000 إلى 2009.'),
+          L('Long-run figures are rough, and they vary by country and period.', 'الأرقام طويلة الأجل تقريبية، وتختلف حسب البلد والفترة.'),
+          L('Use history as a guide to what is plausible, not as a promise.', 'استخدم التاريخ دليلًا على ما هو معقول، لا وعدًا.'),
         ]),
       ],
     }),

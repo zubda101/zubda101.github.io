@@ -2,7 +2,7 @@
 // recommendation. Portfolio science, unit 12: how mixing assets changes risk, and how to pick the best mix.
 // Noor (نور) and Karim (كريم) build portfolios from correlation to the Sharpe ratio.
 import type { Module } from '../../types'
-import { L, box, choice, cover, diagram, exercise, formula, html, keyIdea, mcq, predict, section, takeaways } from '../../helpers'
+import { L, box, choice, cover, diagram, exercise, formula, html, keyIdea, mcq, objectives, predict, section, takeaways } from '../../helpers'
 
 const W = 'portfolios'
 const P = 'invpf'
@@ -75,15 +75,20 @@ export const portfolios: Module = {
     section({
       id: 'correlation',
       lessons: ['correlation'],
-      label: L('Intro', 'مقدمة'),
-      nav: L('Return, risk and correlation', 'العائد والمخاطرة والارتباط'),
-      title: L('Ice cream and umbrellas', 'المثلجات والمظلات'),
-      standfirst: L('Two risky businesses that make a calm pair.', 'نشاطان خطران يصنعان معًا زوجًا هادئًا.'),
-      time: L('6 min', '6 دقائق'),
+      label: L('Lesson 1', 'الدرس 1'),
+      nav: L('Correlation and the risk you can remove', 'الارتباط والمخاطرة القابلة للإزالة'),
+      title: L('Why mixing works, and where it stops', 'لماذا ينجح المزج، وأين يتوقف'),
+      standfirst: L('Two risky businesses can make a calm pair, but some risk never goes away.', 'نشاطان خطران قد يصنعان زوجًا هادئًا، لكن بعض المخاطرة لا يزول أبدًا.'),
       blocks: [
+        objectives([
+          L('How a portfolio’s return and risk are worked out', 'كيف يُحسب عائد المحفظة ومخاطرتها'),
+          L('What covariance and correlation measure', 'ماذا يقيس التغاير والارتباط'),
+          L('The difference between firm-specific and systematic risk', 'الفرق بين المخاطرة الخاصة بالشركة والمخاطرة المنتظمة'),
+          L('Why markets reward only the risk you cannot diversify away', 'لماذا لا تكافئ الأسواق إلا المخاطرة التي لا يمكن إزالتها بالتنويع'),
+        ]),
         html(L(
-          '<p>Noor looks at two businesses. <strong>Polar Treats (fictional)</strong> sells ice cream: in sunny years its shares return <strong>+30%</strong>, in rainy years <strong>−10%</strong>. <strong>Rainy Day Co. (fictional)</strong> makes umbrellas and does the exact opposite. Each alone is a gamble on the weather. Noor splits 1,000 equally between them.</p>',
-          '<p>تنظر نور إلى نشاطين. <strong>بولار تريتس (خيالية)</strong> تبيع المثلجات: في السنوات المشمسة تعطي أسهمها <strong>+30%</strong>، وفي السنوات الممطرة <strong>−10%</strong>. و<strong>ريني داي (خيالية)</strong> تصنع المظلات وتفعل العكس تمامًا. كل منهما وحده رهان على الطقس. تقسم نور 1,000 بينهما مناصفة.</p>',
+          '<h3>Ice cream and umbrellas</h3><p>Noor looks at two businesses. <strong>Polar Treats (fictional)</strong> sells ice cream: in sunny years its shares return <strong>+30%</strong>, in rainy years <strong>−10%</strong>. <strong>Rainy Day Co. (fictional)</strong> makes umbrellas and does the exact opposite. Each alone is a gamble on the weather. Noor splits 1,000 equally between them.</p>',
+          '<h3>المثلجات والمظلات</h3><p>تنظر نور إلى نشاطين. <strong>بولار تريتس (خيالية)</strong> تبيع المثلجات: في السنوات المشمسة تعطي أسهمها <strong>+30%</strong>، وفي السنوات الممطرة <strong>−10%</strong>. و<strong>ريني داي (خيالية)</strong> تصنع المظلات وتفعل العكس تمامًا. كل منهما وحده رهان على الطقس. تقسم نور 1,000 بينهما مناصفة.</p>',
         )),
         predict(
           L('What does Noor’s half-and-half mix return?', 'كم يعطي مزيج نور المناصف؟'),
@@ -123,20 +128,9 @@ export const portfolios: Module = {
         exercise('invpf-q001'),
         exercise('invpf-q002'),
         exercise('invpf-q003'),
-      ],
-    }),
-    section({
-      id: 'systematic',
-      lessons: ['systematic'],
-      label: L('Part 1', 'الجزء ١'),
-      nav: L('Systematic and firm-specific risk', 'المخاطرة المنتظمة والخاصة'),
-      title: L('The risk you can remove, and the risk you cannot', 'المخاطرة التي يمكنك إزالتها، والتي لا يمكنك'),
-      standfirst: L('Karim keeps adding shares. Does his risk ever reach zero?', 'يواصل كريم إضافة الأسهم. هل تصل مخاطرته يومًا إلى الصفر؟'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>One share on its own swings about <strong>40% a year</strong> in Karim’s examples. He adds a second, then a fifth, then a tenth, choosing different industries each time, and watches the swings of the whole portfolio shrink. He is sure that with enough shares the risk will disappear. He keeps going to <strong>50</strong>.</p>',
-          '<p>في أمثلة كريم، يتأرجح السهم الواحد وحده نحو <strong>40% سنويًا</strong>. يضيف سهمًا ثانيًا، ثم خامسًا، ثم عاشرًا، من قطاعات مختلفة كل مرة، ويرى تأرجح المحفظة كلها ينكمش. إنه واثق أن المخاطرة ستختفي مع أسهم كافية. ويواصل حتى <strong>50</strong>.</p>',
+          '<h3>The risk you can remove, and the risk you cannot</h3><p>One share on its own swings about <strong>40% a year</strong> in Karim’s examples. He adds a second, then a fifth, then a tenth, choosing different industries each time, and watches the swings of the whole portfolio shrink. He is sure that with enough shares the risk will disappear. He keeps going to <strong>50</strong>.</p>',
+          '<h3>المخاطرة التي يمكنك إزالتها، والتي لا يمكنك</h3><p>في أمثلة كريم، يتأرجح السهم الواحد وحده نحو <strong>40% سنويًا</strong>. يضيف سهمًا ثانيًا، ثم خامسًا، ثم عاشرًا، من قطاعات مختلفة كل مرة، ويرى تأرجح المحفظة كلها ينكمش. إنه واثق أن المخاطرة ستختفي مع أسهم كافية. ويواصل حتى <strong>50</strong>.</p>',
         )),
         predict(
           L('With 50 different shares, how much of the one-share swing is left?', 'مع 50 سهمًا مختلفًا، كم يتبقى من تأرجح السهم الواحد؟'),
@@ -176,20 +170,32 @@ export const portfolios: Module = {
         exercise('invpf-q004'),
         exercise('invpf-q005'),
         exercise('invpf-q006'),
+        takeaways([
+          L('A portfolio’s return is the weighted average of its parts’ returns.', 'عائد المحفظة متوسط مرجّح لعوائد مكوّناتها.'),
+          L('Its risk is lower whenever the parts do not move in lockstep: the lower the correlation, the bigger the cut.', 'ومخاطرتها أقل كلما لم تتحرك المكوّنات بالخطى نفسها: كلما انخفض الارتباط، كبر التخفيض.'),
+          L('Diversification removes firm-specific risk, not market risk.', 'التنويع يزيل المخاطرة الخاصة بالشركة، لا مخاطرة السوق.'),
+          L('Holding only your own country’s shares leaves risk you could remove.', 'امتلاك أسهم بلدك وحده يترك مخاطرة كان يمكنك إزالتها.'),
+        ]),
       ],
     }),
+
     section({
       id: 'frontier',
       lessons: ['frontier'],
-      label: L('Part 2', 'الجزء ٢'),
-      nav: L('The efficient frontier', 'الحد الكفء'),
-      title: L('The best mixes on the menu', 'أفضل الأمزجة في القائمة'),
-      standfirst: L('Adding a risky fund can make Noor’s safest mix safer.', 'إضافة صندوق خطر قد تجعل أكثر أمزجة نور أمانًا أكثر أمانًا.'),
-      time: L('6 min', '6 دقائق'),
+      label: L('Lesson 2', 'الدرس 2'),
+      nav: L('The best mix for you', 'أفضل مزيج لك'),
+      title: L('Efficient portfolios, and the right one for you', 'المحافظ الكفؤة، والمحفظة المناسبة لك'),
+      standfirst: L('Some mixes are simply worse. Among the rest, one risky mix plus a safe asset suits everyone.', 'بعض الأمزجة أسوأ ببساطة. ومن بين البقية، مزيج خطر واحد مع أصل آمن يناسب الجميع.'),
       blocks: [
+        objectives([
+          L('The efficient frontier, and why some mixes are dominated', 'الحد الكفء، ولماذا يكون بعض الأمزجة مهيمَنًا عليه'),
+          L('How risk aversion and utility describe what an investor wants', 'كيف يصف النفور من المخاطرة والمنفعة ما يريده المستثمر'),
+          L('The Sharpe ratio and the capital allocation line', 'نسبة شارب وخط توزيع رأس المال'),
+          L('Why one best risky portfolio, mixed with safety, suits everyone', 'لماذا تناسب أفضلُ محفظة خطرة واحدة، ممزوجةً بالأمان، الجميعَ'),
+        ]),
         html(L(
-          '<p>Noor can mix two funds. A <strong>bond fund</strong> is expected to return <strong>4%</strong> a year with <strong>6%</strong> volatility; a <strong>stock fund</strong>, <strong>8%</strong> with <strong>18%</strong>. In her example their returns are unrelated: a correlation of 0. Cautious by nature, she assumes the safest choice is all bonds.</p>',
-          '<p>تستطيع نور مزج صندوقين. <strong>صندوق سندات</strong> عائده المتوقع <strong>4%</strong> سنويًا بتقلب <strong>6%</strong>؛ و<strong>صندوق أسهم</strong> عائده <strong>8%</strong> بتقلب <strong>18%</strong>. وفي مثالها لا ارتباط بين عوائدهما: ارتباط 0. ولأنها حذرة بطبعها، تفترض أن الخيار الأكثر أمانًا هو السندات وحدها.</p>',
+          '<h3>The best mixes on the menu</h3><p>Noor can mix two funds. A <strong>bond fund</strong> is expected to return <strong>4%</strong> a year with <strong>6%</strong> volatility; a <strong>stock fund</strong>, <strong>8%</strong> with <strong>18%</strong>. In her example their returns are unrelated: a correlation of 0. Cautious by nature, she assumes the safest choice is all bonds.</p>',
+          '<h3>أفضل الأمزجة في القائمة</h3><p>تستطيع نور مزج صندوقين. <strong>صندوق سندات</strong> عائده المتوقع <strong>4%</strong> سنويًا بتقلب <strong>6%</strong>؛ و<strong>صندوق أسهم</strong> عائده <strong>8%</strong> بتقلب <strong>18%</strong>. وفي مثالها لا ارتباط بين عوائدهما: ارتباط 0. ولأنها حذرة بطبعها، تفترض أن الخيار الأكثر أمانًا هو السندات وحدها.</p>',
         )),
         predict(
           L('Which mix has the lowest volatility?', 'أي مزيج له أدنى تقلب؟'),
@@ -228,20 +234,9 @@ export const portfolios: Module = {
         )),
         exercise('invpf-q007'),
         exercise('invpf-q008'),
-      ],
-    }),
-    section({
-      id: 'risk-aversion',
-      lessons: ['risk-aversion'],
-      label: L('Part 3', 'الجزء ٣'),
-      nav: L('Risk aversion and utility', 'النفور من المخاطرة والمنفعة'),
-      title: L('A sure 400 or a coin flip for 1,000?', 'أربعمئة مؤكدة أم رمية عملة على 1,000؟'),
-      standfirst: L('How investors trade risk against return, and why the answer is personal.', 'كيف يقايض المستثمرون المخاطرة بالعائد، ولماذا الجواب شخصي.'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>A quiz show offers Karim a choice: a sure <strong>400</strong>, or a coin flip that pays <strong>1,000</strong> or nothing. On average the flip is worth <strong>500</strong>, more than the sure prize. Noor would take the 400 without a second thought. Karim hesitates.</p>',
-          '<p>يعرض برنامج مسابقات على كريم خيارًا: <strong>400</strong> مؤكدة، أو رمية عملة تدفع <strong>1,000</strong> أو لا شيء. في المتوسط تساوي الرمية <strong>500</strong>، أكثر من الجائزة المؤكدة. كانت نور ستأخذ الـ400 دون تردد. أما كريم فيتردد.</p>',
+          '<h3>A sure 400 or a coin flip for 1,000?</h3><p>A quiz show offers Karim a choice: a sure <strong>400</strong>, or a coin flip that pays <strong>1,000</strong> or nothing. On average the flip is worth <strong>500</strong>, more than the sure prize. Noor would take the 400 without a second thought. Karim hesitates.</p>',
+          '<h3>أربعمئة مؤكدة أم رمية عملة على 1,000؟</h3><p>يعرض برنامج مسابقات على كريم خيارًا: <strong>400</strong> مؤكدة، أو رمية عملة تدفع <strong>1,000</strong> أو لا شيء. في المتوسط تساوي الرمية <strong>500</strong>، أكثر من الجائزة المؤكدة. كانت نور ستأخذ الـ400 دون تردد. أما كريم فيتردد.</p>',
         )),
         choice(L('What would you take?', 'ماذا كنت ستختار؟'), [
           [
@@ -285,20 +280,9 @@ export const portfolios: Module = {
         )),
         exercise('invpf-q009'),
         exercise('invpf-q010'),
-      ],
-    }),
-    section({
-      id: 'sharpe',
-      lessons: ['sharpe'],
-      label: L('Part 4', 'الجزء ٤'),
-      nav: L('The Sharpe ratio and the best risky mix', 'نسبة شارب وأفضل مزيج خطر'),
-      title: L('One best risky portfolio, mixed with safety', 'أفضل محفظة خطرة واحدة، ممزوجة بالأمان'),
-      standfirst: L('Noor compares two funds by the reward they pay for each unit of risk.', 'تقارن نور صندوقين بالمكافأة التي يدفعانها عن كل وحدة مخاطرة.'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>Noor can put money in a safe deposit paying <strong>3%</strong>, and in one risky fund. <strong>Fund X</strong> is expected to return <strong>7%</strong> with <strong>10%</strong> volatility. <strong>Fund Y</strong> is expected to return <strong>9%</strong> with <strong>18%</strong> volatility. Karim says Y is obviously better: it returns more.</p>',
-          '<p>تستطيع نور وضع مال في وديعة آمنة تدفع <strong>3%</strong>، وفي صندوق خطر واحد. <strong>الصندوق X</strong> عائده المتوقع <strong>7%</strong> بتقلب <strong>10%</strong>. و<strong>الصندوق Y</strong> عائده المتوقع <strong>9%</strong> بتقلب <strong>18%</strong>. يقول كريم إن Y أفضل بوضوح: إنه يعطي أكثر.</p>',
+          '<h3>One best risky portfolio, mixed with safety</h3><p>Noor can put money in a safe deposit paying <strong>3%</strong>, and in one risky fund. <strong>Fund X</strong> is expected to return <strong>7%</strong> with <strong>10%</strong> volatility. <strong>Fund Y</strong> is expected to return <strong>9%</strong> with <strong>18%</strong> volatility. Karim says Y is obviously better: it returns more.</p>',
+          '<h3>أفضل محفظة خطرة واحدة، ممزوجة بالأمان</h3><p>تستطيع نور وضع مال في وديعة آمنة تدفع <strong>3%</strong>، وفي صندوق خطر واحد. <strong>الصندوق X</strong> عائده المتوقع <strong>7%</strong> بتقلب <strong>10%</strong>. و<strong>الصندوق Y</strong> عائده المتوقع <strong>9%</strong> بتقلب <strong>18%</strong>. يقول كريم إن Y أفضل بوضوح: إنه يعطي أكثر.</p>',
         )),
         predict(
           L('Which fund pays more extra return for each unit of risk?', 'أي صندوق يدفع عائدًا إضافيًا أكثر عن كل وحدة مخاطرة؟'),
@@ -343,11 +327,10 @@ export const portfolios: Module = {
         exercise('invpf-q012'),
         exercise('invpf-q013'),
         takeaways([
-          L('A portfolio’s return is a weighted average; its risk depends on correlation', 'عائد المحفظة متوسط مرجّح؛ ومخاطرتها تعتمد على الارتباط'),
-          L('Diversification removes firm-specific risk, not market risk', 'التنويع يزيل المخاطرة الخاصة بالشركة، لا مخاطرة السوق'),
-          L('Efficient portfolios give the most return for each level of risk', 'المحافظ الكفؤة تعطي أعلى عائد عند كل مستوى مخاطرة'),
-          L('Utility: expected return minus a personal penalty for risk', 'المنفعة: العائد المتوقع مطروحًا منه عقوبة شخصية على المخاطرة'),
-          L('Hold the highest-Sharpe risky mix; set your risk with the safe asset', 'امتلك المزيج الخطر ذا أعلى نسبة شارب؛ واضبط مخاطرتك بالأصل الآمن'),
+          L('Efficient portfolios give the most expected return for each level of risk.', 'المحافظ الكفؤة تعطي أعلى عائد متوقع عند كل مستوى مخاطرة.'),
+          L('Utility is expected return minus a penalty for risk, and the size of that penalty is personal.', 'المنفعة هي العائد المتوقع مطروحًا منه عقوبة على المخاطرة، وحجم هذه العقوبة شخصي.'),
+          L('The Sharpe ratio is the extra return paid for each unit of risk.', 'نسبة شارب هي العائد الإضافي المدفوع عن كل وحدة مخاطرة.'),
+          L('Hold the risky mix with the highest Sharpe ratio; set your own risk with the safe asset.', 'امتلك المزيج الخطر ذا أعلى نسبة شارب، واضبط مخاطرتك بالأصل الآمن.'),
         ]),
       ],
     }),

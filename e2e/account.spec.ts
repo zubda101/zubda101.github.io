@@ -47,11 +47,13 @@ test('guests get the first five lessons, up to the first buy; the rest and the u
   await expect(page.getByRole('link', { name: /Sign up to unlock/ }).first()).toBeVisible()
   await page.goto('course/investing/basics/learn/why')
   await expect(page.getByRole('heading', { name: 'Create a free account to keep learning' })).toHaveCount(0)
-  // The fifth lesson, the first buy in the simulator, is still free
+  // The first buy in the simulator is still free, and so is the fifth lesson
   await page.goto('course/investing/basics/learn/practice-first-buy')
   await expect(page.getByRole('progressbar', { name: 'Lesson progress' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Create a free account to keep learning' })).toHaveCount(0)
-  await page.goto('course/investing/asset-classes/learn/stocks')
+  await page.goto('course/investing/asset-classes/learn/bonds')
+  await expect(page.getByRole('progressbar', { name: 'Lesson progress' })).toBeVisible()
+  await page.goto('course/investing/asset-classes/learn/funds')
   await expect(page.getByRole('heading', { name: 'Create a free account to keep learning' })).toBeVisible()
   await page.goto('course/investing/basics/lesson')
   await expect(page.getByRole('heading', { name: 'Create a free account to keep learning' })).toBeVisible()
@@ -68,7 +70,8 @@ test('signed in, every lesson opens', async ({ page }) => {
   await page.goto('course/investing')
   await expect(page.getByRole('heading', { name: /Investing Fundamentals/ })).toBeVisible()
   await expect(page.getByRole('link', { name: /Sign up to unlock/ })).toHaveCount(0)
-  await page.goto('course/investing/asset-classes/learn/stocks')
+  await page.goto('course/investing/asset-classes/learn/funds')
+  await expect(page.getByRole('progressbar', { name: 'Lesson progress' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Create a free account to keep learning' })).toHaveCount(0)
 })
 

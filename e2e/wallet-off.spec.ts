@@ -10,7 +10,7 @@ const onboarded = (page: Page, progress: object = { bank: 1000 }) =>
   }, progress)
 
 test('Learn shows no money and no practice lesson', async ({ page }) => {
-  await onboarded(page, { bank: 1000, lessonsDone: ['investing/basics/why', 'investing/basics/compounding', 'investing/basics/risk-return', 'investing/basics/ready'] })
+  await onboarded(page, { bank: 1000, lessonsDone: ['investing/basics/why', 'investing/basics/risk-return'] })
   await page.goto('course/investing')
   await expect(page.getByRole('heading', { name: /How investing works/ }).first()).toBeVisible()
   await expect(page.getByText('$1,000')).toHaveCount(0)
@@ -45,7 +45,7 @@ test('a right answer pays nothing visible, and Me shows no wallet', async ({ pag
 
 test('on a laptop the sidebar has no Portfolio link', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await onboarded(page, { bank: 1000, lessonsDone: ['investing/basics/why', 'investing/basics/compounding', 'investing/basics/risk-return', 'investing/basics/ready'] })
+  await onboarded(page, { bank: 1000, lessonsDone: ['investing/basics/why', 'investing/basics/risk-return'] })
   await page.goto('course/investing')
   await expect(page.getByRole('navigation', { name: 'Courses' })).toBeVisible()
   await expect(page.locator('aside').getByRole('link', { name: 'Portfolio', exact: true })).toHaveCount(0)

@@ -1,7 +1,7 @@
 // Original course content. Describes how asset classes work in general; no products are recommended.
 // The story of unit 1 goes on: Noor (نور) has cleared her card and is ready to start; Karim (كريم) shows her what he owns.
 import type { Module } from '../../types'
-import { L, box, choice, cover, diagram, exercise, html, keyIdea, mcq, myth, practice, predict, section, sort, table, takeaways } from '../../helpers'
+import { L, box, choice, cover, diagram, exercise, html, keyIdea, mcq, myth, objectives, practice, predict, section, sort, table, takeaways } from '../../helpers'
 
 const W = 'asset-classes'
 const P = 'inva'
@@ -74,15 +74,20 @@ export const assetClasses: Module = {
     section({
       id: 'overview',
       lessons: ['overview'],
-      label: L('Intro', 'مقدمة'),
-      nav: L('Overview', 'نظرة عامة'),
-      title: L('What can you invest in?', 'في ماذا يمكنك أن تستثمر؟'),
-      standfirst: L('Owning, lending, keeping: three ways money can work.', 'التملّك والإقراض والحفظ: ثلاث طرق ليعمل المال.'),
-      time: L('3 min', '3 دقائق'),
+      label: L('Lesson 1', 'الدرس 1'),
+      nav: L('What you can invest in, and stocks', 'في ماذا تستثمر، والأسهم'),
+      title: L('What you can invest in: owning, lending, keeping', 'في ماذا يمكنك أن تستثمر: التملّك والإقراض والحفظ'),
+      standfirst: L('The main asset classes and the job each does, starting with shares in a business.', 'فئات الأصول الرئيسية والمهمة التي تؤديها كل منها، بدءًا بالأسهم في شركة.'),
       blocks: [
+        objectives([
+          L('The three ways money can work: owning, lending and keeping', 'الطرق الثلاث التي يعمل بها المال: التملّك والإقراض والحفظ'),
+          L('Which job each asset class does: growth, income or safety', 'المهمة التي تؤديها كل فئة أصول: النمو أو الدخل أو الأمان'),
+          L('What a share is, and how it pays: price growth and dividends', 'ما السهم، وكيف يربح منه صاحبه: نمو السعر والتوزيعات'),
+          L('Why a single company can fall to zero', 'لماذا قد تهبط شركة واحدة إلى الصفر'),
+        ]),
         html(L(
-          '<p>Noor’s card is paid off and she is ready. “So what do you actually own?” she asks Karim. He opens his app: part of a bakery chain, a loan to the government, some cash. Almost everything you can invest in is one of two things: <strong>owning</strong> something, or <strong>lending</strong> money to someone.</p>',
-          '<p>سدّدت نور بطاقتها وصارت جاهزة. تسأل كريم: «ماذا تملك فعلًا؟». يفتح تطبيقه: جزء من سلسلة مخابز، وقرض للحكومة، وبعض النقد. كل ما يمكنك الاستثمار فيه تقريبًا واحد من أمرين: <strong>تملّك</strong> شيء، أو <strong>إقراض</strong> المال لأحد.</p>',
+          '<h3>What can you invest in?</h3><p>Noor’s card is paid off and she is ready. “So what do you actually own?” she asks Karim. He opens his app: part of a bakery chain, a loan to the government, some cash. Almost everything you can invest in is one of two things: <strong>owning</strong> something, or <strong>lending</strong> money to someone.</p>',
+          '<h3>في ماذا يمكنك أن تستثمر؟</h3><p>سدّدت نور بطاقتها وصارت جاهزة. تسأل كريم: «ماذا تملك فعلًا؟». يفتح تطبيقه: جزء من سلسلة مخابز، وقرض للحكومة، وبعض النقد. كل ما يمكنك الاستثمار فيه تقريبًا واحد من أمرين: <strong>تملّك</strong> شيء، أو <strong>إقراض</strong> المال لأحد.</p>',
         )),
         sort(
           L('Owning or lending? Sort what Karim holds.', 'تملّك أم إقراض؟ صنّف ما يملكه كريم.'),
@@ -119,20 +124,9 @@ export const assetClasses: Module = {
         )),
         exercise('inva-q007'),
         exercise('inva-q008'),
-      ],
-    }),
-    section({
-      id: 'stocks',
-      lessons: ['stocks'],
-      label: L('Part 1', 'الجزء ١'),
-      nav: L('Stocks', 'الأسهم'),
-      title: L('Stocks: owning part of a business', 'الأسهم: امتلاك جزء من شركة'),
-      standfirst: L('Karim owns a tiny slice of a bakery chain. Here is how that pays.', 'كريم يملك شريحة صغيرة من سلسلة مخابز. إليك كيف يربح منها.'),
-      time: L('5 min', '5 دقائق'),
-      blocks: [
         html(L(
-          '<p>Karim bought one <strong>share</strong> of a bakery chain for 50. A year later the share is worth 54. The bakery also had a good year and paid each shareholder 1 from its profits. Before you read on, work out what Karim earned.</p>',
-          '<p>اشترى كريم <strong>سهمًا</strong> واحدًا في سلسلة مخابز بـ50. بعد عام صار السهم يساوي 54. وحققت المخابز عامًا جيدًا فدفعت لكل مساهم 1 من أرباحها. قبل أن تكمل، احسب كم ربح كريم.</p>',
+          '<h3>Stocks: owning part of a business</h3><p>Karim bought one <strong>share</strong> of a bakery chain for 50. A year later the share is worth 54. The bakery also had a good year and paid each shareholder 1 from its profits. Before you read on, work out what Karim earned.</p>',
+          '<h3>الأسهم: امتلاك جزء من شركة</h3><p>اشترى كريم <strong>سهمًا</strong> واحدًا في سلسلة مخابز بـ50. بعد عام صار السهم يساوي 54. وحققت المخابز عامًا جيدًا فدفعت لكل مساهم 1 من أرباحها. قبل أن تكمل، احسب كم ربح كريم.</p>',
         )),
         predict(
           L('What was Karim’s total return for the year?', 'كم كان عائد كريم الكلي في العام؟'),
@@ -168,20 +162,32 @@ export const assetClasses: Module = {
         )),
         exercise('inva-q001'),
         exercise('inva-q002'),
+        takeaways([
+          L('Stocks are owning, bonds are lending, and cash is keeping.', 'الأسهم تملّك، والسندات إقراض، والنقد حفظ.'),
+          L('Each asset class does a different job: growth, income or safety.', 'كل فئة أصول تؤدي مهمة مختلفة: النمو أو الدخل أو الأمان.'),
+          L('A share is a slice of a business; its total return is price growth plus dividends.', 'السهم شريحة من شركة، وعائده الإجمالي هو نمو السعر مضافًا إليه التوزيعات.'),
+          L('A single company can fail, so never put everything into one.', 'قد تفشل شركة واحدة، فلا تضع كل شيء فيها أبدًا.'),
+        ]),
       ],
     }),
+
     section({
       id: 'bonds',
       lessons: ['bonds'],
-      label: L('Part 2', 'الجزء ٢'),
-      nav: L('Bonds', 'السندات'),
-      title: L('Bonds: lending your money', 'السندات: إقراض مالك'),
-      standfirst: L('Noor prefers lending. Lending has a twist.', 'نور تفضّل الإقراض. وللإقراض مفاجأة.'),
-      time: L('6 min', '6 دقائق'),
+      label: L('Lesson 2', 'الدرس 2'),
+      nav: L('Bonds and cash', 'السندات والنقد'),
+      title: L('Lending and keeping: bonds and cash', 'الإقراض والحفظ: السندات والنقد'),
+      standfirst: L('Steadier than shares, but not free of risk: rising rates hurt bonds, and inflation eats cash.', 'أهدأ من الأسهم، لكنها ليست بلا مخاطرة: ارتفاع الفائدة يضر السندات، والتضخم يأكل النقد.'),
       blocks: [
+        objectives([
+          L('How a bond works: coupon, maturity and the money back', 'كيف يعمل السند: الكوبون والاستحقاق واسترداد المال'),
+          L('Why a bond’s price falls when interest rates rise', 'لماذا ينخفض سعر السند حين ترتفع أسعار الفائدة'),
+          L('What sukuk are', 'ما الصكوك'),
+          L('What cash is for, and what it slowly loses', 'ما دور النقد، وما الذي يخسره ببطء'),
+        ]),
         html(L(
-          '<p>Noor likes steady things, so she buys a <strong>bond</strong>: a 10-year loan to the government for 100, paying 3% a year. Soon after, interest rates jump: new government bonds pay <strong>5%</strong>. Noor wonders what someone would pay her for her old 3% bond.</p>',
-          '<p>نور تحب الأشياء المستقرة، فاشترت <strong>سندًا</strong>: قرضًا للحكومة مدته 10 سنوات بـ100، يدفع 3% سنويًا. وبعد وقت قصير قفزت أسعار الفائدة: صارت السندات الحكومية الجديدة تدفع <strong>5%</strong>. تتساءل نور كم سيدفع لها أحد مقابل سندها القديم ذي الـ3%.</p>',
+          '<h3>Bonds: lending your money</h3><p>Noor likes steady things, so she buys a <strong>bond</strong>: a 10-year loan to the government for 100, paying 3% a year. Soon after, interest rates jump: new government bonds pay <strong>5%</strong>. Noor wonders what someone would pay her for her old 3% bond.</p>',
+          '<h3>السندات: إقراض مالك</h3><p>نور تحب الأشياء المستقرة، فاشترت <strong>سندًا</strong>: قرضًا للحكومة مدته 10 سنوات بـ100، يدفع 3% سنويًا. وبعد وقت قصير قفزت أسعار الفائدة: صارت السندات الحكومية الجديدة تدفع <strong>5%</strong>. تتساءل نور كم سيدفع لها أحد مقابل سندها القديم ذي الـ3%.</p>',
         )),
         predict(
           L('Roughly what would a buyer pay for Noor’s 3% bond now?', 'كم سيدفع المشتري تقريبًا الآن مقابل سند نور ذي الـ3%؟'),
@@ -225,20 +231,9 @@ export const assetClasses: Module = {
         )),
         exercise('inva-q003'),
         exercise('inva-q004'),
-      ],
-    }),
-    section({
-      id: 'cash',
-      lessons: ['cash'],
-      label: L('Part 3', 'الجزء ٣'),
-      nav: L('Cash', 'النقد'),
-      title: L('Cash and cash equivalents', 'النقد وما يعادله'),
-      standfirst: L('The safest place for money, and the one that slowly shrinks.', 'أكثر الأماكن أمانًا للمال، والمكان الذي ينكمش فيه ببطء.'),
-      time: L('3 min', '3 دقائق'),
-      blocks: [
         html(L(
-          '<p>Noor still keeps her emergency fund in a savings account paying 1% a year. Karim teases her that it is “doing nothing”. She points out that it has never lost a single cent. Which of them is right? Decide before you read on.</p>',
-          '<p>ما زالت نور تحتفظ بصندوق طوارئها في حساب توفير يدفع 1% سنويًا. يمازحها كريم بأنه «لا يفعل شيئًا». فترد بأنه لم يخسر قرشًا واحدًا قط. أيهما على حق؟ قرّر قبل أن تكمل.</p>',
+          '<h3>Cash and cash equivalents</h3><p>Noor still keeps her emergency fund in a savings account paying 1% a year. Karim teases her that it is “doing nothing”. She points out that it has never lost a single cent. Which of them is right? Decide before you read on.</p>',
+          '<h3>النقد وما يعادله</h3><p>ما زالت نور تحتفظ بصندوق طوارئها في حساب توفير يدفع 1% سنويًا. يمازحها كريم بأنه «لا يفعل شيئًا». فترد بأنه لم يخسر قرشًا واحدًا قط. أيهما على حق؟ قرّر قبل أن تكمل.</p>',
         )),
         myth(
           L('Money in a savings account can’t lose value.', 'المال في حساب التوفير لا يمكن أن يفقد قيمته.'),
@@ -273,20 +268,31 @@ export const assetClasses: Module = {
         )),
         exercise('inva-q009'),
         exercise('inva-q010'),
+        takeaways([
+          L('A bond is a loan: it pays interest and returns the money at maturity.', 'السند قرض: يدفع فائدة ويعيد المال عند الاستحقاق.'),
+          L('Bond prices fall when interest rates rise or the borrower struggles.', 'تنخفض أسعار السندات حين ترتفع الفائدة أو يتعثر المقترض.'),
+          L('Cash is for safety and for money you need soon.', 'النقد للأمان وللمال الذي تحتاجه قريبًا.'),
+          L('Over long periods, cash that earns less than inflation loses buying power.', 'على مدى طويل، يفقد النقد قوته الشرائية إذا ربح أقل من التضخم.'),
+        ]),
       ],
     }),
+
     section({
       id: 'funds',
       lessons: ['funds'],
-      label: L('Part 4', 'الجزء ٤'),
-      nav: L('Funds and ETFs', 'الصناديق وصناديق المؤشرات المتداولة'),
-      title: L('Funds: buying many investments at once', 'الصناديق: شراء استثمارات كثيرة دفعة واحدة'),
-      standfirst: L('One purchase, hundreds of companies.', 'شراء واحد، ومئات الشركات.'),
-      time: L('6 min', '6 دقائق'),
+      label: L('Lesson 3', 'الدرس 3'),
+      nav: L('Funds and alternatives', 'الصناديق والبدائل'),
+      title: L('Funds, and the assets beyond them', 'الصناديق، والأصول التي تتجاوزها'),
+      standfirst: L('One purchase can buy hundreds of companies. Property, gold and crypto each come with a catch.', 'شراء واحد قد يشتري مئات الشركات. ولكل من العقار والذهب والعملات المشفرة عيب.'),
       blocks: [
+        objectives([
+          L('How a fund buys many investments at once', 'كيف يشتري الصندوق استثمارات كثيرة دفعة واحدة'),
+          L('What an index fund is, and why the fee matters', 'ما صندوق المؤشر، ولماذا تهم الرسوم'),
+          L('The catch in property, gold and crypto', 'العيب في العقار والذهب والعملات المشفرة'),
+        ]),
         html(L(
-          '<p>Karim has 500 more to put into stocks. He has three ideas: more of the bakery chain he knows, a fund whose manager picks companies to try to beat the market, or an <strong>index fund</strong> that simply holds every large company in the market.</p>',
-          '<p>لدى كريم 500 إضافية يريد وضعها في الأسهم. لديه ثلاث أفكار: المزيد من سلسلة المخابز التي يعرفها، أو صندوق يختار مديره الشركات محاولًا التفوق على السوق، أو <strong>صندوق مؤشر</strong> يمتلك ببساطة كل الشركات الكبيرة في السوق.</p>',
+          '<h3>Funds: buying many investments at once</h3><p>Karim has 500 more to put into stocks. He has three ideas: more of the bakery chain he knows, a fund whose manager picks companies to try to beat the market, or an <strong>index fund</strong> that simply holds every large company in the market.</p>',
+          '<h3>الصناديق: شراء استثمارات كثيرة دفعة واحدة</h3><p>لدى كريم 500 إضافية يريد وضعها في الأسهم. لديه ثلاث أفكار: المزيد من سلسلة المخابز التي يعرفها، أو صندوق يختار مديره الشركات محاولًا التفوق على السوق، أو <strong>صندوق مؤشر</strong> يمتلك ببساطة كل الشركات الكبيرة في السوق.</p>',
         )),
         choice(L('Where would you put Karim’s 500?', 'أين كنت ستضع الـ500 التي لدى كريم؟'), [
           [
@@ -336,20 +342,9 @@ export const assetClasses: Module = {
         )),
         exercise('inva-q005'),
         exercise('inva-q011'),
-      ],
-    }),
-    section({
-      id: 'alternatives',
-      lessons: ['alternatives'],
-      label: L('Part 5', 'الجزء ٥'),
-      nav: L('Real estate, gold, crypto', 'العقار والذهب والعملات المشفرة'),
-      title: L('Alternatives', 'البدائل'),
-      standfirst: L('Gold, property and crypto: each comes with a catch.', 'الذهب والعقار والعملات المشفرة: لكلٍّ منها عيب.'),
-      time: L('4 min', '4 دقائق'),
-      blocks: [
         html(L(
-          '<p>At a family dinner, Noor’s aunt says the only safe investment is <strong>gold</strong>: “It never loses value.” Her cousin swears by property, and a friend of Karim’s has put his savings into a crypto coin. Everyone at the table is sure. Is the aunt right?</p>',
-          '<p>على عشاء عائلي، تقول خالة نور إن الاستثمار الآمن الوحيد هو <strong>الذهب</strong>: «لا يفقد قيمته أبدًا». ويقسم ابن خالتها بالعقار، أما صديق لكريم فوضع مدخراته في عملة مشفرة. الجميع على المائدة واثقون. هل الخالة على حق؟</p>',
+          '<h3>Alternatives</h3><p>At a family dinner, Noor’s aunt says the only safe investment is <strong>gold</strong>: “It never loses value.” Her cousin swears by property, and a friend of Karim’s has put his savings into a crypto coin. Everyone at the table is sure. Is the aunt right?</p>',
+          '<h3>البدائل</h3><p>على عشاء عائلي، تقول خالة نور إن الاستثمار الآمن الوحيد هو <strong>الذهب</strong>: «لا يفقد قيمته أبدًا». ويقسم ابن خالتها بالعقار، أما صديق لكريم فوضع مدخراته في عملة مشفرة. الجميع على المائدة واثقون. هل الخالة على حق؟</p>',
         )),
         myth(
           L('Gold never loses value.', 'الذهب لا يفقد قيمته أبدًا.'),
@@ -389,13 +384,14 @@ export const assetClasses: Module = {
         exercise('inva-q006'),
         exercise('inva-q012'),
         takeaways([
-          L('Stocks: ownership — higher growth, bigger swings', 'الأسهم: ملكية — نمو أعلى وتقلبات أكبر'),
-          L('Bonds: lending — income, hurt by rising rates and defaults', 'السندات: إقراض — دخل، وتتضرر من ارتفاع الفائدة والتعثر'),
-          L('Cash: stability for short-term needs', 'النقد: استقرار للاحتياجات قصيرة الأجل'),
-          L('Funds bundle many holdings; always check the fee', 'الصناديق تجمع أصولًا كثيرة؛ تحقّق دائمًا من الرسوم'),
+          L('A fund bundles many holdings into one purchase.', 'الصندوق يجمع أصولًا كثيرة في عملية شراء واحدة.'),
+          L('An index fund follows the market, usually for a low fee; always check the expense ratio.', 'صندوق المؤشر يتبع السوق، عادةً برسوم منخفضة؛ فتحقّق دائمًا من نسبة المصروفات.'),
+          L('Property is hard to sell, gold pays no income, and crypto swings wildly.', 'العقار صعب البيع، والذهب لا يدر دخلًا، والعملات المشفرة تتقلب بشدة.'),
+          L('Know which catch you are taking on before you buy an alternative.', 'اعرف أي عيب تتحمله قبل أن تشتري أصلًا بديلًا.'),
         ]),
       ],
     }),
+
     section({
       id: 'practice-spread',
       lessons: ['practice-spread'],

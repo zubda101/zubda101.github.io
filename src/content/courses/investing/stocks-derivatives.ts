@@ -2,7 +2,7 @@
 // Markets and assets, unit 9: what shares, options, futures and alternatives promise. Noor (نور) and Karim (كريم)
 // follow the cash each one pays, and who carries the risk.
 import type { Module } from '../../types'
-import { L, box, choice, cover, diagram, exercise, formula, html, keyIdea, mcq, myth, predict, section, table, takeaways } from '../../helpers'
+import { L, box, choice, cover, diagram, exercise, formula, html, keyIdea, mcq, myth, objectives, predict, section, table, takeaways } from '../../helpers'
 
 const W = 'stocks-derivatives'
 const P = 'invsd'
@@ -75,15 +75,20 @@ export const stocksDerivatives: Module = {
     section({
       id: 'equity-claims',
       lessons: ['equity-claims'],
-      label: L('Intro', 'مقدمة'),
-      nav: L('Common and preferred stock', 'الأسهم العادية والممتازة'),
-      title: L('Who gets paid, and in what order', 'من يُدفع له، وبأي ترتيب'),
-      standfirst: L('Noor holds a bond, Karim a share. Then the company closes.', 'نور تملك سندًا وكريم سهمًا. ثم تُغلق الشركة.'),
-      time: L('5 min', '5 دقائق'),
+      label: L('Lesson 1', 'الدرس 1'),
+      nav: L('Shares as claims, and their value', 'الأسهم بوصفها حقوقًا، وقيمتها'),
+      title: L('Who gets paid first, and what a share is worth', 'من يُدفع له أولًا، وكم يساوي السهم'),
+      standfirst: L('Bonds, preferred and common stock in order of payment, and valuing a share by its dividends.', 'السندات والأسهم الممتازة والعادية حسب ترتيب الدفع، وتقييم السهم بتوزيعاته.'),
       blocks: [
+        objectives([
+          L('The order in which bondholders and shareholders are paid', 'ترتيب الدفع لحملة السندات وحملة الأسهم'),
+          L('How common and preferred stock differ', 'كيف تختلف الأسهم العادية عن الممتازة'),
+          L('How the dividend discount model values a share', 'كيف يقيّم نموذج خصم التوزيعات السهم'),
+          L('Why small changes in r or g move the price a lot', 'لماذا تحرّك التغيرات الصغيرة في r أو g السعر كثيرًا'),
+        ]),
         html(L(
-          '<p>Noor owns a <strong>Nile Foods (fictional)</strong> bond; Karim owns its common shares. After years of losses the company is wound up. Its factories and brands sell for <strong>100 million</strong>. It owes <strong>80 million</strong> to bondholders, and its preferred shareholders are owed <strong>30 million</strong>.</p>',
-          '<p>تملك نور سندًا من <strong>نايل فودز (خيالية)</strong>؛ ويملك كريم أسهمها العادية. بعد سنوات من الخسائر تُصفّى الشركة. تُباع مصانعها وعلاماتها التجارية بـ<strong>100 مليون</strong>. وهي مدينة بـ<strong>80 مليونًا</strong> لحملة السندات، ولحملة الأسهم الممتازة <strong>30 مليونًا</strong>.</p>',
+          '<h3>Who gets paid, and in what order</h3><p>Noor owns a <strong>Nile Foods (fictional)</strong> bond; Karim owns its common shares. After years of losses the company is wound up. Its factories and brands sell for <strong>100 million</strong>. It owes <strong>80 million</strong> to bondholders, and its preferred shareholders are owed <strong>30 million</strong>.</p>',
+          '<h3>من يُدفع له، وبأي ترتيب</h3><p>تملك نور سندًا من <strong>نايل فودز (خيالية)</strong>؛ ويملك كريم أسهمها العادية. بعد سنوات من الخسائر تُصفّى الشركة. تُباع مصانعها وعلاماتها التجارية بـ<strong>100 مليون</strong>. وهي مدينة بـ<strong>80 مليونًا</strong> لحملة السندات، ولحملة الأسهم الممتازة <strong>30 مليونًا</strong>.</p>',
         )),
         predict(
           L('What do common shareholders like Karim receive?', 'ماذا يتسلم حملة الأسهم العادية مثل كريم؟'),
@@ -127,20 +132,9 @@ export const stocksDerivatives: Module = {
         exercise('invsd-q001'),
         exercise('invsd-q002'),
         exercise('invsd-q003'),
-      ],
-    }),
-    section({
-      id: 'ddm',
-      lessons: ['ddm'],
-      label: L('Part 1', 'الجزء ١'),
-      nav: L('The dividend discount model', 'نموذج خصم التوزيعات'),
-      title: L('Valuing a share by its dividends', 'تقييم السهم بتوزيعاته'),
-      standfirst: L('Noor prices a steady water company with one line of maths.', 'تسعّر نور شركة مياه مستقرة بسطر واحد من الرياضيات.'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>Noor studies <strong>Oasis Water (fictional)</strong>, a steady utility. It will pay a dividend of <strong>3</strong> per share next year, and its dividends have grown about <strong>2% a year</strong> for decades. Investors want about <strong>8% a year</strong> from shares this safe. What is one share worth?</p>',
-          '<p>تدرس نور <strong>أوايسس ووتر (خيالية)</strong>، وهي شركة مرافق مستقرة. ستدفع توزيعات قدرها <strong>3</strong> للسهم العام القادم، ونمت توزيعاتها نحو <strong>2% سنويًا</strong> لعقود. ويطلب المستثمرون نحو <strong>8% سنويًا</strong> من أسهم بهذه الدرجة من الأمان. كم يساوي السهم الواحد؟</p>',
+          '<h3>Valuing a share by its dividends</h3><p>Noor studies <strong>Oasis Water (fictional)</strong>, a steady utility. It will pay a dividend of <strong>3</strong> per share next year, and its dividends have grown about <strong>2% a year</strong> for decades. Investors want about <strong>8% a year</strong> from shares this safe. What is one share worth?</p>',
+          '<h3>تقييم السهم بتوزيعاته</h3><p>تدرس نور <strong>أوايسس ووتر (خيالية)</strong>، وهي شركة مرافق مستقرة. ستدفع توزيعات قدرها <strong>3</strong> للسهم العام القادم، ونمت توزيعاتها نحو <strong>2% سنويًا</strong> لعقود. ويطلب المستثمرون نحو <strong>8% سنويًا</strong> من أسهم بهذه الدرجة من الأمان. كم يساوي السهم الواحد؟</p>',
         )),
         predict(
           L('What is a share of Oasis Water worth?', 'كم يساوي سهم أوايسس ووتر؟'),
@@ -184,20 +178,32 @@ export const stocksDerivatives: Module = {
         exercise('invsd-q004'),
         exercise('invsd-q005'),
         exercise('invsd-q006'),
+        takeaways([
+          L('Bondholders are paid first; common shareholders own whatever is left.', 'حملة السندات يُدفع لهم أولًا، وحملة الأسهم العادية يملكون ما يتبقى.'),
+          L('Preferred stock pays a fixed dividend and behaves like a bond.', 'السهم الممتاز يدفع توزيعات ثابتة ويتصرف كالسند.'),
+          L('A share is worth the present value of its future dividends: P = D1 ÷ (r − g).', 'يساوي السهم القيمة الحالية لتوزيعاته المستقبلية: P = D1 ÷ (r − g).'),
+          L('The model breaks down for fast growers, when g gets close to r.', 'ينهار النموذج مع الشركات سريعة النمو، حين تقترب g من r.'),
+        ]),
       ],
     }),
+
     section({
       id: 'options',
       lessons: ['options'],
-      label: L('Part 2', 'الجزء ٢'),
-      nav: L('Options: calls and puts', 'الخيارات: الشراء والبيع'),
-      title: L('Paying for a right, not a duty', 'أن تدفع ثمن حق لا واجب'),
-      standfirst: L('Karim wants a share of the upside without risking his whole stake.', 'يريد كريم نصيبًا من الصعود دون أن يخاطر بكل ما يملك.'),
-      time: L('6 min', '6 دقائق'),
+      label: L('Lesson 2', 'الدرس 2'),
+      nav: L('Derivatives and alternatives', 'المشتقات والبدائل'),
+      title: L('Options, futures, and assets beyond the usual', 'الخيارات والعقود المستقبلية، والأصول غير المألوفة'),
+      standfirst: L('Rights, obligations and private funds: what each offers, and what it can cost.', 'حقوق والتزامات وصناديق خاصة: ما يقدمه كل منها، وما قد يكلّفه.'),
       blocks: [
+        objectives([
+          L('How calls and puts pay, and who carries the risk', 'كيف تدفع خيارات الشراء والبيع، ومن يتحمّل المخاطرة'),
+          L('How forwards and futures lock in a price today', 'كيف تثبّت العقود الآجلة والمستقبلية سعرًا اليوم'),
+          L('Why futures are settled every day', 'لماذا تُسوّى العقود المستقبلية كل يوم'),
+          L('What alternative assets offer, and what they cost', 'ما تقدمه الأصول البديلة، وما تكلّفه'),
+        ]),
         html(L(
-          '<p>Karim thinks <strong>Desert Tech (fictional)</strong>, now at <strong>100</strong>, could jump after a product launch, but he fears a flop. A friend suggests a <strong>call option</strong>: pay <strong>5</strong> today for the right to buy one share at 100 at any point in the next three months. Three months later, the share is at <strong>120</strong>.</p>',
-          '<p>يظن كريم أن سهم <strong>ديزرت تك (خيالية)</strong>، وسعره الآن <strong>100</strong>، قد يقفز بعد إطلاق منتج، لكنه يخشى الفشل. يقترح صديق <strong>خيار شراء</strong>: ادفع <strong>5</strong> اليوم مقابل حق شراء سهم واحد بـ100 في أي وقت خلال الأشهر الثلاثة القادمة. وبعد ثلاثة أشهر، صار السهم <strong>120</strong>.</p>',
+          '<h3>Paying for a right, not a duty</h3><p>Karim thinks <strong>Desert Tech (fictional)</strong>, now at <strong>100</strong>, could jump after a product launch, but he fears a flop. A friend suggests a <strong>call option</strong>: pay <strong>5</strong> today for the right to buy one share at 100 at any point in the next three months. Three months later, the share is at <strong>120</strong>.</p>',
+          '<h3>أن تدفع ثمن حق لا واجب</h3><p>يظن كريم أن سهم <strong>ديزرت تك (خيالية)</strong>، وسعره الآن <strong>100</strong>، قد يقفز بعد إطلاق منتج، لكنه يخشى الفشل. يقترح صديق <strong>خيار شراء</strong>: ادفع <strong>5</strong> اليوم مقابل حق شراء سهم واحد بـ100 في أي وقت خلال الأشهر الثلاثة القادمة. وبعد ثلاثة أشهر، صار السهم <strong>120</strong>.</p>',
         )),
         predict(
           L('What is Karim’s profit on the call?', 'كم ربح كريم من خيار الشراء؟'),
@@ -233,20 +239,9 @@ export const stocksDerivatives: Module = {
         exercise('invsd-q007'),
         exercise('invsd-q008'),
         exercise('invsd-q009'),
-      ],
-    }),
-    section({
-      id: 'futures',
-      lessons: ['futures'],
-      label: L('Part 3', 'الجزء ٣'),
-      nav: L('Forwards and futures', 'العقود الآجلة والمستقبلية'),
-      title: L('Fixing a price today for a trade later', 'تثبيت سعر اليوم لصفقة لاحقة'),
-      standfirst: L('Noor’s uncle grows wheat, and the price could fall before harvest.', 'خال نور يزرع القمح، وقد يهبط السعر قبل الحصاد.'),
-      time: L('5 min', '5 دقائق'),
-      blocks: [
         html(L(
-          '<p>Noor’s uncle grows wheat. The harvest is six months away, and he fears the price will <strong>fall</strong> by then. A local miller fears the opposite: a <strong>rise</strong> would squeeze his margins. Today wheat sells for <strong>200</strong> a tonne. The miller offers to agree on 200 now, for delivery at harvest.</p>',
-          '<p>خال نور يزرع القمح. يفصله عن الحصاد ستة أشهر، ويخشى أن <strong>يهبط</strong> السعر بحلول ذلك الوقت. ويخشى طحّان محلي العكس: <strong>الارتفاع</strong> سيضغط هوامشه. يُباع القمح اليوم بـ<strong>200</strong> للطن. يعرض الطحّان الاتفاق على 200 الآن، مع التسليم عند الحصاد.</p>',
+          '<h3>Fixing a price today for a trade later</h3><p>Noor’s uncle grows wheat. The harvest is six months away, and he fears the price will <strong>fall</strong> by then. A local miller fears the opposite: a <strong>rise</strong> would squeeze his margins. Today wheat sells for <strong>200</strong> a tonne. The miller offers to agree on 200 now, for delivery at harvest.</p>',
+          '<h3>تثبيت سعر اليوم لصفقة لاحقة</h3><p>خال نور يزرع القمح. يفصله عن الحصاد ستة أشهر، ويخشى أن <strong>يهبط</strong> السعر بحلول ذلك الوقت. ويخشى طحّان محلي العكس: <strong>الارتفاع</strong> سيضغط هوامشه. يُباع القمح اليوم بـ<strong>200</strong> للطن. يعرض الطحّان الاتفاق على 200 الآن، مع التسليم عند الحصاد.</p>',
         )),
         choice(L('What would you do in the uncle’s place?', 'ماذا كنت ستفعل مكان الخال؟'), [
           [
@@ -295,20 +290,9 @@ export const stocksDerivatives: Module = {
         )),
         exercise('invsd-q010'),
         exercise('invsd-q011'),
-      ],
-    }),
-    section({
-      id: 'alternatives',
-      lessons: ['alternatives'],
-      label: L('Part 4', 'الجزء ٤'),
-      nav: L('Traditional and alternative assets', 'الأصول التقليدية والبديلة'),
-      title: L('Beyond shares, bonds and cash', 'ما وراء الأسهم والسندات والنقد'),
-      standfirst: L('Karim is invited into a private fund. What is he being offered?', 'يُدعى كريم إلى صندوق خاص. ما الذي يُعرض عليه؟'),
-      time: L('5 min', '5 دقائق'),
-      blocks: [
         html(L(
-          '<p>At a dinner, Karim meets a manager who invites him into a <strong>private fund</strong>. Money is locked in for five years, the fee is “<strong>2 and 20</strong>”, and the brochure says the world’s largest pension funds hold investments like it. Karim is flattered. Noor asks what 2 and 20 means.</p>',
-          '<p>في عشاء، يلتقي كريم بمدير يدعوه إلى <strong>صندوق خاص</strong>. يُحبس المال خمس سنوات، والرسوم «<strong>2 و20</strong>»، وتقول النشرة إن أكبر صناديق التقاعد في العالم تملك استثمارات مثله. يشعر كريم بالإطراء. وتسأله نور: ماذا تعني 2 و20؟</p>',
+          '<h3>Beyond shares, bonds and cash</h3><p>At a dinner, Karim meets a manager who invites him into a <strong>private fund</strong>. Money is locked in for five years, the fee is “<strong>2 and 20</strong>”, and the brochure says the world’s largest pension funds hold investments like it. Karim is flattered. Noor asks what 2 and 20 means.</p>',
+          '<h3>ما وراء الأسهم والسندات والنقد</h3><p>في عشاء، يلتقي كريم بمدير يدعوه إلى <strong>صندوق خاص</strong>. يُحبس المال خمس سنوات، والرسوم «<strong>2 و20</strong>»، وتقول النشرة إن أكبر صناديق التقاعد في العالم تملك استثمارات مثله. يشعر كريم بالإطراء. وتسأله نور: ماذا تعني 2 و20؟</p>',
         )),
         myth(
           L('If big pension funds hold alternatives, they must be a better deal for everyone.', 'إن كانت صناديق التقاعد الكبرى تملك البدائل، فلا بد أنها صفقة أفضل للجميع.'),
@@ -352,12 +336,10 @@ export const stocksDerivatives: Module = {
         exercise('invsd-q012'),
         exercise('invsd-q013'),
         takeaways([
-          L('Bonds are paid first; common shareholders own what is left', 'السندات تُدفع أولًا؛ وحملة الأسهم العادية يملكون ما يتبقى'),
-          L('Preferred stock pays a fixed dividend and behaves like a bond', 'السهم الممتاز يدفع توزيعات ثابتة ويتصرف كالسند'),
-          L('Dividend discount model: P = D1 ÷ (r − g)', 'نموذج خصم التوزيعات: P = D1 ÷ (r − g)'),
-          L('Calls pay above the strike, puts below; buyers risk only the premium', 'خيارات الشراء تدفع فوق سعر التنفيذ، وخيارات البيع تحته؛ والمشترون لا يخاطرون إلا بالعلاوة'),
-          L('Futures are standard forwards, settled daily on an exchange', 'العقود المستقبلية عقود آجلة موحّدة تُسوّى يوميًا في البورصة'),
-          L('Alternatives are illiquid, opaque and costly', 'البدائل غير سائلة وغامضة ومكلفة'),
+          L('A call pays above the strike, a put below; the buyer risks only the premium.', 'خيار الشراء يدفع فوق سعر التنفيذ، وخيار البيع تحته، والمشتري لا يخاطر إلا بالعلاوة.'),
+          L('An option seller can lose much more than the premium.', 'بائع الخيار قد يخسر أكثر بكثير من العلاوة.'),
+          L('Futures are standard forwards, traded on exchanges and settled daily.', 'العقود المستقبلية عقود آجلة موحّدة، تُتداول في البورصات وتُسوّى يوميًا.'),
+          L('Alternatives are harder to sell, harder to value and costly; fees can eat much of the return.', 'البدائل أصعب بيعًا وأصعب تقييمًا ومكلفة، وقد تلتهم رسومها كثيرًا من العائد.'),
         ]),
       ],
     }),

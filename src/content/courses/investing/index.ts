@@ -5,6 +5,9 @@ export const investing: Course = {
   id: 'investing',
   category: 'business',
   audiences: ['professionals'],
+  // Longer lessons read as one page (`format: 'reading'`), like the other courses: each unit's chapters keep the
+  // Noor and Karim story, its activities and quick checks inline.
+  format: 'reading',
   title: L('Investing Fundamentals', 'أساسيات الاستثمار'),
   description: L(
     'How investing works: compounding, risk and return, the main asset classes, diversification, costs and the mistakes that hurt investors most.',

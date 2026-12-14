@@ -20,8 +20,8 @@ describe('share slides', () => {
     const mod = await loadModule('investing', 'basics')
     const lesson = lessonsFor(mod).find((l) => l.id === 'why')!
     const slides = shareSlides(lesson, { quiz: true })
-    expect(slides[0]).toMatchObject({ kind: 'hook', title: { en: 'Saving vs investing' } })
-    expect(slides[0].kind === 'hook' && slides[0].standfirst?.en).toMatch(/^Cash feels safe/)
+    expect(slides[0]).toMatchObject({ kind: 'hook', title: { en: 'Why invest, and how money grows' } })
+    expect(slides[0].kind === 'hook' && slides[0].standfirst?.en).toMatch(/^Cash in a drawer/)
     expect(slides.at(-1)).toEqual({ kind: 'cta' })
     const kinds = slides.map((s) => s.kind)
     expect(kinds.indexOf('idea')).toBeLessThan(kinds.indexOf('question'))
@@ -39,7 +39,7 @@ describe('share slides', () => {
 
   it('a myth shows as a box with its reason', async () => {
     const mod = await loadModule('investing', 'basics')
-    const lesson = lessonsFor(mod).find((l) => l.id === 'compounding')!
+    const lesson = lessonsFor(mod).find((l) => l.id === 'why')!
     const blocks = shareSlides(lesson).flatMap((s) => (s.kind === 'content' ? s.blocks : []))
     expect(blocks.find((b) => b.type === 'box' && b.label.en === 'Myth')).toBeTruthy()
   })

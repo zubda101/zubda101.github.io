@@ -36,13 +36,12 @@ test('three tabs (Home, Learn, Me); old Playground links open the first practice
   await expect(page).toHaveURL(new RegExp(`${PRACTICE}$`))
 })
 
-test('a practice lesson waits for its task: Next unlocks once the first buy is made', async ({ page }) => {
+test('a practice lesson waits for its task: Continue reading unlocks once the first buy is made', async ({ page }) => {
   await signIn(page)
   await page.goto(PRACTICE)
   const task = page.locator('#practice-task')
-  for (let i = 0; i < 6 && !(await task.isVisible()); i++) await page.getByRole('button', { name: 'Next', exact: true }).click()
   await expect(task).toHaveText('Make your first investment with play money')
-  const next = page.getByRole('button', { name: 'Next', exact: true })
+  const next = page.getByRole('button', { name: 'Continue reading', exact: true })
   await expect(next).toBeDisabled()
   await expect(page.getByText('Finish the task to continue.')).toBeVisible()
   await page.getByRole('button', { name: 'Buy Safe Savings' }).click()
@@ -51,5 +50,9 @@ test('a practice lesson waits for its task: Next unlocks once the first buy is m
   await expect(page.getByText('Done', { exact: true })).toBeVisible()
   await expect(next).toBeEnabled()
   await next.click()
-  await expect(task).toHaveCount(0) // on to the key idea and the quick checks
+  // On to the key idea, then the quick checks, below the task, which stays on the page
+  await expect(page.getByText('time, not the tap on Buy', { exact: false })).toBeVisible()
+  await next.click()
+  await expect(page.getByRole('radio').first()).toBeVisible()
+  await expect(task).toBeVisible()
 })

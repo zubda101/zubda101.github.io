@@ -85,21 +85,20 @@ test('Home lists the courses: Investing opens, three more are coming soon', asyn
 test('finishing a lesson with the keyboard saves progress and pays the bank', async ({ page }) => {
   const errors = watchErrors(page)
   await onboarded(page)
-  await page.goto('course/investing/basics/learn/compounding')
-  await expect(page.locator('main, [class*=card]').first()).toBeVisible()
+  await page.goto('course/investing/basics/learn/risk-return')
+  await expect(page.getByRole('progressbar', { name: 'Lesson progress' })).toBeVisible()
   // Enter/1 drive the lesson up to Lesson complete
   const next = page.getByRole('button', { name: 'Next lesson' })
-  for (let i = 0; i < 30 && !(await next.isVisible()); i++) {
+  // The page keeps earlier questions (read-only), so pick an option only while one waits to be checked
+  const check = page.getByRole('button', { name: 'Check answer' })
+  for (let i = 0; i < 80 && !(await next.isVisible()); i++) {
     await answerActivity(page)
-    if (await page.getByRole('radio').count()) {
-      await page.keyboard.press('1') // pick the first option shown
-      await page.keyboard.press('Enter') // check
-    }
-    await page.keyboard.press('Enter') // continue
+    if (await check.isVisible()) await page.keyboard.press('1') // pick the first option shown
+    await page.keyboard.press('Enter') // check, read on or finish
     await page.waitForTimeout(150)
   }
   const saved = JSON.parse((await page.evaluate(() => localStorage.getItem('progress:v2')))!)
-  expect(saved.lessonsDone).toContain('investing/basics/compounding')
+  expect(saved.lessonsDone).toContain('investing/basics/risk-return')
   expect(saved.bank).toBeGreaterThanOrEqual(1000)
   expect(Object.values(saved.time).length).toBe(1) // study time counted for today
   // The last Enter goes straight on to the first lesson not finished yet

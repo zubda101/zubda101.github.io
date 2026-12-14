@@ -1,7 +1,7 @@
 // Original course content. Companies are fictional and every figure is an illustration, not a recommendation.
 // The story goes on: Karim (كريم) wants to pick single stocks; Noor (نور) learns to read a company's numbers.
 import type { Module } from '../../types'
-import { L, box, choice, cover, diagram, exercise, formula, html, keyIdea, mcq, myth, practice, predict, section, sort, takeaways } from '../../helpers'
+import { L, box, choice, cover, diagram, exercise, formula, html, keyIdea, mcq, myth, objectives, practice, predict, section, sort, takeaways } from '../../helpers'
 
 const W = 'valuation'
 const P = 'invv'
@@ -82,15 +82,20 @@ export const valuation: Module = {
     section({
       id: 'shares',
       lessons: ['shares'],
-      label: L('Intro', 'مقدمة'),
-      nav: L('What a share is', 'ما هو السهم'),
-      title: L('What you own when you own a share', 'ماذا تملك عندما تملك سهمًا'),
-      standfirst: L('Karim wants to pick his own companies. First: what does he actually own?', 'كريم يريد أن ينتقي شركاته بنفسه. أولًا: ماذا يملك فعلًا؟'),
-      time: L('4 min', '4 دقائق'),
+      label: L('Lesson 1', 'الدرس 1'),
+      nav: L('Shares, profit and margins', 'الأسهم والربح والهوامش'),
+      title: L('What you own, and what the company earns', 'ما تملكه، وما تكسبه الشركة'),
+      standfirst: L('A share follows the company’s profits, so start with how profit is made.', 'السهم يتبع أرباح الشركة، فابدأ بكيفية صنع الربح.'),
       blocks: [
+        objectives([
+          L('What you own when you own a share', 'ماذا تملك عندما تملك سهمًا'),
+          L('Why a share’s price follows profits over time', 'لماذا يتبع سعر السهم الأرباح مع الوقت'),
+          L('Revenue, costs and profit on the income statement', 'الإيرادات والتكاليف والربح في قائمة الدخل'),
+          L('What a profit margin tells you', 'ماذا يخبرك هامش الربح'),
+        ]),
         html(L(
-          '<p>Karim is bored with index funds and wants to pick companies himself. He buys 75 shares of <strong>Nile Foods (fictional)</strong>, a food maker split into 75 million shares. “I own part of a real company now,” he tells Noor. How big a part?</p>',
-          '<p>ملّ كريم صناديق المؤشرات ويريد أن ينتقي الشركات بنفسه. اشترى 75 سهمًا في <strong>نايل فودز (خيالية)</strong>، وهي شركة أغذية مقسّمة إلى 75 مليون سهم. يقول لنور: «صرت أملك جزءًا من شركة حقيقية». فما حجم هذا الجزء؟</p>',
+          '<h3>What you own when you own a share</h3><p>Karim is bored with index funds and wants to pick companies himself. He buys 75 shares of <strong>Nile Foods (fictional)</strong>, a food maker split into 75 million shares. “I own part of a real company now,” he tells Noor. How big a part?</p>',
+          '<h3>ماذا تملك عندما تملك سهمًا</h3><p>ملّ كريم صناديق المؤشرات ويريد أن ينتقي الشركات بنفسه. اشترى 75 سهمًا في <strong>نايل فودز (خيالية)</strong>، وهي شركة أغذية مقسّمة إلى 75 مليون سهم. يقول لنور: «صرت أملك جزءًا من شركة حقيقية». فما حجم هذا الجزء؟</p>',
         )),
         predict(
           L('What share of Nile Foods does Karim own?', 'ما حصة كريم من نايل فودز؟'),
@@ -123,20 +128,9 @@ export const valuation: Module = {
         )),
         exercise('invv-q001'),
         exercise('invv-q002'),
-      ],
-    }),
-    section({
-      id: 'profit',
-      lessons: ['profit'],
-      label: L('Part 1', 'الجزء ١'),
-      nav: L('Revenue, profit, margins', 'الإيرادات والربح والهوامش'),
-      title: L('Revenue, profit and margins', 'الإيرادات والربح والهوامش'),
-      standfirst: L('Selling more is not the same as earning more.', 'أن تبيع أكثر لا يعني أن تربح أكثر.'),
-      time: L('5 min', '5 دقائق'),
-      blocks: [
         html(L(
-          '<p>Karim’s next idea is <strong>Desert Tech (fictional)</strong>: “Its sales grew 50% last year! It must be making a fortune.” Noor, who has started reading company reports, is not so sure. Before you read on, decide whether Karim’s logic holds.</p>',
-          '<p>فكرة كريم التالية هي <strong>ديزرت تك (خيالية)</strong>: «نمت مبيعاتها 50% العام الماضي! لا بد أنها تجني ثروة». أما نور، التي بدأت تقرأ تقارير الشركات، فليست متأكدة. قبل أن تكمل، قرّر هل منطق كريم سليم.</p>',
+          '<h3>Revenue, profit and margins</h3><p>Karim’s next idea is <strong>Desert Tech (fictional)</strong>: “Its sales grew 50% last year! It must be making a fortune.” Noor, who has started reading company reports, is not so sure. Before you read on, decide whether Karim’s logic holds.</p>',
+          '<h3>الإيرادات والربح والهوامش</h3><p>فكرة كريم التالية هي <strong>ديزرت تك (خيالية)</strong>: «نمت مبيعاتها 50% العام الماضي! لا بد أنها تجني ثروة». أما نور، التي بدأت تقرأ تقارير الشركات، فليست متأكدة. قبل أن تكمل، قرّر هل منطق كريم سليم.</p>',
         )),
         myth(
           L('A company whose sales are growing fast must be making money.', 'الشركة التي تنمو مبيعاتها بسرعة لا بد أنها تربح.'),
@@ -174,20 +168,33 @@ export const valuation: Module = {
         )),
         exercise('invv-q003'),
         exercise('invv-q004'),
+        takeaways([
+          L('A share is a claim on a company’s profits: today’s, and the ones buyers expect.', 'السهم حق في أرباح الشركة: الحالية، وتلك التي يتوقعها المشترون.'),
+          L('Profit = revenue − costs.', 'الربح = الإيرادات − التكاليف.'),
+          L('The margin, profit ÷ revenue, shows how much of each sale the company keeps.', 'الهامش، أي الربح ÷ الإيرادات، يبيّن كم تحتفظ الشركة من كل عملية بيع.'),
+          L('Selling more is not the same as earning more.', 'أن تبيع أكثر لا يعني أن تربح أكثر.'),
+          L('Revenue can grow for years while the company still loses money, as Uber did until 2023.', 'قد تنمو الإيرادات سنوات بينما تبقى الشركة خاسرة، كما حدث مع أوبر حتى 2023.'),
+        ]),
       ],
     }),
+
     section({
       id: 'pe',
       lessons: ['pe'],
-      label: L('Part 2', 'الجزء ٢'),
-      nav: L('EPS and the P/E ratio', 'ربحية السهم ونسبة P/E'),
-      title: L('Earnings per share and the P/E ratio', 'ربحية السهم ونسبة السعر إلى الربح (P/E)'),
-      standfirst: L('Same profit, three times the price. Why?', 'الربح نفسه، والسعر ثلاثة أضعاف. لماذا؟'),
-      time: L('6 min', '6 دقائق'),
+      label: L('Lesson 2', 'الدرس 2'),
+      nav: L('The P/E ratio and dividends', 'نسبة السعر إلى الربح والتوزيعات'),
+      title: L('Two numbers investors watch: P/E and dividend yield', 'رقمان يراقبهما المستثمرون: نسبة السعر إلى الربح وعائد التوزيعات'),
+      standfirst: L('What the price pays for today’s profit, and what a company hands back in cash.', 'ماذا يدفع السعر مقابل الربح الحالي، وماذا تعيد الشركة نقدًا.'),
       blocks: [
+        objectives([
+          L('Earnings per share and the price-to-earnings ratio', 'ربحية السهم ونسبة السعر إلى الربح'),
+          L('Why a high P/E means buyers expect growth', 'لماذا تعني نسبة P/E المرتفعة أن المشترين يتوقعون نموًا'),
+          L('How dividends and the dividend yield work', 'كيف تعمل التوزيعات وعائد التوزيعات'),
+          L('Why a very high yield is often a warning', 'لماذا يكون العائد المرتفع جدًا إنذارًا في كثير من الأحيان'),
+        ]),
         html(L(
-          '<p>Noor lines up two shares. Nile Foods earns <strong>2 a share</strong> each year and costs 20. Desert Tech also earns 2 a share, but costs <strong>60</strong>. Same profit per share, three times the price. Karim has money for one of them.</p>',
-          '<p>تضع نور سهمين جنبًا إلى جنب. نايل فودز تربح <strong>2 للسهم</strong> كل عام وسعرها 20. وديزرت تك تربح 2 للسهم أيضًا، لكن سعرها <strong>60</strong>. الربح نفسه للسهم، والسعر ثلاثة أضعاف. ومع كريم مال يكفي لأحدهما.</p>',
+          '<h3>Earnings per share and the P/E ratio</h3><p>Noor lines up two shares. Nile Foods earns <strong>2 a share</strong> each year and costs 20. Desert Tech also earns 2 a share, but costs <strong>60</strong>. Same profit per share, three times the price. Karim has money for one of them.</p>',
+          '<h3>ربحية السهم ونسبة السعر إلى الربح (P/E)</h3><p>تضع نور سهمين جنبًا إلى جنب. نايل فودز تربح <strong>2 للسهم</strong> كل عام وسعرها 20. وديزرت تك تربح 2 للسهم أيضًا، لكن سعرها <strong>60</strong>. الربح نفسه للسهم، والسعر ثلاثة أضعاف. ومع كريم مال يكفي لأحدهما.</p>',
         )),
         choice(L('Which share would you look at more closely?', 'أي السهمين كنت ستدرسه عن قرب؟'), [
           [
@@ -228,20 +235,9 @@ export const valuation: Module = {
         )),
         exercise('invv-q005'),
         exercise('invv-q006'),
-      ],
-    }),
-    section({
-      id: 'dividends',
-      lessons: ['dividends'],
-      label: L('Part 3', 'الجزء ٣'),
-      nav: L('Dividends and yield', 'التوزيعات وعائدها'),
-      title: L('Dividends and dividend yield', 'توزيعات الأرباح وعائد التوزيعات'),
-      standfirst: L('Noor wants income. A tempting number appears.', 'نور تريد دخلًا. ويظهر رقم مغرٍ.'),
-      time: L('5 min', '5 دقائق'),
-      blocks: [
         html(L(
-          '<p>Noor likes the idea of being paid to own a share. Nile Foods pays a <strong>dividend</strong> of 0.80 a share each year, and its price is 20. Then bad news hits the food industry and the price halves to 10, while the dividend, for now, stays at 0.80.</p>',
-          '<p>تعجب نور فكرة أن يُدفع لها مقابل امتلاك سهم. تدفع نايل فودز <strong>توزيعات</strong> قدرها 0.80 للسهم سنويًا، وسعرها 20. ثم تضرب أخبار سيئة قطاع الأغذية فينخفض السعر إلى النصف ليصبح 10، بينما تبقى التوزيعات حتى الآن 0.80.</p>',
+          '<h3>Dividends and dividend yield</h3><p>Noor likes the idea of being paid to own a share. Nile Foods pays a <strong>dividend</strong> of 0.80 a share each year, and its price is 20. Then bad news hits the food industry and the price halves to 10, while the dividend, for now, stays at 0.80.</p>',
+          '<h3>توزيعات الأرباح وعائد التوزيعات</h3><p>تعجب نور فكرة أن يُدفع لها مقابل امتلاك سهم. تدفع نايل فودز <strong>توزيعات</strong> قدرها 0.80 للسهم سنويًا، وسعرها 20. ثم تضرب أخبار سيئة قطاع الأغذية فينخفض السعر إلى النصف ليصبح 10، بينما تبقى التوزيعات حتى الآن 0.80.</p>',
         )),
         predict(
           L('What is Nile Foods’ dividend yield at the new price?', 'ما عائد توزيعات نايل فودز بالسعر الجديد؟'),
@@ -278,20 +274,32 @@ export const valuation: Module = {
         )),
         exercise('invv-q007'),
         exercise('invv-q008'),
+        takeaways([
+          L('EPS = profit ÷ number of shares; P/E = price ÷ EPS.', 'ربحية السهم = الربح ÷ عدد الأسهم؛ وP/E = السعر ÷ ربحية السهم.'),
+          L('A high P/E means buyers expect growth; on its own it is neither cheap nor expensive.', 'نسبة P/E المرتفعة تعني أن المشترين يتوقعون نموًا؛ وهي وحدها لا تعني رخصًا ولا غلاءً.'),
+          L('Dividend yield = yearly dividend ÷ price.', 'عائد التوزيعات = التوزيعات السنوية ÷ السعر.'),
+          L('A very high yield often signals trouble, and dividends can be cut.', 'العائد المرتفع جدًا كثيرًا ما ينذر بمشكلة، وقد تُخفَّض التوزيعات.'),
+        ]),
       ],
     }),
+
     section({
       id: 'balance-sheet',
       lessons: ['balance-sheet'],
-      label: L('Part 4', 'الجزء ٤'),
-      nav: L('Balance sheet and debt', 'الميزانية العمومية والديون'),
-      title: L('The balance sheet and debt', 'الميزانية العمومية والديون'),
-      standfirst: L('What a company owns, what it owes, and what is left for its shareholders.', 'ما تملكه الشركة، وما عليها، وما يتبقى لمساهميها.'),
-      time: L('5 min', '5 دقائق'),
+      label: L('Lesson 3', 'الدرس 3'),
+      nav: L('Debt, price and value', 'الديون والسعر والقيمة'),
+      title: L('Debt, and the difference between price and value', 'الديون، والفرق بين السعر والقيمة'),
+      standfirst: L('What a company owes can break it, and a great company can still be a poor buy.', 'ما على الشركة من ديون قد يكسرها، والشركة الممتازة قد تبقى شراءً سيئًا.'),
       blocks: [
+        objectives([
+          L('What a balance sheet shows: what a company owns and owes', 'ما تُظهره الميزانية العمومية: ما تملكه الشركة وما عليها'),
+          L('Why heavy debt makes a company fragile', 'لماذا تجعل الديون الكبيرة الشركة هشّة'),
+          L('Why a great company is not always a great investment', 'لماذا لا تكون الشركة الممتازة دائمًا استثمارًا ممتازًا'),
+          L('How an index fund spares you from picking winners', 'كيف يغنيك صندوق المؤشر عن انتقاء الرابحين'),
+        ]),
         html(L(
-          '<p>Noor opens Desert Tech’s <strong>balance sheet</strong>, a snapshot of one day: everything the company <strong>owns</strong> on one side, everything it <strong>owes</strong> on the other. Karim only ever looked at the share price. Can you tell which is which?</p>',
-          '<p>تفتح نور <strong>الميزانية العمومية</strong> لديزرت تك، وهي لقطة ليوم واحد: كل ما <strong>تملكه</strong> الشركة في جانب، وكل ما <strong>عليها</strong> في الجانب الآخر. أما كريم فلم ينظر قط إلا إلى سعر السهم. هل تستطيع التمييز بينهما؟</p>',
+          '<h3>The balance sheet and debt</h3><p>Noor opens Desert Tech’s <strong>balance sheet</strong>, a snapshot of one day: everything the company <strong>owns</strong> on one side, everything it <strong>owes</strong> on the other. Karim only ever looked at the share price. Can you tell which is which?</p>',
+          '<h3>الميزانية العمومية والديون</h3><p>تفتح نور <strong>الميزانية العمومية</strong> لديزرت تك، وهي لقطة ليوم واحد: كل ما <strong>تملكه</strong> الشركة في جانب، وكل ما <strong>عليها</strong> في الجانب الآخر. أما كريم فلم ينظر قط إلا إلى سعر السهم. هل تستطيع التمييز بينهما؟</p>',
         )),
         sort(
           L('Does the company own it, or owe it?', 'هل تملكه الشركة أم هو دين عليها؟'),
@@ -333,20 +341,9 @@ export const valuation: Module = {
         )),
         exercise('invv-q009'),
         exercise('invv-q010'),
-      ],
-    }),
-    section({
-      id: 'price-value',
-      lessons: ['price-value'],
-      label: L('Part 5', 'الجزء ٥'),
-      nav: L('Price vs value', 'السعر مقابل القيمة'),
-      title: L('Price is not value', 'السعر ليس القيمة'),
-      standfirst: L('Desert Tech has a great year, and its share falls. How?', 'ديزرت تك تحقق عامًا رائعًا، وسهمها يهبط. كيف؟'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>Karim finally bought Desert Tech at 60. This year its profits grew <strong>15%</strong>, a great result for most companies. The share fell to 45. “How can a great company be a bad investment?” Karim asks. Noor has a theory.</p>',
-          '<p>اشترى كريم أخيرًا ديزرت تك بسعر 60. هذا العام نمت أرباحها <strong>15%</strong>، وهي نتيجة رائعة لمعظم الشركات. لكن السهم هبط إلى 45. يسأل كريم: «كيف تكون شركة رائعة استثمارًا سيئًا؟». لدى نور نظرية.</p>',
+          '<h3>Price is not value</h3><p>Karim finally bought Desert Tech at 60. This year its profits grew <strong>15%</strong>, a great result for most companies. The share fell to 45. “How can a great company be a bad investment?” Karim asks. Noor has a theory.</p>',
+          '<h3>السعر ليس القيمة</h3><p>اشترى كريم أخيرًا ديزرت تك بسعر 60. هذا العام نمت أرباحها <strong>15%</strong>، وهي نتيجة رائعة لمعظم الشركات. لكن السهم هبط إلى 45. يسأل كريم: «كيف تكون شركة رائعة استثمارًا سيئًا؟». لدى نور نظرية.</p>',
         )),
         myth(
           L('A great company is always a great investment.', 'الشركة الرائعة دائمًا استثمار رائع.'),
@@ -383,14 +380,14 @@ export const valuation: Module = {
         exercise('invv-q012'),
         exercise('invv-q013'),
         takeaways([
-          L('A share’s price follows the company’s profits over time', 'سعر السهم يتبع أرباح الشركة مع الوقت'),
-          L('Profit = revenue − costs; margin = profit ÷ revenue', 'الربح = الإيرادات − التكاليف؛ الهامش = الربح ÷ الإيرادات'),
-          L('P/E = price ÷ EPS; dividend yield = dividend ÷ price', 'P/E = السعر ÷ ربحية السهم؛ عائد التوزيعات = التوزيعات ÷ السعر'),
-          L('Heavy debt makes a company fragile', 'الديون الكبيرة تجعل الشركة هشّة'),
-          L('Price is not value; index funds avoid picking winners', 'السعر ليس القيمة؛ وصناديق المؤشرات تغنيك عن انتقاء الرابحين'),
+          L('Equity is what is left for shareholders after the debts.', 'حقوق المساهمين هي ما يتبقى لهم بعد الديون.'),
+          L('Heavy debt makes a company fragile when profits fall.', 'الديون الكبيرة تجعل الشركة هشّة عندما تنخفض الأرباح.'),
+          L('Price is what you pay; value depends on the profits to come.', 'السعر هو ما تدفعه، والقيمة تعتمد على الأرباح القادمة.'),
+          L('An index fund owns the whole market, so you do not have to pick winners.', 'صندوق المؤشر يملك السوق كله، فلا تحتاج إلى انتقاء الرابحين.'),
         ]),
       ],
     }),
+
     section({
       id: 'practice-income',
       lessons: ['practice-income'],
