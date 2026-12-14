@@ -2,7 +2,7 @@
 // Judging and valuing, unit 15: valuing a whole company. Noor (نور) and Karim (كريم) value a private snack maker by
 // comparison and by its cash, test how much rests on growth, and see why falling rates make pension promises dearer.
 import type { Module } from '../../types'
-import { L, box, cover, diagram, exercise, formula, html, keyIdea, mcq, predict, section, table, takeaways } from '../../helpers'
+import { L, box, cover, diagram, exercise, formula, html, keyIdea, mcq, objectives, predict, section, table, takeaways } from '../../helpers'
 
 const W = 'company-value'
 const P = 'invcv'
@@ -71,15 +71,20 @@ export const companyValue: Module = {
     section({
       id: 'multiples',
       lessons: ['multiples'],
-      label: L('Intro', 'مقدمة'),
-      nav: L('Market multiples', 'مضاعفات السوق'),
-      title: L('Pricing by comparison', 'التسعير بالمقارنة'),
-      standfirst: L('What is a private company worth? Start with what the market pays for its peers.', 'كم تساوي شركة خاصة؟ ابدأ بما يدفعه السوق في نظيراتها.'),
-      time: L('6 min', '6 دقائق'),
+      label: L('Lesson 1', 'الدرس 1'),
+      nav: L('Multiples and discounted cash flow', 'المضاعفات والتدفقات النقدية المخصومة'),
+      title: L('Two ways to value a company', 'طريقتان لتقييم شركة'),
+      standfirst: L('Price it like its peers, or value the cash it will make.', 'سعّرها كنظيراتها، أو قيّم النقد الذي ستولّده.'),
       blocks: [
+        objectives([
+          L('How market multiples price a company like its peers', 'كيف تسعّر مضاعفات السوق الشركة كنظيراتها'),
+          L('What enterprise value is, and how it differs from the value of the shares', 'ما قيمة المنشأة، وكيف تختلف عن قيمة الأسهم'),
+          L('How a discounted cash flow valuation works', 'كيف يعمل التقييم بالتدفقات النقدية المخصومة'),
+          L('Where the discount rate and the terminal value come from', 'من أين يأتي معدل الخصم والقيمة النهائية'),
+        ]),
         html(L(
-          '<p>Karim’s cousin runs <strong>Sahara Snacks (fictional)</strong>, a private snack maker, and offers Karim a small stake. Last year it earned <strong>10 million</strong> in profit. There is no share price to look up. Noor suggests starting with what investors pay for similar food companies that are listed on the stock market.</p>',
-          '<p>يدير ابن عم كريم شركة <strong>سهارا سناكس (خيالية)</strong>، وهي شركة وجبات خفيفة خاصة، ويعرض على كريم حصة صغيرة. ربحت العام الماضي <strong>10 ملايين</strong>. ليس لها سعر سهم يمكن البحث عنه. تقترح نور أن يبدأ بما يدفعه المستثمرون في شركات أغذية مماثلة مدرجة في البورصة.</p>',
+          '<h3>Pricing by comparison</h3><p>Karim’s cousin runs <strong>Sahara Snacks (fictional)</strong>, a private snack maker, and offers Karim a small stake. Last year it earned <strong>10 million</strong> in profit. There is no share price to look up. Noor suggests starting with what investors pay for similar food companies that are listed on the stock market.</p>',
+          '<h3>التسعير بالمقارنة</h3><p>يدير ابن عم كريم شركة <strong>سهارا سناكس (خيالية)</strong>، وهي شركة وجبات خفيفة خاصة، ويعرض على كريم حصة صغيرة. ربحت العام الماضي <strong>10 ملايين</strong>. ليس لها سعر سهم يمكن البحث عنه. تقترح نور أن يبدأ بما يدفعه المستثمرون في شركات أغذية مماثلة مدرجة في البورصة.</p>',
         )),
         predict(
           L('Three listed food makers trade at 10, 12 and 14 times their yearly profit. Roughly what is Sahara Snacks worth?', 'ثلاث شركات أغذية مدرجة تُتداول بـ10 و12 و14 ضعف أرباحها السنوية. كم تساوي سهارا سناكس تقريبًا؟'),
@@ -131,20 +136,9 @@ export const companyValue: Module = {
         exercise('invcv-q001'),
         exercise('invcv-q002'),
         exercise('invcv-q003'),
-      ],
-    }),
-    section({
-      id: 'dcf',
-      lessons: ['dcf'],
-      label: L('Part 1', 'الجزء ١'),
-      nav: L('Discounted cash flow', 'التدفقات النقدية المخصومة'),
-      title: L('Valuing the cash a business makes', 'تقييم النقد الذي تولّده الشركة'),
-      standfirst: L('Free cash flow, a discount rate and a terminal value.', 'التدفق النقدي الحر ومعدل الخصم والقيمة النهائية.'),
-      time: L('7 min', '7 دقائق'),
-      blocks: [
         html(L(
-          '<p>Noor wants a second opinion that does not lean on other companies’ prices. What does Sahara Snacks really give its owners? Cash. After paying for new ovens and delivery vans, it should have <strong>8 million</strong> left over next year, growing about <strong>3%</strong> a year. Investors want <strong>9%</strong> a year for this kind of risk.</p>',
-          '<p>تريد نور رأيًا ثانيًا لا يعتمد على أسعار شركات أخرى. ماذا تعطي سهارا سناكس مالكيها فعلًا؟ النقد. بعد دفع ثمن أفران وسيارات توصيل جديدة، يُتوقع أن يبقى لديها <strong>8 ملايين</strong> العام المقبل، تنمو نحو <strong>3%</strong> سنويًا. ويريد المستثمرون <strong>9%</strong> سنويًا مقابل هذا النوع من المخاطرة.</p>',
+          '<h3>Valuing the cash a business makes</h3><p>Noor wants a second opinion that does not lean on other companies’ prices. What does Sahara Snacks really give its owners? Cash. After paying for new ovens and delivery vans, it should have <strong>8 million</strong> left over next year, growing about <strong>3%</strong> a year. Investors want <strong>9%</strong> a year for this kind of risk.</p>',
+          '<h3>تقييم النقد الذي تولّده الشركة</h3><p>تريد نور رأيًا ثانيًا لا يعتمد على أسعار شركات أخرى. ماذا تعطي سهارا سناكس مالكيها فعلًا؟ النقد. بعد دفع ثمن أفران وسيارات توصيل جديدة، يُتوقع أن يبقى لديها <strong>8 ملايين</strong> العام المقبل، تنمو نحو <strong>3%</strong> سنويًا. ويريد المستثمرون <strong>9%</strong> سنويًا مقابل هذا النوع من المخاطرة.</p>',
         )),
         predict(
           L('If that 8 million grows 3% a year forever, discounted at 9%, what is the business worth?', 'إن نمت هذه الملايين الثمانية 3% سنويًا إلى الأبد، وخُصمت بـ9%، فكم تساوي الشركة؟'),
@@ -192,20 +186,32 @@ export const companyValue: Module = {
         exercise('invcv-q004'),
         exercise('invcv-q005'),
         exercise('invcv-q006'),
+        takeaways([
+          L('Multiples price a company like its peers: quick, but they copy the market’s mood.', 'المضاعفات تسعّر الشركة كنظيراتها: سريعة، لكنها تنسخ مزاج السوق.'),
+          L('Enterprise value covers the whole business; take off the debt and add the cash to reach the shares.', 'قيمة المنشأة تغطي الشركة كلها؛ اطرح منها الديون وأضف النقد لتصل إلى قيمة الأسهم.'),
+          L('A DCF values the free cash flow a business will produce.', 'التقييم بالتدفقات المخصومة يقيّم التدفق النقدي الحر الذي ستولّده الشركة.'),
+          L('The discount rate comes from the CAPM; the terminal value, from a growing perpetuity, is often most of the value.', 'معدل الخصم يأتي من نموذج CAPM، والقيمة النهائية، من دفعة دائمة متنامية، كثيرًا ما تكون معظم القيمة.'),
+        ]),
       ],
     }),
+
     section({
       id: 'growth',
       lessons: ['growth'],
-      label: L('Part 2', 'الجزء ٢'),
-      nav: L('Careful with growth', 'الحذر من افتراضات النمو'),
-      title: L('One hopeful number, twice the price', 'رقم متفائل واحد، وسعر مضاعف'),
-      standfirst: L('Why growth assumptions swing a valuation, and why fast growth rarely lasts.', 'لماذا تهزّ افتراضات النمو التقييم، ولماذا نادرًا ما يدوم النمو السريع.'),
-      time: L('6 min', '6 دقائق'),
+      label: L('Lesson 2', 'الدرس 2'),
+      nav: L('Growth assumptions and pension promises', 'افتراضات النمو ووعود التقاعد'),
+      title: L('Careful with growth, and valuing a promise', 'الحذر مع النمو، وتقييم الوعد'),
+      standfirst: L('Why one hopeful number can double a value, and what a pension promise costs today.', 'لماذا قد يضاعف رقم متفائل واحد القيمة، وكم يكلّف وعد التقاعد اليوم.'),
       blocks: [
+        objectives([
+          L('Why small changes in growth or the discount rate swing a valuation', 'لماذا تهزّ التغيرات الصغيرة في النمو أو معدل الخصم التقييم'),
+          L('Why fast growth rarely lasts', 'لماذا نادرًا ما يدوم النمو السريع'),
+          L('How to value a defined-benefit pension promise, and its funding ratio', 'كيف تقيّم وعد تقاعد محدد المزايا، ونسبة تمويله'),
+          L('What liability-driven investing is, and its risks', 'ما الاستثمار الموجّه بالالتزامات، وما مخاطره'),
+        ]),
         html(L(
-          '<p>Karim redoes Noor’s sums. “Sahara Snacks grew 20% last year,” he says. “Why assume only 3% a year forever? Put in 6%.” Noor changes that one number and leaves everything else alone: the same 8 million of free cash flow next year, the same 9% discount rate.</p>',
-          '<p>يعيد كريم حسابات نور. يقول: «نمت سهارا سناكس 20% العام الماضي. لماذا نفترض 3% فقط سنويًا إلى الأبد؟ ضعي 6%». تغيّر نور هذا الرقم وحده وتترك كل شيء آخر: التدفق النقدي الحر نفسه البالغ 8 ملايين العام المقبل، ومعدل الخصم نفسه البالغ 9%.</p>',
+          '<h3>One hopeful number, twice the price</h3><p>Karim redoes Noor’s sums. “Sahara Snacks grew 20% last year,” he says. “Why assume only 3% a year forever? Put in 6%.” Noor changes that one number and leaves everything else alone: the same 8 million of free cash flow next year, the same 9% discount rate.</p>',
+          '<h3>رقم متفائل واحد، وسعر مضاعف</h3><p>يعيد كريم حسابات نور. يقول: «نمت سهارا سناكس 20% العام الماضي. لماذا نفترض 3% فقط سنويًا إلى الأبد؟ ضعي 6%». تغيّر نور هذا الرقم وحده وتترك كل شيء آخر: التدفق النقدي الحر نفسه البالغ 8 ملايين العام المقبل، ومعدل الخصم نفسه البالغ 9%.</p>',
         )),
         predict(
           L('Long-run growth goes from 3% to 6%. What happens to the value of 133 million?', 'يرتفع النمو طويل الأجل من 3% إلى 6%. ماذا يحدث لقيمة الـ133 مليونًا؟'),
@@ -253,20 +259,9 @@ export const companyValue: Module = {
         exercise('invcv-q007'),
         exercise('invcv-q008'),
         exercise('invcv-q009'),
-      ],
-    }),
-    section({
-      id: 'liabilities',
-      lessons: ['liabilities'],
-      label: L('Part 3', 'الجزء ٣'),
-      nav: L('Valuing pension promises', 'تقييم وعود التقاعد'),
-      title: L('What a promise costs today', 'كم يكلّف الوعد اليوم'),
-      standfirst: L('Pension promises, interest rates and the bonds that match them.', 'وعود التقاعد وأسعار الفائدة والسندات التي تطابقها.'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>Noor’s employer runs a <strong>defined-benefit pension</strong>. It has promised a retiring engineer <strong>20,000 a year for 20 years</strong>. Its trustees must decide how much money the fund needs today to keep that promise. The answer, Noor learns, depends on one number: the interest rate used to discount it.</p>',
-          '<p>يدير صاحب عمل نور <strong>خطة تقاعد بمنافع محددة</strong>. وقد وعد مهندسًا يتقاعد بـ<strong>20,000 سنويًا لمدة 20 سنة</strong>. وعلى أمناء الصندوق أن يقرروا كم من المال يحتاجه الصندوق اليوم للوفاء بهذا الوعد. والإجابة، كما تتعلم نور، تعتمد على رقم واحد: سعر الفائدة المستخدم لخصمه.</p>',
+          '<h3>What a promise costs today</h3><p>Noor’s employer runs a <strong>defined-benefit pension</strong>. It has promised a retiring engineer <strong>20,000 a year for 20 years</strong>. Its trustees must decide how much money the fund needs today to keep that promise. The answer, Noor learns, depends on one number: the interest rate used to discount it.</p>',
+          '<h3>كم يكلّف الوعد اليوم</h3><p>يدير صاحب عمل نور <strong>خطة تقاعد بمنافع محددة</strong>. وقد وعد مهندسًا يتقاعد بـ<strong>20,000 سنويًا لمدة 20 سنة</strong>. وعلى أمناء الصندوق أن يقرروا كم من المال يحتاجه الصندوق اليوم للوفاء بهذا الوعد. والإجابة، كما تتعلم نور، تعتمد على رقم واحد: سعر الفائدة المستخدم لخصمه.</p>',
         )),
         predict(
           L('At a 5% rate the promise is worth about 249,000 today. If rates fall to 3%, what is it worth?', 'بسعر 5% يساوي الوعد نحو 249,000 اليوم. إن انخفضت الأسعار إلى 3%، فكم يساوي؟'),
@@ -311,11 +306,10 @@ export const companyValue: Module = {
         exercise('invcv-q011'),
         exercise('invcv-q012'),
         takeaways([
-          L('Multiples price a company like its peers: quick, but they copy the market’s mood', 'المضاعفات تسعّر الشركة كنظيراتها: سريعة، لكنها تنسخ مزاج السوق'),
-          L('A DCF values the free cash flow a business will produce', 'التقييم بالتدفقات المخصومة يقيّم التدفق النقدي الحر الذي ستولّده الشركة'),
-          L('The discount rate comes from the CAPM; the terminal value from a growing perpetuity', 'معدل الخصم يأتي من نموذج CAPM، والقيمة النهائية من دفعة دائمة متنامية'),
-          L('Growth assumptions swing values most; keep long-run growth modest', 'افتراضات النمو تهزّ القيم أكثر من غيرها؛ أبقِ النمو طويل الأجل متواضعًا'),
-          L('Pension promises grow in value when rates fall; match them with bonds', 'تكبر قيمة وعود التقاعد حين تنخفض الأسعار؛ طابِقها بالسندات'),
+          L('Small changes in long-run growth or the discount rate swing a valuation hugely.', 'التغيرات الصغيرة في النمو طويل الأجل أو معدل الخصم تهزّ التقييم بشدة.'),
+          L('Assume modest long-run growth, and test a range, not one number.', 'افترض نموًا متواضعًا على المدى الطويل، واختبر نطاقًا لا رقمًا واحدًا.'),
+          L('A pension promise is worth more when interest rates fall.', 'تزيد قيمة وعد التقاعد حين تنخفض أسعار الفائدة.'),
+          L('Match promises with assets that move the same way, and beware of borrowing to do it.', 'طابِق الوعود بأصول تتحرك بالاتجاه نفسه، واحذر الاقتراض لفعل ذلك.'),
         ]),
       ],
     }),

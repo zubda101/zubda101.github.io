@@ -1,7 +1,7 @@
 import type { Block, Localized, Question, Module } from '../content/types'
 import { SIMULATOR_ON } from '../content/features'
 import { isReading } from '../content/courses'
-import { activityIn } from './activities'
+import { activityIn, isActivity } from './activities'
 import { blockWords, stripTags, toCards, wordCount } from './chunks'
 
 /** Most content cards in one lesson; a longer section is split into balanced parts. */
@@ -32,10 +32,10 @@ export interface Lesson {
 /** Every lesson of a module, in reading order. Practice lessons (a section with a simulator task) are left out while
  *  the simulator is hidden (`SIMULATOR_ON`); `practice: true` keeps them, e.g. for the lesson-id snapshot. */
 export function lessonsFor(mod: Module, { practice = SIMULATOR_ON }: { practice?: boolean } = {}): Lesson[] {
-  if (isReading(mod.courseId)) return readingLessons(mod)
+  const sections = practice ? mod.sections : mod.sections.filter((s) => !s.blocks.some((b) => b.type === 'practice'))
+  if (isReading(mod.courseId)) return readingLessons(mod, sections)
   const lessons: Lesson[] = []
-  for (const section of mod.sections) {
-    if (!practice && section.blocks.some((b) => b.type === 'practice')) continue
+  for (const section of sections) {
     const { cards, exercises } = toCards(section.blocks)
     if (cards.length === 0) cards.push([]) // heading-only section: still one card to show the heading
     const fixed = section.lessonIds
@@ -71,10 +71,12 @@ export function lessonsFor(mod: Module, { practice = SIMULATOR_ON }: { practice?
 /**
  * A reading course (`format: 'reading'`): one section is one longer lesson, read as one page. Its text runs until each
  * quick check the author placed (`exercise` blocks), so a lesson is text, a check or two, more text, and so on. Nothing
- * is merged, split or moved to the end, as the card rules do.
+ * is merged, split or moved to the end, as the card rules do. An activity (guess, choice, sort, myth) or a practice task
+ * ends its step, so the page stops on it and the text that follows, which often gives the answer away, shows once it is
+ * answered or done.
  */
-function readingLessons(mod: Module): Lesson[] {
-  return mod.sections.map((section) => {
+function readingLessons(mod: Module, sections: Module['sections']): Lesson[] {
+  return sections.map((section) => {
     const steps: CardStep[] = []
     let blocks: Block[] = []
     const flush = () => {
@@ -90,6 +92,7 @@ function readingLessons(mod: Module): Lesson[] {
     for (const b of section.blocks) {
       if (b.type !== 'exercise') {
         if (b.type !== 'cardBreak') blocks.push(b)
+        if (isActivity(b) || b.type === 'practice') flush()
         continue
       }
       flush()
@@ -199,4 +202,13 @@ export function readTo(steps: CardStep[], from: number): number {
   let i = Math.max(0, Math.min(from, steps.length - 1))
   while (i < steps.length - 1 && steps[i].kind === 'content' && !stepWaits(steps[i]) && steps[i + 1].kind === 'content') i++
   return i
+}
+
+/**
+ * Does a saved place in a lesson (`lessonRun:v1`: the step it was on and the steps it answered) still fit the lesson's
+ * steps? Not when the lesson was cut differently since (e.g. Investing's short lessons joined into chapters): the step
+ * is past the end, or an answer sits on a step that is no longer a question. Then the lesson starts from the top.
+ */
+export function runFits(steps: CardStep[], run: { index: number; answers: Record<number, unknown> }): boolean {
+  return run.index < steps.length && Object.keys(run.answers).every((i) => steps[Number(i)]?.kind === 'question')
 }

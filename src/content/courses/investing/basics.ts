@@ -3,7 +3,7 @@
 // a curious first-time investor. Each lesson opens on their story with something to do (a guess, a choice, a sort or
 // a myth), then explains.
 import type { Module } from '../../types'
-import { L, box, choice, compoundCalculator, cover, diagram, exercise, html, keyIdea, mcq, myth, practice, predict, section, sort, table, takeaways } from '../../helpers'
+import { L, box, choice, compoundCalculator, cover, diagram, exercise, html, keyIdea, mcq, myth, objectives, practice, predict, section, sort, table, takeaways } from '../../helpers'
 
 const W = 'basics'
 const P = 'invb'
@@ -60,15 +60,20 @@ export const basics: Module = {
     section({
       id: 'why',
       lessons: ['why'],
-      label: L('Intro', 'مقدمة'),
-      nav: L('Saving vs investing', 'الادخار مقابل الاستثمار'),
-      title: L('The money in the drawer', 'المال في الدرج'),
-      standfirst: L('Cash feels safe. Here is what it quietly loses.', 'النقد يبدو آمنًا. إليك ما يخسره بصمت.'),
-      time: L('4 min', '4 دقائق'),
+      label: L('Lesson 1', 'الدرس 1'),
+      nav: L('Why invest, and how money grows', 'لماذا نستثمر، وكيف ينمو المال'),
+      title: L('Why invest: inflation and compounding', 'لماذا نستثمر: التضخم والفائدة المركبة'),
+      standfirst: L('Cash in a drawer quietly loses value. Invested money can grow on its own growth.', 'النقد في الدرج يفقد قيمته بصمت. والمال المستثمر قد ينمو من نموه نفسه.'),
       blocks: [
+        objectives([
+          L('How inflation shrinks what cash can buy', 'كيف يقلّص التضخم ما يشتريه النقد'),
+          L('When money belongs in savings, and when in investments', 'متى يكون مكان المال في الادخار، ومتى في الاستثمار'),
+          L('How compounding makes returns earn returns', 'كيف تجعل الفائدة المركبة العوائد تربح عوائد'),
+          L('The rule of 72, a quick way to see how fast money doubles', 'قاعدة 72، طريقة سريعة لمعرفة سرعة تضاعف المال'),
+        ]),
         html(L(
-          '<p>Meet <strong>Noor</strong>. She is careful with money: 1,000 sits in a drawer at home, safe from any market crash. Her friend <strong>Karim</strong> has just started investing and thinks she is missing out. Noor plans to leave the cash alone for 24 years, while prices rise 3% a year.</p>',
-          '<p>تعرّف إلى <strong>نور</strong>. إنها حريصة على مالها: 1,000 في درج بالبيت، بعيدًا عن أي انهيار في السوق. صديقها <strong>كريم</strong> بدأ الاستثمار للتوّ، ويظن أنها تفوّت فرصة. تنوي نور ترك النقد كما هو 24 سنة، بينما ترتفع الأسعار 3% كل عام.</p>',
+          '<h3>The money in the drawer</h3><p>Meet <strong>Noor</strong>. She is careful with money: 1,000 sits in a drawer at home, safe from any market crash. Her friend <strong>Karim</strong> has just started investing and thinks she is missing out. Noor plans to leave the cash alone for 24 years, while prices rise 3% a year.</p>',
+          '<h3>المال في الدرج</h3><p>تعرّف إلى <strong>نور</strong>. إنها حريصة على مالها: 1,000 في درج بالبيت، بعيدًا عن أي انهيار في السوق. صديقها <strong>كريم</strong> بدأ الاستثمار للتوّ، ويظن أنها تفوّت فرصة. تنوي نور ترك النقد كما هو 24 سنة، بينما ترتفع الأسعار 3% كل عام.</p>',
         )),
         predict(
           L('In 24 years, what will Noor’s 1,000 buy?', 'بعد 24 سنة، ماذا ستشتري الـ1,000 التي لدى نور؟'),
@@ -125,20 +130,9 @@ export const basics: Module = {
         )),
         exercise('invb-q001'),
         exercise('invb-q007'),
-      ],
-    }),
-    section({
-      id: 'compounding',
-      lessons: ['compounding'],
-      label: L('Part 1', 'الجزء ١'),
-      nav: L('Compounding', 'الفائدة المركبة'),
-      title: L('Compounding: returns on your returns', 'الفائدة المركبة: عوائد على عوائدك'),
-      standfirst: L('Why Karim’s money grows faster every year, without him adding a cent.', 'لماذا ينمو مال كريم أسرع كل عام، دون أن يضيف قرشًا.'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p><strong>Karim</strong> is 25. He invests 1,000 once, then leaves it alone. It earns 7% a year and he never adds more. Most people work it out like this: 7% of 1,000 is 70, so add 70 a year. Make your guess before the chart.</p>',
-          '<p><strong>كريم</strong> عمره 25 سنة. استثمر 1,000 مرة واحدة ثم تركها. تربح 7% سنويًا ولا يضيف إليها شيئًا. معظم الناس يحسبونها هكذا: 7% من 1,000 تساوي 70، فأضِف 70 كل عام. خمّن قبل أن ترى الرسم.</p>',
+          '<h3>Compounding: returns on your returns</h3><p><strong>Karim</strong> is 25. He invests 1,000 once, then leaves it alone. It earns 7% a year and he never adds more. Most people work it out like this: 7% of 1,000 is 70, so add 70 a year. Make your guess before the chart.</p>',
+          '<h3>الفائدة المركبة: عوائد على عوائدك</h3><p><strong>كريم</strong> عمره 25 سنة. استثمر 1,000 مرة واحدة ثم تركها. تربح 7% سنويًا ولا يضيف إليها شيئًا. معظم الناس يحسبونها هكذا: 7% من 1,000 تساوي 70، فأضِف 70 كل عام. خمّن قبل أن ترى الرسم.</p>',
         )),
         predict(
           L('What is Karim’s 1,000 worth at 55, thirty years later?', 'كم تساوي الـ1,000 التي لدى كريم عندما يبلغ 55، بعد ثلاثين سنة؟'),
@@ -190,20 +184,32 @@ export const basics: Module = {
         )),
         exercise('invb-q002'),
         exercise('invb-q003'),
+        takeaways([
+          L('Money that grows slower than prices loses buying power, even when the number goes up.', 'المال الذي ينمو أبطأ من الأسعار يفقد قوته الشرائية، حتى لو ارتفع الرقم.'),
+          L('Save money you need within a few years; invest money that can stay put for many years.', 'ادّخر المال الذي تحتاجه خلال بضع سنوات، واستثمر المال الذي يمكن أن يبقى سنوات طويلة.'),
+          L('Compounding rewards time: early, regular amounts grow the most.', 'الفائدة المركبة تكافئ الوقت: المبالغ المبكرة والمنتظمة تنمو أكثر من غيرها.'),
+          L('Divide 72 by a yearly rate to see roughly how many years money takes to double.', 'اقسم 72 على المعدل السنوي لتعرف تقريبًا كم سنة يحتاج المال ليتضاعف.'),
+        ]),
       ],
     }),
+
     section({
       id: 'risk-return',
       lessons: ['risk-return'],
-      label: L('Part 2', 'الجزء ٢'),
-      nav: L('Risk and return', 'المخاطرة والعائد'),
-      title: L('Risk and return go together', 'المخاطرة والعائد متلازمان'),
-      standfirst: L('Karim’s first bad year, and what it teaches.', 'أول عام سيئ لكريم، وما يعلّمه.'),
-      time: L('6 min', '6 دقائق'),
+      label: L('Lesson 2', 'الدرس 2'),
+      nav: L('Risk, return and getting ready', 'المخاطرة والعائد والاستعداد'),
+      title: L('Risk, return, and when you are ready to start', 'المخاطرة والعائد، ومتى تكون جاهزًا للبدء'),
+      standfirst: L('Higher returns come with bigger falls, and a few checks come before the first investment.', 'العوائد الأعلى تأتي مع هبوط أكبر، وبضعة فحوص تسبق الاستثمار الأول.'),
       blocks: [
+        objectives([
+          L('Why a higher expected return comes with bigger ups and downs', 'لماذا يأتي العائد المتوقع الأعلى مع صعود وهبوط أكبر'),
+          L('How to match risk to when you will need the money', 'كيف توائم المخاطرة مع موعد حاجتك إلى المال'),
+          L('The checks to make before you invest: an emergency fund, expensive debt, goals and risk', 'الفحوص اللازمة قبل أن تستثمر: صندوق الطوارئ، والديون المكلفة، والأهداف، والمخاطرة'),
+          L('How to spot a promise of returns that is too good to be true', 'كيف تكتشف وعدًا بعوائد أجمل من أن يكون حقيقيًا'),
+        ]),
         html(L(
-          '<p>Year two. Karim opens his app and his investments are down <strong>30%</strong>: the 1,000 he put in now shows 700. The news is gloomy and his friends are nervous. He will not need this money for another 20 years.</p>',
-          '<p>العام الثاني. يفتح كريم تطبيقه فيجد استثماراته منخفضة <strong>30%</strong>: الـ1,000 التي وضعها تظهر الآن 700. الأخبار قاتمة وأصدقاؤه قلقون. ولن يحتاج هذا المال قبل 20 سنة أخرى.</p>',
+          '<h3>Risk and return go together</h3><p>Year two. Karim opens his app and his investments are down <strong>30%</strong>: the 1,000 he put in now shows 700. The news is gloomy and his friends are nervous. He will not need this money for another 20 years.</p>',
+          '<h3>المخاطرة والعائد متلازمان</h3><p>العام الثاني. يفتح كريم تطبيقه فيجد استثماراته منخفضة <strong>30%</strong>: الـ1,000 التي وضعها تظهر الآن 700. الأخبار قاتمة وأصدقاؤه قلقون. ولن يحتاج هذا المال قبل 20 سنة أخرى.</p>',
         )),
         choice(L('Karim is down 30%. What would you do in his place?', 'كريم خاسر 30%. ماذا كنت ستفعل مكانه؟'), [
           [
@@ -272,20 +278,9 @@ export const basics: Module = {
         )),
         exercise('invb-q004'),
         exercise('invb-q005'),
-      ],
-    }),
-    section({
-      id: 'ready',
-      lessons: ['ready'],
-      label: L('Part 3', 'الجزء ٣'),
-      nav: L('Are you ready to invest?', 'هل أنت جاهز للاستثمار؟'),
-      title: L('Before you invest', 'قبل أن تستثمر'),
-      standfirst: L('Noor wants to start. Four checks come first.', 'نور تريد البدء. أربعة فحوص تأتي أولًا.'),
-      time: L('5 min', '5 دقائق'),
-      blocks: [
         html(L(
-          '<p>After a year of watching Karim, Noor wants to start. She has <strong>2,000</strong> spare. She also has a credit card balance charging <strong>20% a year</strong>. Over the long run, stock markets have returned around 7% a year, with big swings along the way. (Illustrative figures.)</p>',
-          '<p>بعد عام من مراقبة كريم، تريد نور أن تبدأ. لديها <strong>2,000</strong> فائضة. ولديها أيضًا رصيد على بطاقة ائتمان بفائدة <strong>20% سنويًا</strong>. على المدى الطويل حققت أسواق الأسهم نحو 7% سنويًا، مع تقلبات كبيرة على الطريق. (أرقام توضيحية.)</p>',
+          '<h3>Before you invest</h3><p>After a year of watching Karim, Noor wants to start. She has <strong>2,000</strong> spare. She also has a credit card balance charging <strong>20% a year</strong>. Over the long run, stock markets have returned around 7% a year, with big swings along the way. (Illustrative figures.)</p>',
+          '<h3>قبل أن تستثمر</h3><p>بعد عام من مراقبة كريم، تريد نور أن تبدأ. لديها <strong>2,000</strong> فائضة. ولديها أيضًا رصيد على بطاقة ائتمان بفائدة <strong>20% سنويًا</strong>. على المدى الطويل حققت أسواق الأسهم نحو 7% سنويًا، مع تقلبات كبيرة على الطريق. (أرقام توضيحية.)</p>',
         )),
         choice(L('Noor has 2,000 and a card charging 20%. What would you do?', 'لدى نور 2,000 وبطاقة بفائدة 20%. ماذا كنت ستفعل؟'), [
           [
@@ -342,13 +337,14 @@ export const basics: Module = {
         exercise('invb-q006'),
         exercise('invb-q008'),
         takeaways([
-          L('Cash that grows slower than inflation loses value', 'النقد الذي ينمو أبطأ من التضخم يفقد قيمته'),
-          L('Compounding rewards time — start early, contribute regularly', 'الفائدة المركبة تكافئ الوقت — ابدأ مبكرًا وساهم بانتظام'),
-          L('Higher expected return means higher risk', 'العائد المتوقع الأعلى يعني مخاطرة أعلى'),
-          L('Emergency fund and expensive debt come first', 'صندوق الطوارئ والديون المكلفة تأتي أولًا'),
+          L('Higher expected return means bigger falls along the way.', 'العائد المتوقع الأعلى يعني هبوطًا أكبر على الطريق.'),
+          L('Match the risk to the date you will need the money.', 'اجعل المخاطرة تناسب موعد حاجتك إلى المال.'),
+          L('Build an emergency fund and clear expensive debt before you invest.', 'ابنِ صندوق طوارئ وسدّد الديون المكلفة قبل أن تستثمر.'),
+          L('High, guaranteed returns are a classic sign of a scam.', 'العوائد المرتفعة المضمونة علامة كلاسيكية على الاحتيال.'),
         ]),
       ],
     }),
+
     section({
       id: 'practice-first-buy',
       lessons: ['practice-first-buy'],

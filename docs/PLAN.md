@@ -3,7 +3,7 @@
 How the parts fit together: `docs/ARCHITECTURE.md`. The rules for every feature: `CLAUDE.md`.
 
 ## Where the app is (December 2026)
-Zubda (زبدة) offers five courses, **Investing Fundamentals** (15 units, 70 lessons, EN + AR), **Digital Marketing**
+Zubda (زبدة) offers five courses, **Investing Fundamentals** (15 units, 33 reading chapters plus six practice lessons, EN + AR), **Digital Marketing**
 (six units, 31 longer reading lessons, EN + AR), **Economics for Decision Makers** (three units, 14 reading lessons,
 EN + AR, from the owner's book), **Firm Level Economics: Consumer and Producer Behavior** (four units, 14 reading
 lessons, EN + AR) and **Accounting Essentials** (four units, 17 reading lessons, EN + AR, following an
@@ -38,7 +38,6 @@ certificates. On a laptop, the sidebar lists every course, each opening to its u
   (hidden): preview, download the PNGs, copy the caption.
 
 ## Next
-- **Investing as reading lessons**: the plan is in `docs/INVESTING-READING-PLAN.md` (every lesson and question id kept).
 - **Economics, Book 2** (consumer behaviour and demand) when the owner's next chapters are ready; Financial Management,
   Personal Finance and Entrepreneurship are teased as coming soon.
 - **Accounting, next units** (the syllabus so far ends at short-term assets): long-term assets, liabilities, equity,
@@ -76,4 +75,6 @@ certificates. On a laptop, the sidebar lists every course, each opening to its u
 First called Masar, then Abu Shreek (أبو شريك), now Zubda. It began as a guest-only multi-course reader with XP; the
 garden redesign (October 2026) replaced XP with one wallet of play money and removed the mountain path, the Review and
 Terms tabs, Scenario lessons and the other screens listed in `CLAUDE.md`. Accounts were added later, optional
-(`docs/SUPABASE-INTEGRATION.md`).
+(`docs/SUPABASE-INTEGRATION.md`). In December 2026 Investing's short card lessons were joined into reading
+chapters, two or three to a unit, keeping the Noor and Karim story, the activities and every question; a chapter kept
+its first lesson's id, so ✓ marks on the other merged lessons were left behind.

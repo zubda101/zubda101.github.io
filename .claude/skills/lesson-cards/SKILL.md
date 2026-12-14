@@ -31,6 +31,10 @@ Learners read one step per screen on a phone, so every step must be worth a scre
 
 ## The lesson recipe (unit 1 pilot: `src/content/courses/investing/basics.ts`)
 
+Investing now reads as chapters (`format: 'reading'`): each chapter joins two or three of these lessons as parts, each
+under its own `<h3>`, between the chapter's `objectives` and `takeaways`. The recipe below still holds for each part;
+the card rules above apply only to card courses (now the draft Personal Finance), since a reading lesson is one page.
+
 1. **A hook, not a definition.** The first step is a short situation with a question in it, about one of the unit's
    two fictional characters (unit 1: Noor / نور, a careful saver, and Karim / كريم, a curious first-time investor; the
    same names in both languages, never the guides Saud or Sara). Their story runs through the unit.

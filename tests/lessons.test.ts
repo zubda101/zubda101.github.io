@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { courses } from '../src/content/courses'
+import { courses, loadModule } from '../src/content/courses'
 import type { Module } from '../src/content/types'
-import { lessonsFor, MAX_CARDS, readTo, type CardStep } from '../src/domain/lessons'
+import { lessonsFor, MAX_CARDS, readTo, runFits, type CardStep } from '../src/domain/lessons'
+import { isActivity } from '../src/domain/activities'
 
 async function allModules() {
   const mods: Module[] = []
@@ -156,5 +157,35 @@ describe('readTo (a lesson read as one page on a laptop)', () => {
     expect(readTo([text(), ask(), ask()], 1)).toBe(1)
     expect(readTo([text(), text()], 0)).toBe(1)
     expect(readTo([text()], 5)).toBe(0)
+  })
+})
+
+describe('runFits (resuming a lesson where it was left)', () => {
+  const text = (): CardStep => ({ kind: 'content', sectionId: 's', blocks: [{ type: 'html', html: { en: '<p>x</p>', ar: '<p>x</p>' } }] })
+  const ask = (): CardStep => ({ kind: 'question', sectionId: 's', question: { id: 'x-q001', moduleId: 'm', topic: 't', prompt: { en: 'p', ar: 'p' }, options: [], answer: 0 } })
+  const answer = { first: true, selected: 0, settled: true }
+
+  it('resumes when the step and every answer still fit the steps', () => {
+    expect(runFits([text(), ask(), text()], { index: 2, answers: { 1: answer } })).toBe(true)
+  })
+  it('starts over when the lesson was cut differently since', () => {
+    expect(runFits([text(), ask()], { index: 2, answers: {} })).toBe(false)
+    expect(runFits([text(), text(), ask()], { index: 1, answers: { 1: answer } })).toBe(false)
+  })
+})
+
+describe('reading lessons (one page, e.g. an Investing chapter)', () => {
+  it('end a step at each activity, so the text after a guess shows once it is answered', async () => {
+    const mod = await loadModule('investing', 'basics')
+    const chapter = lessonsFor(mod).find((l) => l.id === 'why')!
+    const withActivity = chapter.steps.filter((s) => s.kind === 'content' && s.blocks.some(isActivity))
+    expect(withActivity.length).toBeGreaterThan(1)
+    for (const s of withActivity) if (s.kind === 'content') expect(isActivity(s.blocks.at(-1)!)).toBe(true)
+  })
+
+  it('leave the practice lessons out while the simulator is off', async () => {
+    const mod = await loadModule('investing', 'basics')
+    expect(lessonsFor(mod, { practice: false }).map((l) => l.id)).toEqual(['why', 'risk-return'])
+    expect(lessonsFor(mod, { practice: true }).map((l) => l.id)).toEqual(['why', 'risk-return', 'practice-first-buy'])
   })
 })

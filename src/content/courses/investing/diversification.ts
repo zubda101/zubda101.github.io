@@ -1,7 +1,7 @@
 // Original course content. Portfolio mixes and fee figures are illustrative examples, not recommendations.
 // The story goes on: Karim's (كريم) bakery shares hit trouble, he finds his fund's fee, and Noor (نور) starts investing monthly.
 import type { Module } from '../../types'
-import { L, box, choice, cover, diagram, exercise, html, keyIdea, mcq, practice, predict, section, sort, table, takeaways } from '../../helpers'
+import { L, box, choice, cover, diagram, exercise, html, keyIdea, mcq, objectives, practice, predict, section, sort, table, takeaways } from '../../helpers'
 
 const W = 'diversification'
 const P = 'invd'
@@ -70,15 +70,20 @@ export const diversification: Module = {
     section({
       id: 'diversify',
       lessons: ['diversify'],
-      label: L('Part 1', 'الجزء ١'),
-      nav: L('Diversification', 'التنويع'),
-      title: L('Don’t put all your eggs in one basket', 'لا تضع كل البيض في سلة واحدة'),
-      standfirst: L('The bakery chain has a bad week. Karim finds out why spreading out matters.', 'سلسلة المخابز تمر بأسبوع سيئ. يكتشف كريم لماذا يهم التوزيع.'),
-      time: L('5 min', '5 دقائق'),
+      label: L('Lesson 1', 'الدرس 1'),
+      nav: L('Diversification and your mix', 'التنويع ومزيجك'),
+      title: L('Spreading risk: diversification and asset allocation', 'توزيع المخاطرة: التنويع وتوزيع الأصول'),
+      standfirst: L('Why one bad company should not sink you, and why your mix of assets is the biggest decision.', 'لماذا لا ينبغي أن تُغرقك شركة سيئة واحدة، ولماذا مزيج أصولك هو القرار الأكبر.'),
       blocks: [
+        objectives([
+          L('How diversification limits the damage from one company', 'كيف يحدّ التنويع من ضرر شركة واحدة'),
+          L('Why it cannot remove the risk of the whole market falling', 'لماذا لا يستطيع إزالة خطر هبوط السوق كله'),
+          L('Why spreading across countries matters too', 'لماذا يهم التوزيع بين الدول أيضًا'),
+          L('How your mix of stocks, bonds and cash sets most of your risk', 'كيف يحدد مزيجك من الأسهم والسندات والنقد معظم مخاطرتك'),
+        ]),
         html(L(
-          '<p>Bad news: the bakery chain Karim owns shares in is caught selling stale bread, and its shares drop 40% in a week. Karim’s index fund barely moves. Some risks belong to <strong>one company</strong>; others hit <strong>the whole market</strong> at once. Can you tell them apart?</p>',
-          '<p>خبر سيئ: سلسلة المخابز التي يملك كريم أسهمًا فيها ضُبطت تبيع خبزًا قديمًا، فهبطت أسهمها 40% في أسبوع. أما صندوق المؤشر لدى كريم فبالكاد تحرك. بعض المخاطر تخص <strong>شركة واحدة</strong>، وبعضها يصيب <strong>السوق كله</strong> معًا. هل تستطيع التمييز بينها؟</p>',
+          '<h3>Don’t put all your eggs in one basket</h3><p>Bad news: the bakery chain Karim owns shares in is caught selling stale bread, and its shares drop 40% in a week. Karim’s index fund barely moves. Some risks belong to <strong>one company</strong>; others hit <strong>the whole market</strong> at once. Can you tell them apart?</p>',
+          '<h3>لا تضع كل البيض في سلة واحدة</h3><p>خبر سيئ: سلسلة المخابز التي يملك كريم أسهمًا فيها ضُبطت تبيع خبزًا قديمًا، فهبطت أسهمها 40% في أسبوع. أما صندوق المؤشر لدى كريم فبالكاد تحرك. بعض المخاطر تخص <strong>شركة واحدة</strong>، وبعضها يصيب <strong>السوق كله</strong> معًا. هل تستطيع التمييز بينها؟</p>',
         )),
         sort(
           L('One company, or the whole market?', 'شركة واحدة أم السوق كله؟'),
@@ -122,20 +127,9 @@ export const diversification: Module = {
         )),
         exercise('invd-q001'),
         exercise('invd-q008'),
-      ],
-    }),
-    section({
-      id: 'allocation',
-      lessons: ['allocation'],
-      label: L('Part 2', 'الجزء ٢'),
-      nav: L('Asset allocation', 'توزيع الأصول'),
-      title: L('Asset allocation: the biggest decision', 'توزيع الأصول: القرار الأكبر'),
-      standfirst: L('How much in stocks, how much in bonds? Noor has to choose.', 'كم في الأسهم وكم في السندات؟ على نور أن تختار.'),
-      time: L('5 min', '5 دقائق'),
-      blocks: [
         html(L(
-          '<p>Noor is putting money aside for retirement, 30 years away. She knows herself: when Karim’s bakery shares fell 40%, she lost sleep just watching. She has to split her money between <strong>stocks</strong> and <strong>bonds</strong>, and the split will decide most of her ups and downs.</p>',
-          '<p>تدّخر نور لتقاعدها بعد 30 سنة. وهي تعرف نفسها: عندما هبطت أسهم مخابز كريم 40%، فقدت نومها لمجرد المشاهدة. عليها أن تقسم مالها بين <strong>الأسهم</strong> و<strong>السندات</strong>، وهذا التقسيم سيحدد معظم صعودها وهبوطها.</p>',
+          '<h3>Asset allocation: the biggest decision</h3><p>Noor is putting money aside for retirement, 30 years away. She knows herself: when Karim’s bakery shares fell 40%, she lost sleep just watching. She has to split her money between <strong>stocks</strong> and <strong>bonds</strong>, and the split will decide most of her ups and downs.</p>',
+          '<h3>توزيع الأصول: القرار الأكبر</h3><p>تدّخر نور لتقاعدها بعد 30 سنة. وهي تعرف نفسها: عندما هبطت أسهم مخابز كريم 40%، فقدت نومها لمجرد المشاهدة. عليها أن تقسم مالها بين <strong>الأسهم</strong> و<strong>السندات</strong>، وهذا التقسيم سيحدد معظم صعودها وهبوطها.</p>',
         )),
         choice(L('Which mix would you pick for Noor’s retirement money?', 'أي مزيج كنت ستختاره لمال تقاعد نور؟'), [
           [
@@ -176,20 +170,32 @@ export const diversification: Module = {
         )),
         exercise('invd-q002'),
         exercise('invd-q009'),
+        takeaways([
+          L('Diversify across companies, sectors and countries.', 'نوّع بين الشركات والقطاعات والدول.'),
+          L('Diversification shrinks the damage from one bad company, not from a fall of the whole market.', 'التنويع يقلّص ضرر شركة سيئة واحدة، لا ضرر هبوط السوق كله.'),
+          L('Your asset allocation sets most of your risk.', 'توزيع أصولك يحدد معظم مخاطرتك.'),
+          L('Choose the mix for your horizon, not for last year’s winner.', 'اختر المزيج وفق أفقك الزمني، لا وفق رابح العام الماضي.'),
+        ]),
       ],
     }),
+
     section({
       id: 'fees',
       lessons: ['fees'],
-      label: L('Part 3', 'الجزء ٣'),
-      nav: L('Costs and fees', 'التكاليف والرسوم'),
-      title: L('Small fees, big difference', 'رسوم صغيرة وفرق كبير'),
-      standfirst: L('You cannot control returns, but you can control costs.', 'لا يمكنك التحكم في العوائد، لكن يمكنك التحكم في التكاليف.'),
-      time: L('5 min', '5 دقائق'),
+      label: L('Lesson 2', 'الدرس 2'),
+      nav: L('Costs, habits and behaviour', 'التكاليف والعادات والسلوك'),
+      title: L('What you control: costs, habits and behaviour', 'ما تتحكم فيه: التكاليف والعادات والسلوك'),
+      standfirst: L('You cannot control returns. You can control what you pay, how you invest, and what you do in a fall.', 'لا يمكنك التحكم في العوائد. لكن يمكنك التحكم فيما تدفعه، وكيف تستثمر، وما تفعله عند الهبوط.'),
       blocks: [
+        objectives([
+          L('How small yearly fees compound against you', 'كيف تتراكم الرسوم السنوية الصغيرة ضدك'),
+          L('Investing a fixed amount regularly, and rebalancing', 'استثمار مبلغ ثابت بانتظام، وإعادة التوازن'),
+          L('The behaviour mistakes that cost investors most', 'الأخطاء السلوكية الأكثر كلفة على المستثمرين'),
+          L('Why a written plan protects you from yourself', 'لماذا تحميك الخطة المكتوبة من نفسك'),
+        ]),
         html(L(
-          '<p>Karim finally reads the small print. His fund charges <strong>1% a year</strong>; a similar index fund charges 0.1%. “It’s less than one percent,” he shrugs. Say he leaves 10,000 for 30 years at 6% a year before fees. Guess what that small gap costs him.</p>',
-          '<p>قرأ كريم أخيرًا التفاصيل الصغيرة. صندوقه يفرض <strong>1% سنويًا</strong>؛ وصندوق مؤشر مشابه يفرض 0.1%. يهز كتفيه: «أقل من واحد بالمئة». لنفترض أنه ترك 10,000 مدة 30 سنة بعائد 6% سنويًا قبل الرسوم. خمّن كم يكلّفه هذا الفرق الصغير.</p>',
+          '<h3>Small fees, big difference</h3><p>Karim finally reads the small print. His fund charges <strong>1% a year</strong>; a similar index fund charges 0.1%. “It’s less than one percent,” he shrugs. Say he leaves 10,000 for 30 years at 6% a year before fees. Guess what that small gap costs him.</p>',
+          '<h3>رسوم صغيرة وفرق كبير</h3><p>قرأ كريم أخيرًا التفاصيل الصغيرة. صندوقه يفرض <strong>1% سنويًا</strong>؛ وصندوق مؤشر مشابه يفرض 0.1%. يهز كتفيه: «أقل من واحد بالمئة». لنفترض أنه ترك 10,000 مدة 30 سنة بعائد 6% سنويًا قبل الرسوم. خمّن كم يكلّفه هذا الفرق الصغير.</p>',
         )),
         predict(
           L('After 30 years, how much more is in the 0.1% fund?', 'بعد 30 سنة، كم يزيد ما في الصندوق ذي الـ0.1%؟'),
@@ -228,20 +234,9 @@ export const diversification: Module = {
         )),
         exercise('invd-q003'),
         exercise('invd-q010'),
-      ],
-    }),
-    section({
-      id: 'habits',
-      lessons: ['habits'],
-      label: L('Part 4', 'الجزء ٤'),
-      nav: L('Regular investing & rebalancing', 'الاستثمار الدوري وإعادة التوازن'),
-      title: L('Habits that help', 'عادات مفيدة'),
-      standfirst: L('Noor stops guessing the right moment, and lets a habit do it.', 'تتوقف نور عن تخمين اللحظة المناسبة، وتترك العادة تقوم بذلك.'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>Noor doesn’t want to guess when to buy, so she invests <strong>100 every month</strong>, on payday, whatever the market does. In month one the price is 10. In month two the market slumps and it is 5. In month three it is back at 10.</p>',
-          '<p>نور لا تريد أن تخمّن متى تشتري، فهي تستثمر <strong>100 كل شهر</strong> يوم الراتب، مهما فعل السوق. في الشهر الأول كان السعر 10. وفي الشهر الثاني تراجع السوق فصار 5. وفي الشهر الثالث عاد إلى 10.</p>',
+          '<h3>Habits that help</h3><p>Noor doesn’t want to guess when to buy, so she invests <strong>100 every month</strong>, on payday, whatever the market does. In month one the price is 10. In month two the market slumps and it is 5. In month three it is back at 10.</p>',
+          '<h3>عادات مفيدة</h3><p>نور لا تريد أن تخمّن متى تشتري، فهي تستثمر <strong>100 كل شهر</strong> يوم الراتب، مهما فعل السوق. في الشهر الأول كان السعر 10. وفي الشهر الثاني تراجع السوق فصار 5. وفي الشهر الثالث عاد إلى 10.</p>',
         )),
         predict(
           L('How many units does Noor own after three months?', 'كم وحدة تملك نور بعد ثلاثة أشهر؟'),
@@ -273,20 +268,9 @@ export const diversification: Module = {
         )),
         exercise('invd-q004'),
         exercise('invd-q005'),
-      ],
-    }),
-    section({
-      id: 'behaviour',
-      lessons: ['behaviour'],
-      label: L('Part 5', 'الجزء ٥'),
-      nav: L('Behaviour mistakes', 'الأخطاء السلوكية'),
-      title: L('Your biggest risk is often you', 'أكبر خطر عليك غالبًا هو أنت'),
-      standfirst: L('The market falls 30%. What Karim does next matters more than any fund he picked.', 'يهبط السوق 30%. ما يفعله كريم بعدها أهم من أي صندوق اختاره.'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>The whole market falls 30%. Karim’s group chat is in panic: one friend sold everything, another is buying a coin everyone is talking about. Karim checks his app twenty times a day. Most investing mistakes are not about knowledge; they are about <strong>behaviour</strong>.</p>',
-          '<p>يهبط السوق كله 30%. مجموعة أصدقاء كريم في حالة ذعر: أحدهم باع كل شيء، وآخر يشتري عملة يتحدث عنها الجميع. وكريم يتفقد تطبيقه عشرين مرة في اليوم. معظم أخطاء الاستثمار ليست في المعرفة؛ بل في <strong>السلوك</strong>.</p>',
+          '<h3>Your biggest risk is often you</h3><p>The whole market falls 30%. Karim’s group chat is in panic: one friend sold everything, another is buying a coin everyone is talking about. Karim checks his app twenty times a day. Most investing mistakes are not about knowledge; they are about <strong>behaviour</strong>.</p>',
+          '<h3>أكبر خطر عليك غالبًا هو أنت</h3><p>يهبط السوق كله 30%. مجموعة أصدقاء كريم في حالة ذعر: أحدهم باع كل شيء، وآخر يشتري عملة يتحدث عنها الجميع. وكريم يتفقد تطبيقه عشرين مرة في اليوم. معظم أخطاء الاستثمار ليست في المعرفة؛ بل في <strong>السلوك</strong>.</p>',
         )),
         sort(
           L('Does it help or hurt in a fall?', 'هل يفيد أم يضر في وقت الهبوط؟'),
@@ -337,13 +321,14 @@ export const diversification: Module = {
         exercise('invd-q006'),
         exercise('invd-q007'),
         takeaways([
-          L('Diversify across companies, sectors and countries', 'نوّع بين الشركات والقطاعات والدول'),
-          L('Asset allocation sets most of your risk', 'توزيع الأصول يحدد معظم مخاطرتك'),
-          L('Keep costs low — fees compound too', 'أبقِ التكاليف منخفضة — الرسوم تتراكم أيضًا'),
-          L('Invest regularly, rebalance, and don’t panic', 'استثمر بانتظام، وأعد التوازن، ولا تهلع'),
+          L('Keep costs low: fees compound against you.', 'أبقِ التكاليف منخفضة: الرسوم تتراكم ضدك.'),
+          L('Invest a fixed amount regularly; there is no need to guess the right moment.', 'استثمر مبلغًا ثابتًا بانتظام؛ فلا حاجة لتخمين اللحظة المناسبة.'),
+          L('Rebalance now and then to keep the mix you chose.', 'أعد التوازن بين حين وآخر لتحافظ على المزيج الذي اخترته.'),
+          L('Decide what you will do before the market falls, and do not panic.', 'قرّر ما ستفعله قبل أن يهبط السوق، ولا تهلع.'),
         ]),
       ],
     }),
+
     section({
       id: 'practice-rebalance',
       lessons: ['practice-rebalance'],

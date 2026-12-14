@@ -7,7 +7,7 @@ const onboarded = (page: Page, progress?: object) =>
     if (p && !localStorage.getItem('progress:v2')) localStorage.setItem('progress:v2', JSON.stringify(p))
   }, progress)
 
-const basics = ['why', 'compounding', 'risk-return', 'ready', 'practice-first-buy'].map((l) => `investing/basics/${l}`)
+const basics = ['why', 'risk-return', 'practice-first-buy'].map((l) => `investing/basics/${l}`)
 
 test('a first visit to Me shows one welcome card, not a row of zeros', async ({ page }) => {
   await onboarded(page)
@@ -22,7 +22,7 @@ test('the name typed on Me shows there and on certificates; lessons done count t
   // Two other-course lessons in the saved list must not count on Investing's Me
   await onboarded(page, { bank: 1000, lessonsDone: [...basics, 'other/x/1', 'other/x/2'], completed: Object.fromEntries(basics.map((k) => [k, '2026-11-02'])) })
   await page.goto('me')
-  await expect(page.getByText('lessons done').locator('..')).toContainText('5')
+  await expect(page.getByText('lessons done').locator('..')).toContainText('3')
   await page.getByRole('button', { name: 'Add your name' }).click()
   await page.getByRole('textbox', { name: 'Your name' }).fill('Layla')
   await page.getByRole('button', { name: 'Save' }).click()
@@ -40,7 +40,7 @@ test('share slides of a locked lesson stay behind the guest gate, and slides are
   await page.goto('share/investing/basics/why?slide=1&lang=en')
   await expect(page.locator('[data-ready]')).toBeVisible()
   await expect(page.locator('meta[name="robots"][content="noindex"]')).toHaveCount(1)
-  await page.goto('share/investing/asset-classes/stocks?slide=1&lang=en&quiz=1')
+  await page.goto('share/investing/asset-classes/funds?slide=1&lang=en&quiz=1')
   await expect(page.getByRole('heading', { name: 'Create a free account to keep learning' })).toBeVisible()
   await expect(page.locator('[data-ready]')).toHaveCount(0)
 })

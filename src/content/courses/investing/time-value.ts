@@ -2,7 +2,7 @@
 // Markets and assets, unit 7: the maths under every price. Noor (نور) and Karim (كريم) learn to move money through
 // time: present value, streams of payments, loans and the retirement sum.
 import type { Module } from '../../types'
-import { L, box, choice, cover, diagram, exercise, formula, html, keyIdea, mcq, myth, predict, section, sort, takeaways } from '../../helpers'
+import { L, box, choice, cover, diagram, exercise, formula, html, keyIdea, mcq, myth, objectives, predict, section, sort, takeaways } from '../../helpers'
 
 const W = 'time-value'
 const P = 'invt'
@@ -63,15 +63,19 @@ export const timeValue: Module = {
     section({
       id: 'present-value',
       lessons: ['present-value'],
-      label: L('Intro', 'مقدمة'),
-      nav: L('Present and future value', 'القيمة الحالية والمستقبلية'),
-      title: L('1,000 now or 1,100 later?', '1,000 الآن أم 1,100 لاحقًا؟'),
-      standfirst: L('Money has a date on it. Here is how to compare amounts paid at different times.', 'للمال تاريخ. إليك كيف تقارن مبالغ تُدفع في أوقات مختلفة.'),
-      time: L('5 min', '5 دقائق'),
+      label: L('Lesson 1', 'الدرس 1'),
+      nav: L('Present value and streams of payments', 'القيمة الحالية وسلاسل الدفعات'),
+      title: L('Money has a date: present value and annuities', 'للمال تاريخ: القيمة الحالية والدفعات المتساوية'),
+      standfirst: L('How to compare money paid at different times, one amount or a whole stream.', 'كيف تقارن مالًا يُدفع في أوقات مختلفة، مبلغًا واحدًا أو سلسلة كاملة.'),
       blocks: [
+        objectives([
+          L('Why money today is worth more than the same money later', 'لماذا يساوي المال اليوم أكثر من المبلغ نفسه لاحقًا'),
+          L('How to grow money forward and discount it back', 'كيف تنمّي المال إلى الأمام وتخصمه إلى الوراء'),
+          L('How to value an annuity and a perpetuity', 'كيف تقيّم سلسلة دفعات متساوية ودفعة دائمة'),
+        ]),
         html(L(
-          '<p>Noor sells her old car. The buyer offers two deals: <strong>1,000 now</strong>, or <strong>1,100 in two years</strong>. “An extra 100 just for waiting,” says Karim. “Easy choice.” Noor’s savings account pays 6% a year, and she is not sure the extra 100 is worth the wait.</p>',
-          '<p>تبيع نور سيارتها القديمة. يعرض المشتري صفقتين: <strong>1,000 الآن</strong>، أو <strong>1,100 بعد سنتين</strong>. يقول كريم: «100 إضافية مقابل الانتظار فقط. الخيار سهل». حساب التوفير لدى نور يدفع 6% سنويًا، وهي ليست متأكدة أن الـ100 الإضافية تستحق الانتظار.</p>',
+          '<h3>1,000 now or 1,100 later?</h3><p>Noor sells her old car. The buyer offers two deals: <strong>1,000 now</strong>, or <strong>1,100 in two years</strong>. “An extra 100 just for waiting,” says Karim. “Easy choice.” Noor’s savings account pays 6% a year, and she is not sure the extra 100 is worth the wait.</p>',
+          '<h3>1,000 الآن أم 1,100 لاحقًا؟</h3><p>تبيع نور سيارتها القديمة. يعرض المشتري صفقتين: <strong>1,000 الآن</strong>، أو <strong>1,100 بعد سنتين</strong>. يقول كريم: «100 إضافية مقابل الانتظار فقط. الخيار سهل». حساب التوفير لدى نور يدفع 6% سنويًا، وهي ليست متأكدة أن الـ100 الإضافية تستحق الانتظار.</p>',
         )),
         predict(
           L('Which deal is worth more to Noor today?', 'أي الصفقتين تساوي أكثر لنور اليوم؟'),
@@ -120,20 +124,9 @@ export const timeValue: Module = {
         exercise('invt-q002'),
         exercise('invt-q003'),
         exercise('invt-q004'),
-      ],
-    }),
-    section({
-      id: 'annuities',
-      lessons: ['annuities'],
-      label: L('Part 1', 'الجزء ١'),
-      nav: L('Annuities and perpetuities', 'الدفعات المتساوية والدائمة'),
-      title: L('Streams of payments', 'سلاسل الدفعات'),
-      standfirst: L('Karim wins a prize and must choose how to be paid.', 'يفوز كريم بجائزة وعليه أن يختار طريقة الدفع.'),
-      time: L('5 min', '5 دقائق'),
-      blocks: [
         html(L(
-          '<p>Karim wins a writing competition run by a large, reliable foundation. He must choose how to be paid: <strong>8,000 now</strong>, <strong>500 a year for 20 years</strong>, or <strong>500 a year forever</strong>, passed on to his heirs. Money elsewhere earns about 5% a year at similar risk.</p>',
-          '<p>يفوز كريم بمسابقة كتابة تنظمها مؤسسة كبيرة موثوقة. عليه أن يختار طريقة الدفع: <strong>8,000 الآن</strong>، أو <strong>500 كل عام لمدة 20 سنة</strong>، أو <strong>500 كل عام إلى الأبد</strong> تنتقل إلى ورثته. والمال في مكان آخر يربح نحو 5% سنويًا بمخاطرة مماثلة.</p>',
+          '<h3>Streams of payments</h3><p>Karim wins a writing competition run by a large, reliable foundation. He must choose how to be paid: <strong>8,000 now</strong>, <strong>500 a year for 20 years</strong>, or <strong>500 a year forever</strong>, passed on to his heirs. Money elsewhere earns about 5% a year at similar risk.</p>',
+          '<h3>سلاسل الدفعات</h3><p>يفوز كريم بمسابقة كتابة تنظمها مؤسسة كبيرة موثوقة. عليه أن يختار طريقة الدفع: <strong>8,000 الآن</strong>، أو <strong>500 كل عام لمدة 20 سنة</strong>، أو <strong>500 كل عام إلى الأبد</strong> تنتقل إلى ورثته. والمال في مكان آخر يربح نحو 5% سنويًا بمخاطرة مماثلة.</p>',
         )),
         choice(L('Which prize would you take?', 'أي جائزة كنت ستختار؟'), [
           [
@@ -185,20 +178,31 @@ export const timeValue: Module = {
         )),
         exercise('invt-q005'),
         exercise('invt-q006'),
+        takeaways([
+          L('To compare money at different dates, move it to one date.', 'لمقارنة المال في تواريخ مختلفة، انقله إلى تاريخ واحد.'),
+          L('FV = PV × (1 + r) ^ n; PV = FV ÷ (1 + r) ^ n.', 'FV = PV × (1 + r) ^ n؛ وPV = FV ÷ (1 + r) ^ n.'),
+          L('A stream of payments is worth the sum of their present values.', 'سلسلة الدفعات تساوي مجموع قيمها الحالية.'),
+          L('A perpetuity is worth C ÷ r; far-off payments count for little today.', 'الدفعة الدائمة تساوي C ÷ r، والدفعات البعيدة لا تساوي إلا القليل اليوم.'),
+        ]),
       ],
     }),
+
     section({
       id: 'loans',
       lessons: ['loans'],
-      label: L('Part 2', 'الجزء ٢'),
-      nav: L('Loans and mortgages', 'القروض والرهون العقارية'),
-      title: L('What a loan really costs', 'كم يكلّف القرض فعلًا'),
-      standfirst: L('Noor looks at a home loan, and at where her payments go.', 'تدرس نور قرض سكن، وإلى أين تذهب أقساطها.'),
-      time: L('5 min', '5 دقائق'),
+      label: L('Lesson 2', 'الدرس 2'),
+      nav: L('Loans and the retirement sum', 'القروض ومبلغ التقاعد'),
+      title: L('Putting it to work: loans and retirement', 'التطبيق: القروض والتقاعد'),
+      standfirst: L('Where loan payments go, and how much a retirement needs, with the same tools.', 'إلى أين تذهب أقساط القرض، وكم يحتاج التقاعد، بالأدوات نفسها.'),
       blocks: [
+        objectives([
+          L('How a loan’s payments split into interest and principal', 'كيف تنقسم أقساط القرض إلى فائدة وأصل'),
+          L('Why the rate and the length drive a loan’s total cost', 'لماذا يحدد المعدل والمدة التكلفة الإجمالية للقرض'),
+          L('How to work out a retirement pot, and the saving that reaches it', 'كيف تحسب مبلغ التقاعد، والادخار الذي يوصلك إليه'),
+        ]),
         html(L(
-          '<p>Noor finds a small flat. The bank will lend her <strong>200,000 at 6% a year for 25 years</strong>, repaid in equal yearly payments. (Real home loans are usually paid monthly; the idea is the same.) The bank’s leaflet shows the payment, but not the total she will hand over.</p>',
-          '<p>تجد نور شقة صغيرة. سيقرضها البنك <strong>200,000 بفائدة 6% سنويًا لمدة 25 سنة</strong>، تُسدَّد بأقساط سنوية متساوية. (قروض السكن الحقيقية تُسدَّد عادةً شهريًا؛ والفكرة نفسها.) تعرض نشرة البنك القسط، لكنها لا تعرض المجموع الذي ستدفعه.</p>',
+          '<h3>What a loan really costs</h3><p>Noor finds a small flat. The bank will lend her <strong>200,000 at 6% a year for 25 years</strong>, repaid in equal yearly payments. (Real home loans are usually paid monthly; the idea is the same.) The bank’s leaflet shows the payment, but not the total she will hand over.</p>',
+          '<h3>كم يكلّف القرض فعلًا</h3><p>تجد نور شقة صغيرة. سيقرضها البنك <strong>200,000 بفائدة 6% سنويًا لمدة 25 سنة</strong>، تُسدَّد بأقساط سنوية متساوية. (قروض السكن الحقيقية تُسدَّد عادةً شهريًا؛ والفكرة نفسها.) تعرض نشرة البنك القسط، لكنها لا تعرض المجموع الذي ستدفعه.</p>',
         )),
         predict(
           L('In total, about how much will Noor pay the bank over 25 years?', 'كم ستدفع نور للبنك تقريبًا في المجموع خلال 25 سنة؟'),
@@ -241,20 +245,9 @@ export const timeValue: Module = {
         )),
         exercise('invt-q007'),
         exercise('invt-q008'),
-      ],
-    }),
-    section({
-      id: 'retirement-math',
-      lessons: ['retirement-math'],
-      label: L('Part 3', 'الجزء ٣'),
-      nav: L('The retirement sum', 'مبلغ التقاعد'),
-      title: L('How much is enough, and how much a year?', 'كم يكفي، وكم كل عام؟'),
-      standfirst: L('Karim works out his retirement in two steps.', 'يحسب كريم تقاعده على خطوتين.'),
-      time: L('5 min', '5 دقائق'),
-      blocks: [
         html(L(
-          '<p>Karim is 35. He hopes to stop work at 65 and spend <strong>30,000 a year for 25 years</strong> from his savings, in today’s money. He assumes his investments earn <strong>4% a year after inflation</strong>. “Easy,” he says. “30,000 times 25 is 750,000. That is my target.”</p>',
-          '<p>كريم عمره 35 سنة. يأمل أن يتوقف عن العمل في 65 وأن ينفق <strong>30,000 كل عام لمدة 25 سنة</strong> من مدخراته، بقيمة مال اليوم. ويفترض أن استثماراته تربح <strong>4% سنويًا بعد التضخم</strong>. يقول: «سهلة. 30,000 ضرب 25 تساوي 750,000. هذا هدفي».</p>',
+          '<h3>How much is enough, and how much a year?</h3><p>Karim is 35. He hopes to stop work at 65 and spend <strong>30,000 a year for 25 years</strong> from his savings, in today’s money. He assumes his investments earn <strong>4% a year after inflation</strong>. “Easy,” he says. “30,000 times 25 is 750,000. That is my target.”</p>',
+          '<h3>كم يكفي، وكم كل عام؟</h3><p>كريم عمره 35 سنة. يأمل أن يتوقف عن العمل في 65 وأن ينفق <strong>30,000 كل عام لمدة 25 سنة</strong> من مدخراته، بقيمة مال اليوم. ويفترض أن استثماراته تربح <strong>4% سنويًا بعد التضخم</strong>. يقول: «سهلة. 30,000 ضرب 25 تساوي 750,000. هذا هدفي».</p>',
         )),
         myth(
           L('To spend 30,000 a year for 25 years, Karim needs 750,000 on the day he retires.', 'لينفق 30,000 كل عام لمدة 25 سنة، يحتاج كريم إلى 750,000 يوم تقاعده.'),
@@ -307,11 +300,10 @@ export const timeValue: Module = {
         exercise('invt-q009'),
         exercise('invt-q010'),
         takeaways([
-          L('Money today is worth more than the same money later', 'المال اليوم يساوي أكثر من المبلغ نفسه لاحقًا'),
-          L('FV = PV × (1 + r) ^ n; PV = FV ÷ (1 + r) ^ n', 'FV = PV × (1 + r) ^ n؛ وPV = FV ÷ (1 + r) ^ n'),
-          L('A perpetuity is worth C ÷ r; an annuity is the sum of discounted payments', 'الدفعة الدائمة تساوي C ÷ r؛ وسلسلة الدفعات مجموع دفعاتها المخصومة'),
-          L('Early loan payments are mostly interest; shorter loans cost less in total', 'الأقساط الأولى للقرض فائدة في معظمها؛ والقروض الأقصر أقل تكلفة إجمالًا'),
-          L('A retirement plan is two annuities, and starting early does most of the work', 'خطة التقاعد سلسلتا دفعات، والبدء المبكر يقوم بمعظم العمل'),
+          L('A loan’s payments are an annuity worth the amount borrowed.', 'أقساط القرض سلسلة دفعات تساوي المبلغ المقترض.'),
+          L('Early payments are mostly interest; shorter loans cost less in total.', 'الأقساط الأولى فائدة في معظمها، والقروض الأقصر أقل تكلفة إجمالًا.'),
+          L('The retirement pot is the present value of the spending it must cover.', 'مبلغ التقاعد هو القيمة الحالية للإنفاق الذي عليه أن يغطيه.'),
+          L('The saving is what grows into that pot, and starting early does most of the work.', 'والادخار هو ما ينمو إلى ذلك المبلغ، والبدء المبكر يقوم بمعظم العمل.'),
         ]),
       ],
     }),

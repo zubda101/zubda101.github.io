@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { openSimulator, withPractice } from './practice'
-import { answerActivity } from './activity'
+import { answerActivity, readOn } from './activity'
 
 const onboarded = (page: Page, extra: Record<string, string> = {}) =>
   page.addInitScript((items) => {
@@ -8,7 +8,7 @@ const onboarded = (page: Page, extra: Record<string, string> = {}) =>
     for (const [k, v] of Object.entries(items)) if (!localStorage.getItem(k)) localStorage.setItem(k, v)
   }, extra)
 
-const basicsDone = ['why', 'compounding', 'risk-return', 'ready', 'practice-first-buy'].map((l) => `investing/basics/${l}`)
+const basicsDone = ['why', 'risk-return', 'practice-first-buy'].map((l) => `investing/basics/${l}`)
 
 test('Daily review: a missed question shows a card on Learn that opens the review', async ({ page }) => {
   await onboarded(page, { 'progress:v2': JSON.stringify({ bank: 1000, answers: { 'invb-q001': { selected: 1, correct: false } } }) })
@@ -65,11 +65,11 @@ test('simulator: a season goal, the yearly recap, and rebalancing to an example 
   await page.clock.fastForward(7 * 24 * 3600_000 + 5 * 60_000)
   const recap = page.getByRole('heading', { name: 'Year 1 is over' })
   for (let i = 0; i < 6 && !(await recap.isVisible()); i++) {
-    await page.getByRole('button', { name: 'Continue' }).click()
+    await page.getByRole('button', { name: 'Continue', exact: true }).click()
     await page.waitForTimeout(150)
   }
   await expect(recap).toBeVisible()
-  await page.getByRole('button', { name: 'Continue' }).click()
+  await page.getByRole('button', { name: 'Continue', exact: true }).click()
   await expect(recap).toHaveCount(0)
   await page.getByRole('button', { name: 'Choose a mix' }).click()
   await page.getByRole('radio', { name: /Balanced/ }).click()
@@ -92,9 +92,9 @@ test('installable and offline: the service worker keeps lessons available withou
   await page.reload()
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
   await context.setOffline(true)
-  await page.goto('course/investing/basics/learn/compounding')
+  await page.goto('course/investing/basics/learn/why')
   // The lesson itself, not just the app shell (its scripts come from the precache)
-  await expect(page.getByText('Compounding: returns on your returns')).toBeVisible()
+  await expect(page.getByText('Why invest: inflation and compounding')).toBeVisible()
   await context.setOffline(false)
 })
 
@@ -152,25 +152,24 @@ test('the daily study reminder can be switched on and given a time', async ({ pa
   expect(saved).toMatchObject({ on: true, hour: 8 })
 })
 
-test('a lesson can go back a step; an answered question stays answered (read-only)', async ({ page }) => {
+test('a lesson reads on as one page; an answered question stays on it, read-only', async ({ page }) => {
   await onboarded(page, { 'progress:v2': JSON.stringify({ bank: 1000 }) })
   await page.goto('course/investing/basics/learn/why')
-  await expect(page.getByRole('button', { name: 'Previous step' })).toHaveCount(0) // nothing before the first step
-  await answerActivity(page) // the first step opens on a guess
-  await page.getByRole('button', { name: 'Next', exact: true }).click()
-  await page.getByRole('button', { name: 'Previous step' }).click()
-  await expect(page.getByRole('button', { name: 'Previous step' })).toHaveCount(0)
-  // Walk to the first question and answer it right (the right option is marked by its id in the content: answer 0)
-  for (let i = 0; i < 8 && (await page.getByRole('radio').count()) === 0; i++) {
+  await expect(page.getByRole('button', { name: 'Previous step' })).toHaveCount(0) // a page, not cards: no back arrow
+  // Read on to the first question and answer it right (trying each option in turn)
+  const check = page.getByRole('button', { name: 'Check answer' })
+  for (let i = 0; i < 8 && !(await check.isVisible()); i++) {
     await answerActivity(page)
-    await page.getByRole('button', { name: 'Next', exact: true }).click()
+    await readOn(page).click()
   }
-  const radios = page.getByRole('radio')
+  const step = page.locator('section[aria-current="step"]')
+  const id = await step.getAttribute('id')
+  const radios = step.getByRole('radio')
   const n = await radios.count()
   let right = 0
   for (let i = 0; i < n; i++) {
     await radios.nth(i).click()
-    await page.getByRole('button', { name: 'Check' }).click()
+    await check.click()
     const tryAgain = page.getByRole('button', { name: 'Try again' })
     await page.waitForTimeout(200)
     if (!(await tryAgain.isVisible())) {
@@ -179,11 +178,10 @@ test('a lesson can go back a step; an answered question stays answered (read-onl
     }
     await tryAgain.click()
   }
-  await page.getByRole('button', { name: /Continue|Next/ }).last().click()
-  // Back to the answered question: it shows read-only, as answered
-  await page.getByRole('button', { name: 'Previous step' }).click()
-  await expect(radios.nth(right)).toBeDisabled()
-  await expect(page.getByRole('button', { name: 'Check' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Continue', exact: true }).click()
+  // The next step is the current one; the answered question stays above it, read-only, as answered
+  await expect(page.locator(`#${id}`)).not.toHaveAttribute('aria-current', 'step')
+  await expect(page.locator(`#${id}`).getByRole('radio').nth(right)).toBeDisabled()
 })
 
 test('the Learn header keeps the course name, streak and money on one row at 320px', async ({ page }) => {

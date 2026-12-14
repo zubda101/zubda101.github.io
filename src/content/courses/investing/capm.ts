@@ -2,7 +2,7 @@
 // Portfolio science, unit 13: the capital asset pricing model and factor models. Noor (نور) and Karim (كريم) ask
 // what the best risky portfolio is if everyone uses the same maths, and which risks earn a reward.
 import type { Module } from '../../types'
-import { L, box, cover, diagram, exercise, formula, html, keyIdea, mcq, myth, predict, section, table, takeaways } from '../../helpers'
+import { L, box, cover, diagram, exercise, formula, html, keyIdea, mcq, myth, objectives, predict, section, table, takeaways } from '../../helpers'
 
 const W = 'capm'
 const P = 'invcm'
@@ -71,15 +71,20 @@ export const capm: Module = {
     section({
       id: 'market-portfolio',
       lessons: ['market-portfolio'],
-      label: L('Intro', 'مقدمة'),
-      nav: L('The market portfolio', 'محفظة السوق'),
-      title: L('If everyone did the maths', 'لو أجرى الجميع الحساب'),
-      standfirst: L('The capital asset pricing model, and why it favours holding the whole market.', 'نموذج تسعير الأصول الرأسمالية، ولماذا يفضّل امتلاك السوق كله.'),
-      time: L('6 min', '6 دقائق'),
+      label: L('Lesson 1', 'الدرس 1'),
+      nav: L('The market portfolio and beta', 'محفظة السوق وبيتا'),
+      title: L('The capital asset pricing model', 'نموذج تسعير الأصول الرأسمالية'),
+      standfirst: L('If everyone did the maths, everyone would hold the market, and beta would set each share’s return.', 'لو أجرى الجميع الحساب، لملك الجميع السوق، ولحدّدت بيتا عائد كل سهم.'),
       blocks: [
+        objectives([
+          L('Why, in the CAPM, everyone holds the market portfolio', 'لماذا يملك الجميع محفظة السوق في نموذج CAPM'),
+          L('What the market risk premium is', 'ما علاوة مخاطرة السوق'),
+          L('What beta measures, and how it sets expected return', 'ماذا تقيس بيتا، وكيف تحدد العائد المتوقع'),
+          L('What alpha means', 'ما معنى ألفا'),
+        ]),
         html(L(
-          '<p>Karim has a thought experiment. “Suppose every investor used Noor’s method: the same forecasts, the same safe rate, each choosing the risky mix with the best Sharpe ratio. They would all pick the <strong>same risky portfolio</strong>.” Noor nods. “Then which portfolio would it have to be?”</p>',
-          '<p>لدى كريم تجربة ذهنية. «لنفترض أن كل مستثمر استخدم طريقة نور: التوقعات نفسها والمعدل الآمن نفسه، وكل منهم يختار المزيج الخطر ذا أفضل نسبة شارب. سيختارون جميعًا <strong>المحفظة الخطرة نفسها</strong>». تومئ نور: «فأي محفظة يجب أن تكون؟»</p>',
+          '<h3>If everyone did the maths</h3><p>Karim has a thought experiment. “Suppose every investor used Noor’s method: the same forecasts, the same safe rate, each choosing the risky mix with the best Sharpe ratio. They would all pick the <strong>same risky portfolio</strong>.” Noor nods. “Then which portfolio would it have to be?”</p>',
+          '<h3>لو أجرى الجميع الحساب</h3><p>لدى كريم تجربة ذهنية. «لنفترض أن كل مستثمر استخدم طريقة نور: التوقعات نفسها والمعدل الآمن نفسه، وكل منهم يختار المزيج الخطر ذا أفضل نسبة شارب. سيختارون جميعًا <strong>المحفظة الخطرة نفسها</strong>». تومئ نور: «فأي محفظة يجب أن تكون؟»</p>',
         )),
         predict(
           L('If every investor held the same risky portfolio, what would it have to be?', 'لو امتلك كل المستثمرين المحفظة الخطرة نفسها، فماذا يجب أن تكون؟'),
@@ -119,20 +124,9 @@ export const capm: Module = {
         exercise('invcm-q001'),
         exercise('invcm-q002'),
         exercise('invcm-q003'),
-      ],
-    }),
-    section({
-      id: 'beta',
-      lessons: ['beta'],
-      label: L('Part 1', 'الجزء ١'),
-      nav: L('Beta and expected return', 'بيتا والعائد المتوقع'),
-      title: L('Beta: the only risk that pays', 'بيتا: المخاطرة الوحيدة التي تدفع'),
-      standfirst: L('A calm water company and a jumpy tech firm, priced by one line.', 'شركة مياه هادئة وشركة تقنية متقلبة، يسعّرهما خط واحد.'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>Noor compares <strong>Oasis Water (fictional)</strong> and <strong>Desert Tech (fictional)</strong>. When the market moves 10%, Oasis Water tends to move about 5%, and Desert Tech about <strong>15%</strong>. The safe rate is <strong>3%</strong>, and investors expect the market to pay <strong>5%</strong> more than that.</p>',
-          '<p>تقارن نور بين <strong>أوايسس ووتر (خيالية)</strong> و<strong>ديزرت تك (خيالية)</strong>. حين يتحرك السوق 10%، تميل أوايسس ووتر إلى التحرك نحو 5%، وديزرت تك نحو <strong>15%</strong>. المعدل الآمن <strong>3%</strong>، ويتوقع المستثمرون أن يدفع السوق <strong>5%</strong> أكثر منه.</p>',
+          '<h3>Beta: the only risk that pays</h3><p>Noor compares <strong>Oasis Water (fictional)</strong> and <strong>Desert Tech (fictional)</strong>. When the market moves 10%, Oasis Water tends to move about 5%, and Desert Tech about <strong>15%</strong>. The safe rate is <strong>3%</strong>, and investors expect the market to pay <strong>5%</strong> more than that.</p>',
+          '<h3>بيتا: المخاطرة الوحيدة التي تدفع</h3><p>تقارن نور بين <strong>أوايسس ووتر (خيالية)</strong> و<strong>ديزرت تك (خيالية)</strong>. حين يتحرك السوق 10%، تميل أوايسس ووتر إلى التحرك نحو 5%، وديزرت تك نحو <strong>15%</strong>. المعدل الآمن <strong>3%</strong>، ويتوقع المستثمرون أن يدفع السوق <strong>5%</strong> أكثر منه.</p>',
         )),
         predict(
           L('What return should Desert Tech be expected to offer?', 'ما العائد الذي ينبغي أن يُتوقع من ديزرت تك؟'),
@@ -172,20 +166,31 @@ export const capm: Module = {
         exercise('invcm-q004'),
         exercise('invcm-q005'),
         exercise('invcm-q006'),
+        takeaways([
+          L('In the CAPM everyone holds the market portfolio, plus some safety.', 'في نموذج CAPM يملك الجميع محفظة السوق، مع بعض الأمان.'),
+          L('A low-cost fund that tracks the whole market is efficient.', 'الصندوق منخفض التكلفة الذي يتتبع السوق كله كفء.'),
+          L('Expected return = safe rate + beta × market risk premium.', 'العائد المتوقع = المعدل الآمن + بيتا × علاوة مخاطرة السوق.'),
+          L('Alpha is return above the line; it tends not to last.', 'ألفا هي العائد فوق الخط، ونادرًا ما تدوم.'),
+        ]),
       ],
     }),
+
     section({
       id: 'capm-test',
       lessons: ['capm-test'],
-      label: L('Part 2', 'الجزء ٢'),
-      nav: L('Testing the CAPM', 'اختبار النموذج'),
-      title: L('Does the CAPM pass the test?', 'هل ينجح النموذج في الاختبار؟'),
-      standfirst: L('Researchers sort shares by beta and check the line against the data.', 'يرتّب الباحثون الأسهم حسب بيتا ويقارنون الخط بالبيانات.'),
-      time: L('6 min', '6 دقائق'),
+      label: L('Lesson 2', 'الدرس 2'),
+      nav: L('Testing the model, and more factors', 'اختبار النموذج، وعوامل أكثر'),
+      title: L('Does the CAPM hold, and what came next?', 'هل يصمد النموذج، وماذا جاء بعده؟'),
+      standfirst: L('What the tests found, why the model is still used, and the factors added to it.', 'ماذا وجدت الاختبارات، ولماذا ما زال النموذج مستخدمًا، والعوامل التي أُضيفت إليه.'),
       blocks: [
+        objectives([
+          L('How researchers test the CAPM with zero-cost portfolios', 'كيف يختبر الباحثون النموذج بمحافظ صفرية التكلفة'),
+          L('What the tests found, and why companies still use the model', 'ماذا وجدت الاختبارات، ولماذا ما زالت الشركات تستخدم النموذج'),
+          L('The size and value factors, and the Fama–French three-factor model', 'عاملا الحجم والقيمة، ونموذج فاما وفرنش ثلاثي العوامل'),
+        ]),
         html(L(
-          '<p>Karim wants proof. “The CAPM says a higher beta means a higher return. Has anyone checked?” Noor finds that researchers have, since the 1970s. They sort shares into groups by beta, from the calmest to the jumpiest, then compare each group’s average return with the line the model predicts.</p>',
-          '<p>يريد كريم دليلًا: «يقول نموذج CAPM إن البيتا الأعلى تعني عائدًا أعلى. هل تحقق أحد من ذلك؟» تجد نور أن الباحثين فعلوا منذ سبعينيات القرن الماضي. يرتّبون الأسهم في مجموعات حسب بيتا، من الأهدأ إلى الأكثر تقلبًا، ثم يقارنون متوسط عائد كل مجموعة بالخط الذي يتوقعه النموذج.</p>',
+          '<h3>Does the CAPM pass the test?</h3><p>Karim wants proof. “The CAPM says a higher beta means a higher return. Has anyone checked?” Noor finds that researchers have, since the 1970s. They sort shares into groups by beta, from the calmest to the jumpiest, then compare each group’s average return with the line the model predicts.</p>',
+          '<h3>هل ينجح النموذج في الاختبار؟</h3><p>يريد كريم دليلًا: «يقول نموذج CAPM إن البيتا الأعلى تعني عائدًا أعلى. هل تحقق أحد من ذلك؟» تجد نور أن الباحثين فعلوا منذ سبعينيات القرن الماضي. يرتّبون الأسهم في مجموعات حسب بيتا، من الأهدأ إلى الأكثر تقلبًا، ثم يقارنون متوسط عائد كل مجموعة بالخط الذي يتوقعه النموذج.</p>',
         )),
         predict(
           L('US shares sorted by beta, 1963 to 1990: how did average returns change as beta rose?', 'أسهم أمريكية مرتّبة حسب بيتا من 1963 إلى 1990: كيف تغيّر متوسط العائد مع ارتفاع بيتا؟'),
@@ -229,20 +234,9 @@ export const capm: Module = {
         exercise('invcm-q010'),
         exercise('invcm-q011'),
         exercise('invcm-q012'),
-      ],
-    }),
-    section({
-      id: 'factors',
-      lessons: ['factors'],
-      label: L('Part 3', 'الجزء ٣'),
-      nav: L('Multi-factor models', 'نماذج العوامل المتعددة'),
-      title: L('More than one kind of risk', 'أكثر من نوع واحد من المخاطرة'),
-      standfirst: L('Size, value and the Fama–French three-factor model.', 'الحجم والقيمة ونموذج فاما وفرنش ثلاثي العوامل.'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>Karim reads that, over long periods, <strong>small companies</strong> and <strong>cheap companies</strong>, priced low compared with the value in their accounts, have earned more than their betas predict. “So beta is not the whole story,” he says. Noor points out that the extra return may pay for risks of its own.</p>',
-          '<p>يقرأ كريم أن <strong>الشركات الصغيرة</strong> و<strong>الشركات الرخيصة</strong>، ذات الأسعار المنخفضة قياسًا بالقيمة في حساباتها، حققت على مدى طويل أكثر مما تتوقعه بيتا. يقول: «إذن بيتا ليست القصة كلها». وتشير نور إلى أن العائد الإضافي قد يكون ثمنًا لمخاطر خاصة به.</p>',
+          '<h3>More than one kind of risk</h3><p>Karim reads that, over long periods, <strong>small companies</strong> and <strong>cheap companies</strong>, priced low compared with the value in their accounts, have earned more than their betas predict. “So beta is not the whole story,” he says. Noor points out that the extra return may pay for risks of its own.</p>',
+          '<h3>أكثر من نوع واحد من المخاطرة</h3><p>يقرأ كريم أن <strong>الشركات الصغيرة</strong> و<strong>الشركات الرخيصة</strong>، ذات الأسعار المنخفضة قياسًا بالقيمة في حساباتها، حققت على مدى طويل أكثر مما تتوقعه بيتا. يقول: «إذن بيتا ليست القصة كلها». وتشير نور إلى أن العائد الإضافي قد يكون ثمنًا لمخاطر خاصة به.</p>',
         )),
         myth(
           L('Beta alone explains why some shares earn more than others.', 'بيتا وحدها تفسّر لماذا تكسب بعض الأسهم أكثر من غيرها.'),
@@ -290,12 +284,10 @@ export const capm: Module = {
         exercise('invcm-q008'),
         exercise('invcm-q009'),
         takeaways([
-          L('In the CAPM everyone holds the market portfolio, plus some safety', 'في نموذج CAPM يملك الجميع محفظة السوق، مع بعض الأمان'),
-          L('A low-cost fund tracking the whole market is efficient', 'الصندوق منخفض التكلفة الذي يتتبع السوق كله كفء'),
-          L('Expected return = safe rate + beta × market risk premium', 'العائد المتوقع = المعدل الآمن + بيتا × علاوة مخاطرة السوق'),
-          L('Alpha is return above the line; it tends not to last', 'ألفا هي العائد فوق الخط؛ ونادرًا ما تدوم'),
-          L('Tests find the line flatter than predicted, but it stays the standard tool', 'تجد الاختبارات الخط أكثر استواءً من المتوقع، لكنه يبقى الأداة المعتمدة'),
-          L('Fama–French adds size and value; factor premiums come and go', 'فاما وفرنش يضيفان الحجم والقيمة؛ وعلاوات العوامل تأتي وتذهب'),
+          L('Tests find the line flatter than the CAPM predicts.', 'تجد الاختبارات الخط أكثر استواءً مما يتوقعه النموذج.'),
+          L('It stays the standard tool: treat it as a benchmark, not a law.', 'لكنه يبقى الأداة المعتمدة: عامِله معيارًا للمقارنة، لا قانونًا.'),
+          L('Fama–French adds size and value to the market; factor premiums come and go.', 'يضيف فاما وفرنش الحجم والقيمة إلى السوق، وعلاوات العوامل تأتي وتذهب.'),
+          L('Extra expected return still comes with risk you cannot diversify away.', 'ما زال العائد المتوقع الإضافي يأتي مع مخاطرة لا يمكن إزالتها بالتنويع.'),
         ]),
       ],
     }),

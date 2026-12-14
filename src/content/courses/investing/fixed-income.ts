@@ -2,7 +2,7 @@
 // Markets and assets, unit 8: bonds up close. Noor (نور) follows her savings through the financial system; Karim
 // (كريم) prices bills and bonds and meets credit risk.
 import type { Module } from '../../types'
-import { L, box, cover, diagram, exercise, formula, html, keyIdea, mcq, myth, predict, section, sort, table, takeaways } from '../../helpers'
+import { L, box, cover, diagram, exercise, formula, html, keyIdea, mcq, myth, objectives, predict, section, sort, table, takeaways } from '../../helpers'
 
 const W = 'fixed-income'
 const P = 'invf'
@@ -67,15 +67,20 @@ export const fixedIncome: Module = {
     section({
       id: 'financial-system',
       lessons: ['financial-system'],
-      label: L('Intro', 'مقدمة'),
-      nav: L('The financial system', 'النظام المالي'),
-      title: L('Where your savings go', 'إلى أين تذهب مدخراتك'),
-      standfirst: L('Noor’s deposit becomes a baker’s oven. Real assets, financial assets and the money market.', 'وديعة نور تصبح فرن خبّاز. الأصول الحقيقية والأصول المالية وسوق النقد.'),
-      time: L('5 min', '5 دقائق'),
+      label: L('Lesson 1', 'الدرس 1'),
+      nav: L('The financial system and bills', 'النظام المالي والأذونات'),
+      title: L('Where savings go, and bonds that pay once', 'إلى أين تذهب المدخرات، وسندات تدفع مرة واحدة'),
+      standfirst: L('Real and financial assets, the money market, and how to price a single future payment.', 'الأصول الحقيقية والمالية، وسوق النقد، وكيف تسعّر دفعة مستقبلية واحدة.'),
       blocks: [
+        objectives([
+          L('The difference between real assets and financial assets', 'الفرق بين الأصول الحقيقية والأصول المالية'),
+          L('How the financial system moves savings to those who can use them', 'كيف ينقل النظام المالي المدخرات إلى من يستطيع تشغيلها'),
+          L('What the money market lends: bills, certificates of deposit, commercial paper and repos', 'ما يُقرضه سوق النقد: الأذونات وشهادات الإيداع والأوراق التجارية والريبو'),
+          L('How to price a zero-coupon bond, and why long ones move more', 'كيف تسعّر سندًا صفري الكوبون، ولماذا تتحرك السندات الطويلة أكثر'),
+        ]),
         html(L(
-          '<p>Noor keeps her emergency fund at the bank. One morning she sees her local baker unloading a shiny new oven. “Your savings helped pay for that,” Karim jokes. He is half right: the bank lent the baker money that savers like Noor had deposited. So what does each of them own?</p>',
-          '<p>تحتفظ نور بصندوق طوارئها في البنك. وذات صباح ترى الخبّاز في حيّها يُنزل فرنًا جديدًا لامعًا. يمازحها كريم: «مدخراتك ساعدت في دفع ثمنه». وهو محق جزئيًا: فالبنك أقرض الخبّاز مالًا أودعه مدخرون مثل نور. فماذا يملك كل منهم؟</p>',
+          '<h3>Where your savings go</h3><p>Noor keeps her emergency fund at the bank. One morning she sees her local baker unloading a shiny new oven. “Your savings helped pay for that,” Karim jokes. He is half right: the bank lent the baker money that savers like Noor had deposited. So what does each of them own?</p>',
+          '<h3>إلى أين تذهب مدخراتك</h3><p>تحتفظ نور بصندوق طوارئها في البنك. وذات صباح ترى الخبّاز في حيّها يُنزل فرنًا جديدًا لامعًا. يمازحها كريم: «مدخراتك ساعدت في دفع ثمنه». وهو محق جزئيًا: فالبنك أقرض الخبّاز مالًا أودعه مدخرون مثل نور. فماذا يملك كل منهم؟</p>',
         )),
         sort(
           L('Real asset or financial asset?', 'أصل حقيقي أم أصل مالي؟'),
@@ -129,20 +134,9 @@ export const fixedIncome: Module = {
         exercise('invf-q001'),
         exercise('invf-q002'),
         exercise('invf-q003'),
-      ],
-    }),
-    section({
-      id: 'zero-coupon',
-      lessons: ['zero-coupon'],
-      label: L('Part 1', 'الجزء ١'),
-      nav: L('Bills and zero-coupon bonds', 'الأذونات والسندات صفرية الكوبون'),
-      title: L('Bills, notes and bonds that pay once', 'أذونات وسندات تدفع مرة واحدة'),
-      standfirst: L('Karim buys a treasury bill and wonders where the interest is.', 'يشتري كريم إذن خزانة ويتساءل أين الفائدة.'),
-      time: L('5 min', '5 دقائق'),
-      blocks: [
         html(L(
-          '<p>Karim buys his first government security: a one-year <strong>treasury bill</strong> that will pay <strong>1,000</strong> in a year. He pays <strong>952</strong> for it today. “But it pays no interest,” he says, puzzled. Noor points at the price: the 48 gap is his return.</p>',
-          '<p>يشتري كريم أول ورقة مالية حكومية: <strong>إذن خزانة</strong> لمدة سنة سيدفع <strong>1,000</strong> بعد عام. ويدفع ثمنه اليوم <strong>952</strong>. يقول متحيرًا: «لكنه لا يدفع فائدة». تشير نور إلى السعر: الفرق البالغ 48 هو عائده.</p>',
+          '<h3>Bills, notes and bonds that pay once</h3><p>Karim buys his first government security: a one-year <strong>treasury bill</strong> that will pay <strong>1,000</strong> in a year. He pays <strong>952</strong> for it today. “But it pays no interest,” he says, puzzled. Noor points at the price: the 48 gap is his return.</p>',
+          '<h3>أذونات وسندات تدفع مرة واحدة</h3><p>يشتري كريم أول ورقة مالية حكومية: <strong>إذن خزانة</strong> لمدة سنة سيدفع <strong>1,000</strong> بعد عام. ويدفع ثمنه اليوم <strong>952</strong>. يقول متحيرًا: «لكنه لا يدفع فائدة». تشير نور إلى السعر: الفرق البالغ 48 هو عائده.</p>',
         )),
         predict(
           L('What yearly return does Karim earn on the bill?', 'ما العائد السنوي الذي يحققه كريم من الإذن؟'),
@@ -185,20 +179,32 @@ export const fixedIncome: Module = {
         )),
         exercise('invf-q004'),
         exercise('invf-q005'),
+        takeaways([
+          L('Real assets make the income; financial assets are claims on it.', 'الأصول الحقيقية تصنع الدخل، والأصول المالية حقوق عليه.'),
+          L('The money market lends for under a year.', 'سوق النقد يُقرض لأقل من سنة.'),
+          L('A zero-coupon bond is worth the present value of its one payment.', 'السند صفري الكوبون يساوي القيمة الحالية لدفعته الوحيدة.'),
+          L('The longer a bond runs, the more its price moves when yields change.', 'كلما طالت مدة السند، زاد تحرك سعره حين تتغير العوائد.'),
+        ]),
       ],
     }),
+
     section({
       id: 'coupon-bonds',
       lessons: ['coupon-bonds'],
-      label: L('Part 2', 'الجزء ٢'),
-      nav: L('Coupon bonds and yield', 'السندات ذات الكوبون والعائد'),
-      title: L('Pricing a bond that pays every year', 'تسعير سند يدفع كل عام'),
-      standfirst: L('Noor finds a bond paying 5% when the market pays 4%.', 'تجد نور سندًا يدفع 5% بينما يدفع السوق 4%.'),
-      time: L('5 min', '5 دقائق'),
+      label: L('Lesson 2', 'الدرس 2'),
+      nav: L('Coupon bonds and credit risk', 'السندات ذات الكوبون ومخاطر الائتمان'),
+      title: L('Pricing coupon bonds, and the risk of not being paid', 'تسعير السندات ذات الكوبون، وخطر ألا يُدفع لك'),
+      standfirst: L('Why price and yield move apart, and what the extra yield on riskier bonds pays for.', 'لماذا يتحرك السعر والعائد في اتجاهين متعاكسين، وماذا يعوّض العائد الإضافي على السندات الأخطر.'),
       blocks: [
+        objectives([
+          L('How to price a bond that pays a coupon every year', 'كيف تسعّر سندًا يدفع كوبونًا كل عام'),
+          L('Yield to maturity, and why price and yield move in opposite directions', 'العائد حتى الاستحقاق، ولماذا يتحرك السعر والعائد في اتجاهين متعاكسين'),
+          L('Default risk and the credit spread', 'خطر التعثر وهامش الائتمان'),
+          L('The extra risks in mortgage-backed securities and sovereign debt', 'المخاطر الإضافية في الأوراق المدعومة بالرهون والديون السيادية'),
+        ]),
         html(L(
-          '<p>Noor finds a bond with <strong>three years</strong> left. It pays a <strong>5% coupon</strong>, 50 a year, and its 1,000 face value at the end. New bonds of the same quality now yield only <strong>4%</strong>. The seller wants more than 1,000 for it, and Noor wonders if that is fair.</p>',
-          '<p>تجد نور سندًا بقيت على استحقاقه <strong>ثلاث سنوات</strong>. يدفع <strong>كوبونًا 5%</strong>، أي 50 كل عام، وقيمته الاسمية 1,000 في النهاية. والسندات الجديدة بالجودة نفسها تعطي الآن <strong>4%</strong> فقط. يطلب البائع أكثر من 1,000 مقابله، وتتساءل نور هل هذا عادل.</p>',
+          '<h3>Pricing a bond that pays every year</h3><p>Noor finds a bond with <strong>three years</strong> left. It pays a <strong>5% coupon</strong>, 50 a year, and its 1,000 face value at the end. New bonds of the same quality now yield only <strong>4%</strong>. The seller wants more than 1,000 for it, and Noor wonders if that is fair.</p>',
+          '<h3>تسعير سند يدفع كل عام</h3><p>تجد نور سندًا بقيت على استحقاقه <strong>ثلاث سنوات</strong>. يدفع <strong>كوبونًا 5%</strong>، أي 50 كل عام، وقيمته الاسمية 1,000 في النهاية. والسندات الجديدة بالجودة نفسها تعطي الآن <strong>4%</strong> فقط. يطلب البائع أكثر من 1,000 مقابله، وتتساءل نور هل هذا عادل.</p>',
         )),
         predict(
           L('What is a fair price for Noor’s bond, if similar bonds yield 4%?', 'ما السعر العادل لسند نور، إن كانت السندات المماثلة تعطي 4%؟'),
@@ -242,20 +248,9 @@ export const fixedIncome: Module = {
         exercise('invf-q006'),
         exercise('invf-q007'),
         exercise('invf-q008'),
-      ],
-    }),
-    section({
-      id: 'credit',
-      lessons: ['credit'],
-      label: L('Part 3', 'الجزء ٣'),
-      nav: L('Credit risk, MBS and sovereign debt', 'مخاطر الائتمان والرهون والديون السيادية'),
-      title: L('When the borrower might not pay', 'حين قد لا يدفع المقترض'),
-      standfirst: L('Karim spots a company bond paying 3% more than the government. Free money?', 'يلمح كريم سند شركة يدفع 3% أكثر من الحكومة. مال مجاني؟'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>Karim compares two five-year bonds. The government’s yields <strong>4%</strong>. One from <strong>Desert Tech (fictional)</strong>, a young company with large debts, yields <strong>7%</strong>. “Same length, three points more,” he says, ready to buy. Noor asks why anyone would still buy the government bond.</p>',
-          '<p>يقارن كريم بين سندين لخمس سنوات. سند الحكومة يعطي <strong>4%</strong>. وسند من <strong>ديزرت تك (خيالية)</strong>، وهي شركة ناشئة مثقلة بالديون، يعطي <strong>7%</strong>. يقول وهو مستعد للشراء: «المدة نفسها وثلاث نقاط إضافية». تسأله نور: لماذا إذن ما زال أحد يشتري سند الحكومة؟</p>',
+          '<h3>When the borrower might not pay</h3><p>Karim compares two five-year bonds. The government’s yields <strong>4%</strong>. One from <strong>Desert Tech (fictional)</strong>, a young company with large debts, yields <strong>7%</strong>. “Same length, three points more,” he says, ready to buy. Noor asks why anyone would still buy the government bond.</p>',
+          '<h3>حين قد لا يدفع المقترض</h3><p>يقارن كريم بين سندين لخمس سنوات. سند الحكومة يعطي <strong>4%</strong>. وسند من <strong>ديزرت تك (خيالية)</strong>، وهي شركة ناشئة مثقلة بالديون، يعطي <strong>7%</strong>. يقول وهو مستعد للشراء: «المدة نفسها وثلاث نقاط إضافية». تسأله نور: لماذا إذن ما زال أحد يشتري سند الحكومة؟</p>',
         )),
         myth(
           L('A bond with a higher yield is simply a better deal.', 'السند ذو العائد الأعلى صفقة أفضل ببساطة.'),
@@ -295,11 +290,10 @@ export const fixedIncome: Module = {
         exercise('invf-q010'),
         exercise('invf-q011'),
         takeaways([
-          L('Real assets make income; financial assets are claims on it', 'الأصول الحقيقية تصنع الدخل؛ والأصول المالية حقوق عليه'),
-          L('The money market lends for under a year: bills, CDs, commercial paper, repos', 'سوق النقد يُقرض لأقل من سنة: أذونات وشهادات إيداع وأوراق تجارية وريبو'),
-          L('A bond’s price is the present value of its payments', 'سعر السند هو القيمة الحالية لدفعاته'),
-          L('Price and yield move in opposite directions; long bonds move most', 'السعر والعائد يتحركان عكسيًا؛ والسندات الطويلة تتحرك أكثر'),
-          L('Credit spreads pay for default risk; MBS add prepayment risk', 'هوامش الائتمان ثمن خطر التعثر؛ والرهون تضيف خطر السداد المبكر'),
+          L('A bond’s price is the present value of its coupons and face value.', 'سعر السند هو القيمة الحالية لكوبوناته وقيمته الاسمية.'),
+          L('Price and yield move in opposite directions.', 'السعر والعائد يتحركان في اتجاهين متعاكسين.'),
+          L('Credit spreads pay for default risk; mortgage-backed securities add prepayment risk.', 'هوامش الائتمان ثمن خطر التعثر، والأوراق المدعومة بالرهون تضيف خطر السداد المبكر.'),
+          L('Extra yield is payment for risk, never a free gift.', 'العائد الإضافي ثمن للمخاطرة، وليس هدية مجانية أبدًا.'),
         ]),
       ],
     }),
