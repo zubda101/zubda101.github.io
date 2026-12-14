@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
+  <!-- Illustrative line at 10 a case: revenue (blue line) 10 × q; total cost (indigo) starts at the fixed 120. Profit is the gap, widest at 54 cases: 540 − 360 = 180. -->
+  <line x1="50" y1="180" x2="300" y2="180" stroke="#D0E7E6" stroke-width="2"/>
+  <line x1="50" y1="180" x2="50" y2="14" stroke="#D0E7E6" stroke-width="2"/>
+  <line x1="50.0" y1="180.0" x2="286.2" y2="22.5" stroke="#4274D9" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="50.0,150.0 53.8,149.0 57.6,147.9 61.4,146.9 65.2,145.8 69.1,144.8 72.9,143.7 76.7,142.7 80.5,141.6 84.3,140.6 88.1,139.7 91.9,138.7 95.8,137.8 99.6,137.0 103.4,136.2 107.2,135.4 111.0,134.6 114.8,133.9 118.6,133.2 122.4,132.5 126.2,131.8 130.1,131.1 133.9,130.4 137.7,129.6 141.5,128.9 145.3,128.1 149.1,127.3 152.9,126.5 156.8,125.6 160.6,124.7 164.4,123.8 168.2,122.9 172.0,122.0 175.8,121.0 179.6,120.0 183.4,119.0 187.2,117.9 191.1,116.8 194.9,115.7 198.7,114.4 202.5,113.2 206.3,111.8 210.1,110.4 213.9,108.9 217.8,107.4 221.6,105.8 225.4,104.1 229.2,102.4 233.0,100.6 236.8,98.8 240.6,96.9 244.4,94.9 248.2,92.7 252.1,90.3 255.9,87.6 259.7,84.7 263.5,81.6 267.3,78.2 271.1,74.4 274.9,70.2 278.8,66.0" fill="none" stroke="#293681" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="252.5" y1="45.0" x2="252.5" y2="90.0" stroke="#95CCDD" stroke-width="6" stroke-linecap="round"/>
+  <line x1="50" y1="45.0" x2="252.5" y2="45.0" stroke="#5B678F" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <line x1="50" y1="90.0" x2="252.5" y2="90.0" stroke="#5B678F" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <line x1="252.5" y1="90.0" x2="252.5" y2="180" stroke="#5B678F" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <circle cx="252.5" cy="45.0" r="7" fill="#4274D9"/>
+  <circle cx="252.5" cy="90.0" r="7" fill="#293681"/>
+  <text x="44" y="50.0" font-size="13" font-weight="700" fill="#3560C7" text-anchor="end">540</text>
+  <text x="44" y="95.0" font-size="13" font-weight="700" fill="#3560C7" text-anchor="end">360</text>
+  <text x="44" y="155.0" font-size="13" font-weight="600" fill="#5B678F" text-anchor="end">120</text>
+  <text x="252.5" y="199" font-size="13" font-weight="700" fill="#3560C7" text-anchor="middle">54</text>
+</svg>

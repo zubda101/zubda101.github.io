@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
-  <!-- Wadi Farm (fictional): extra crates each worker adds, workers 1 to 7: 12, 16, 12, 8, 6, 4, 3. Light bars rise, dark bars fall. -->
+  <!-- Illustrative line: extra cases each worker adds, workers 1 to 7: 12, 16, 12, 8, 6, 4, 3. Light bars rise, dark bars fall. -->
   <line x1="12" y1="180" x2="308" y2="180" stroke="#D0E7E6" stroke-width="2"/>
   <rect x="19" y="76.8" width="30" height="103.2" rx="6" fill="#95CCDD"/>
   <text x="34" y="68.8" font-size="15" font-weight="700" fill="#293681" text-anchor="middle">12</text>

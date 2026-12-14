@@ -2,9 +2,10 @@ import type { Course } from '../../courses'
 import { L } from '../../helpers'
 
 // A reading course (`format: 'reading'`), like Economics for Decision Makers: longer lessons read as one page, with
-// quick checks inline. Four units follow a first course in firm-level microeconomics: scarcity and markets, government
-// intervention, production and costs, and the firm's output and shutdown decisions. Real stories from public sources;
-// from Unit 3 on, one fictional price-taking firm (Wadi Farm) carries the numbers.
+// quick checks inline. The four units follow the outline and the examples of Larry DeBrock's lectures for Firm Level
+// Economics: Consumer and Producer Behavior (Gies College of Business, University of Illinois, on Coursera), written
+// anew in English and Arabic: scarcity and markets, government intervention, production and costs, and the firm's
+// output and shutdown decisions. From Unit 3 on, an illustrative jar-filling line carries the numbers.
 export const firmEconomics: Course = {
   id: 'firm-economics',
   category: 'business',
@@ -20,8 +21,8 @@ export const firmEconomics: Course = {
     'للمديرين ورواد الأعمال والطلاب الذين يريدون قراءة منحنى الطلب ومنحنى التكلفة واستخدامهما في اتخاذ القرار.',
   ),
   notice: L(
-    'Educational only. The stories come from public sources; numbers marked as illustrations, and Wadi Farm (fictional), are simplified for teaching.',
-    'لأغراض تعليمية فقط. القصص من مصادر عامة، والأرقام الموسومة بأنها توضيحية، ومزرعة الوادي (خيالية)، مبسطة للتعليم.',
+    'Educational only. Follows the outline of Larry DeBrock’s Firm Level Economics lectures (University of Illinois, on Coursera), written anew; not affiliated. Numbers marked as illustrations are simplified for teaching.',
+    'لأغراض تعليمية فقط. يتبع مخطط محاضرات لاري ديبروك في اقتصاد المنشأة (جامعة إلينوي، على منصة كورسيرا)، بصياغة جديدة، ودون أي ارتباط بهم. والأرقام الموسومة بأنها توضيحية مبسطة للتعليم.',
   ),
   groups: [
     {
@@ -30,7 +31,7 @@ export const firmEconomics: Course = {
     },
     {
       label: L('Government in markets', 'الحكومة في الأسواق'),
-      items: [{ id: 'intervention', title: L('What happens when the government sets the price?', 'ماذا يحدث حين تحدد الحكومة السعر؟') }],
+      items: [{ id: 'intervention', title: L('What happens when the government steps in?', 'ماذا يحدث حين تتدخل الحكومة؟') }],
     },
     {
       label: L('Production and costs', 'الإنتاج والتكاليف'),

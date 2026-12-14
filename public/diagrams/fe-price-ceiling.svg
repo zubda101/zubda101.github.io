@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" font-family="Instrument Sans, Helvetica, Arial, sans-serif">
-  <!-- A price ceiling of 6 (dashed) below the market price of 8: sellers offer 400 crates, buyers want 800, a shortage of 400. -->
+  <!-- A price ceiling of 6 (dashed) below the market price of 8: sellers offer 400, buyers want 800, a shortage of 400. -->
   <line x1="50" y1="180" x2="300" y2="180" stroke="#D0E7E6" stroke-width="2"/>
   <line x1="50" y1="180" x2="50" y2="14" stroke="#D0E7E6" stroke-width="2"/>
   <line x1="75.7" y1="26.2" x2="264.3" y2="161.5" stroke="#293681" stroke-width="5" stroke-linecap="round"/>
