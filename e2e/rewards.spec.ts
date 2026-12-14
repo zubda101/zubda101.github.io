@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { answerActivity } from './activity'
+import { readStep } from './activity'
 import { appCourses } from '../src/content/courses'
 import { lessonKey, lessonsFor } from '../src/domain/lessons'
 
@@ -11,7 +11,7 @@ const onboarded = (page: Page, progress: object) =>
   }, progress)
 
 const DAY = '2026-11-11'
-const basics = ['why', 'compounding', 'risk-return', 'ready', 'practice-first-buy'].map((l) => `investing/basics/${l}`)
+const basics = ['why', 'risk-return', 'practice-first-buy'].map((l) => `investing/basics/${l}`)
 
 test('a 3-day streak makes the first lesson of the day pay double, and Learn says so', async ({ page }) => {
   await page.clock.install({ time: new Date(`${DAY}T10:00:00`) })
@@ -21,7 +21,7 @@ test('a 3-day streak makes the first lesson of the day pay double, and Learn say
 })
 
 test('Me shows the level and badges, earned ones with their day and the next ones locked', async ({ page }) => {
-  await onboarded(page, { bank: 1000, lessonsDone: basics.slice(0, 4), badges: { 'first-lesson': '2026-11-01' } })
+  await onboarded(page, { bank: 1000, lessonsDone: [...basics, 'investing/asset-classes/overview'], badges: { 'first-lesson': '2026-11-01' } })
   await page.goto('me')
   await expect(page.getByRole('heading', { name: 'Level 2: Planner' })).toBeVisible()
   await expect(page.getByText('First step')).toBeVisible()
@@ -35,14 +35,9 @@ test('finishing the last lesson of a unit celebrates it and links its certificat
   await onboarded(page, { bank: 1000, lessonsDone: basics.filter((k) => !k.endsWith('/why')) })
   await page.goto('course/investing/basics/learn/why')
   const certificate = page.getByRole('link', { name: 'See your certificate' })
-  for (let i = 0; i < 30 && !(await certificate.isVisible()); i++) {
-    await answerActivity(page)
-    if (await page.getByRole('radio').count()) {
-      await page.keyboard.press('1')
-      await page.keyboard.press('Enter')
-    }
-    await page.keyboard.press('Enter')
-    await page.waitForTimeout(150)
+  for (let i = 0; i < 60 && !(await certificate.isVisible()); i++) {
+    await readStep(page)
+    await page.waitForTimeout(100)
   }
   await expect(page.getByRole('heading', { name: 'Unit complete!' })).toBeVisible()
   await expect(page.getByRole('list', { name: 'Rewards' })).toContainText('Unit one done')

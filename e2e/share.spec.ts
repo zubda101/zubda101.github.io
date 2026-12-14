@@ -30,6 +30,7 @@ for (const lang of ['en', 'ar'] as const) {
     expect(await engine.textContent()).toMatch(new RegExp(`^---\\ntitle: .+\\nlanguage: ${lang}\\nslug: zubda-investing-basics-why\\n`))
     expect(JSON.parse((await engine.getAttribute('data-assets'))!)).toContainEqual({ from: 'diagrams/inflation.svg', to: 'inflation.svg' })
     await page.goto(`share/investing/basics/why?slide=1&lang=${lang}&quiz=1`)
-    await expect(page.locator('[data-ready]')).toHaveAttribute('data-slide-count', String(count + 4))
+    // The chapter has four quick checks: each adds its question and its answer
+    await expect(page.locator('[data-ready]')).toHaveAttribute('data-slide-count', String(count + 8))
   })
 }

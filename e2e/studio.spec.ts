@@ -116,7 +116,7 @@ test("previewing Arabic slides never switches the studio's (or the app's) langua
 
 test('a lesson behind the guest gate says to sign in, and offers no downloads', async ({ page }) => {
   await onboarded(page)
-  await page.goto('studio?module=asset-classes&lesson=stocks&lang=en')
+  await page.goto('studio?module=asset-classes&lesson=funds&lang=en')
   await expect(page.getByText('This lesson is for members: sign in to export it.')).toBeVisible({ timeout: 20_000 })
   await expect(allSlides(page)).toHaveCount(0)
 })

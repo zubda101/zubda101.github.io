@@ -2,7 +2,7 @@
 // recommended, and every figure is an illustration, not a forecast. Rules differ by country.
 // The story goes on: Noor (نور) and Karim (كريم) plan for the longest goal of all.
 import type { Module } from '../../types'
-import { L, box, choice, compoundCalculator, cover, diagram, exercise, html, keyIdea, mcq, myth, practice, predict, section, sort, table, takeaways } from '../../helpers'
+import { L, box, choice, compoundCalculator, cover, diagram, exercise, html, keyIdea, mcq, myth, objectives, practice, predict, section, sort, table, takeaways } from '../../helpers'
 
 const W = 'retirement'
 const P = 'invr'
@@ -91,15 +91,19 @@ export const retirement: Module = {
     section({
       id: 'start-early',
       lessons: ['start-early'],
-      label: L('Intro', 'مقدمة'),
-      nav: L('Why start early', 'لماذا تبدأ مبكرًا'),
-      title: L('The longest goal you will save for', 'أطول هدف ستدّخر له'),
-      standfirst: L('Ten years’ head start is worth more than you think.', 'السبق بعشر سنوات يساوي أكثر مما تظن.'),
-      time: L('6 min', '6 دقائق'),
+      label: L('Lesson 1', 'الدرس 1'),
+      nav: L('Starting early and workplace plans', 'البدء المبكر وخطط العمل'),
+      title: L('The longest goal: start early, and claim the match', 'الهدف الأطول: ابدأ مبكرًا، واحصل على المطابقة'),
+      standfirst: L('A ten-year head start, and an employer match that is easy to miss.', 'سبق بعشر سنوات، ومساهمة مطابقة من صاحب العمل يسهل أن تفوتك.'),
       blocks: [
+        objectives([
+          L('Why the first years of saving for retirement grow the longest', 'لماذا تنمو سنوات الادخار الأولى للتقاعد أطول مدة'),
+          L('How workplace pensions and matching contributions work', 'كيف تعمل معاشات العمل والمساهمات المطابقة'),
+          L('Which plan rules to read before you count on employer money', 'أي قواعد الخطة تقرأ قبل أن تعتمد على مال صاحب العمل'),
+        ]),
         html(L(
-          '<p>Karim is 25 and starts putting <strong>200 a month</strong> towards retirement. His cousin Tariq laughs: “Retirement? I’ll start at 35, when I earn more.” Both will invest the same 200 a month until 65, at 7% a year. Tariq thinks ten years won’t matter much.</p>',
-          '<p>كريم عمره 25 ويبدأ بوضع <strong>200 شهريًا</strong> للتقاعد. يضحك ابن عمه طارق: «التقاعد؟ سأبدأ في الخامسة والثلاثين عندما يزيد دخلي». كلاهما سيستثمر 200 شهريًا حتى سن 65 بعائد 7% سنويًا. ويظن طارق أن عشر سنوات لن تفرق كثيرًا.</p>',
+          '<h3>The longest goal you will save for</h3><p>Karim is 25 and starts putting <strong>200 a month</strong> towards retirement. His cousin Tariq laughs: “Retirement? I’ll start at 35, when I earn more.” Both will invest the same 200 a month until 65, at 7% a year. Tariq thinks ten years won’t matter much.</p>',
+          '<h3>أطول هدف ستدّخر له</h3><p>كريم عمره 25 ويبدأ بوضع <strong>200 شهريًا</strong> للتقاعد. يضحك ابن عمه طارق: «التقاعد؟ سأبدأ في الخامسة والثلاثين عندما يزيد دخلي». كلاهما سيستثمر 200 شهريًا حتى سن 65 بعائد 7% سنويًا. ويظن طارق أن عشر سنوات لن تفرق كثيرًا.</p>',
         )),
         predict(
           L('At 65, how much more does Karim have than Tariq?', 'في سن 65، كم يزيد ما لدى كريم عمّا لدى طارق؟'),
@@ -135,20 +139,9 @@ export const retirement: Module = {
         )),
         exercise('invr-q001'),
         exercise('invr-q002'),
-      ],
-    }),
-    section({
-      id: 'employer',
-      lessons: ['employer'],
-      label: L('Part 1', 'الجزء ١'),
-      nav: L('Workplace plans', 'خطط العمل'),
-      title: L('Workplace pensions and matching', 'معاشات العمل والمساهمات المطابقة'),
-      standfirst: L('Noor’s new job offers free money. She almost misses it.', 'وظيفة نور الجديدة تعرض مالًا مجانيًا. وكادت تفوّته.'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>Noor starts a new job with a salary of <strong>30,000</strong> a year. Buried in the welcome pack: “If you put up to 6% of your salary into the workplace plan, we add half of it.” Noor almost skips the form. If she puts in the full 6%, what does the employer add?</p>',
-          '<p>تبدأ نور وظيفة جديدة براتب <strong>30,000</strong> سنويًا. ومدفونًا في حزمة الترحيب: «إذا وضعت حتى 6% من راتبك في خطة العمل، نضيف نصفها». كادت نور تتجاهل الاستمارة. إذا وضعت الـ6% كاملة، كم يضيف صاحب العمل؟</p>',
+          '<h3>Workplace pensions and matching</h3><p>Noor starts a new job with a salary of <strong>30,000</strong> a year. Buried in the welcome pack: “If you put up to 6% of your salary into the workplace plan, we add half of it.” Noor almost skips the form. If she puts in the full 6%, what does the employer add?</p>',
+          '<h3>معاشات العمل والمساهمات المطابقة</h3><p>تبدأ نور وظيفة جديدة براتب <strong>30,000</strong> سنويًا. ومدفونًا في حزمة الترحيب: «إذا وضعت حتى 6% من راتبك في خطة العمل، نضيف نصفها». كادت نور تتجاهل الاستمارة. إذا وضعت الـ6% كاملة، كم يضيف صاحب العمل؟</p>',
         )),
         predict(
           L('How much does Noor’s employer add each year?', 'كم يضيف صاحب عمل نور كل عام؟'),
@@ -191,20 +184,32 @@ export const retirement: Module = {
         )),
         exercise('invr-q003'),
         exercise('invr-q004'),
+        takeaways([
+          L('For retirement, time in the market does most of the work.', 'في التقاعد، الوقت في السوق يقوم بمعظم العمل.'),
+          L('Waiting to start costs more than starting small.', 'تأجيل البدء يكلّف أكثر من البدء بمبلغ صغير.'),
+          L('An employer match is extra money on top of yours; missing it leaves part of your pay unclaimed.', 'مطابقة صاحب العمل مال إضافي فوق مالك، وتفويتها يترك جزءًا من أجرك دون مطالبة.'),
+          L('Employer money may become fully yours only after some years: read the rules.', 'قد لا يصبح مال صاحب العمل ملكك بالكامل إلا بعد سنوات: اقرأ القواعد.'),
+        ]),
       ],
     }),
+
     section({
       id: 'tax-accounts',
       lessons: ['tax-accounts'],
-      label: L('Part 2', 'الجزء ٢'),
-      nav: L('Tax-advantaged accounts', 'الحسابات ذات المزايا الضريبية'),
-      title: L('Tax now, tax later, or tax-free', 'ضريبة الآن أم لاحقًا أم إعفاء'),
-      standfirst: L('Same investments, different wrappers, very different results.', 'الاستثمارات نفسها، وأغلفة مختلفة، ونتائج مختلفة جدًا.'),
-      time: L('7 min', '7 دقائق'),
+      label: L('Lesson 2', 'الدرس 2'),
+      nav: L('Tax and how much to save', 'الضريبة وكم تدّخر'),
+      title: L('Tax wrappers, and paying yourself first', 'الأغلفة الضريبية، والدفع لنفسك أولًا'),
+      standfirst: L('The same investments in different accounts, and a saving rate that rises with your pay.', 'الاستثمارات نفسها في حسابات مختلفة، ونسبة ادخار ترتفع مع أجرك.'),
       blocks: [
+        objectives([
+          L('Tax now, tax later, or tax-free: how the main account types differ', 'ضريبة الآن أم لاحقًا أم إعفاء: كيف تختلف أنواع الحسابات الرئيسية'),
+          L('Why untaxed growth compounds on a bigger base', 'لماذا يتراكم النمو غير الخاضع للضريبة على أساس أكبر'),
+          L('How to pay yourself first, and raise the rate with each raise', 'كيف تدفع لنفسك أولًا، وترفع النسبة مع كل زيادة'),
+          L('Why early withdrawals are costly', 'لماذا يكون السحب المبكر مكلفًا'),
+        ]),
         html(L(
-          '<p>Karim holds his index fund in an ordinary account, where interest, dividends and gains can be taxed as they arrive. Noor’s workplace plan is a <strong>tax-advantaged</strong> account: to encourage saving, many countries let retirement money grow without tax along the way, in exchange for rules. Which accounts let growth build untaxed?</p>',
-          '<p>يحتفظ كريم بصندوق المؤشر في حساب عادي، حيث قد تُفرض الضريبة على الفوائد والتوزيعات والمكاسب عند تحققها. أما خطة عمل نور فحساب <strong>ذو مزايا ضريبية</strong>: لتشجيع الادخار، تسمح دول كثيرة لمال التقاعد بالنمو دون ضريبة على الطريق، مقابل قواعد. أي الحسابات تترك النمو يتراكم دون ضريبة؟</p>',
+          '<h3>Tax now, tax later, or tax-free</h3><p>Karim holds his index fund in an ordinary account, where interest, dividends and gains can be taxed as they arrive. Noor’s workplace plan is a <strong>tax-advantaged</strong> account: to encourage saving, many countries let retirement money grow without tax along the way, in exchange for rules. Which accounts let growth build untaxed?</p>',
+          '<h3>ضريبة الآن أم لاحقًا أم إعفاء</h3><p>يحتفظ كريم بصندوق المؤشر في حساب عادي، حيث قد تُفرض الضريبة على الفوائد والتوزيعات والمكاسب عند تحققها. أما خطة عمل نور فحساب <strong>ذو مزايا ضريبية</strong>: لتشجيع الادخار، تسمح دول كثيرة لمال التقاعد بالنمو دون ضريبة على الطريق، مقابل قواعد. أي الحسابات تترك النمو يتراكم دون ضريبة؟</p>',
         )),
         sort(
           L('Taxed along the way, or growing untaxed?', 'تُفرض عليه الضريبة على الطريق، أم ينمو دون ضريبة؟'),
@@ -253,20 +258,9 @@ export const retirement: Module = {
         exercise('invr-q005'),
         exercise('invr-q006'),
         exercise('invr-q007'),
-      ],
-    }),
-    section({
-      id: 'saving-rate',
-      lessons: ['saving-rate'],
-      label: L('Part 3', 'الجزء ٣'),
-      nav: L('How much to save', 'كم تدّخر'),
-      title: L('Pay yourself first', 'ادفع لنفسك أولًا'),
-      standfirst: L('Karim gets a raise. Where does it go?', 'كريم يحصل على زيادة. إلى أين تذهب؟'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>Karim gets a raise: <strong>200 more</strong> a month. He already saves 10% of his pay, moved automatically on payday. A new phone is calling his name, and his retirement plan could take more. Nobody else will decide this for him.</p>',
-          '<p>حصل كريم على زيادة: <strong>200 إضافية</strong> شهريًا. وهو يدّخر أصلًا 10% من راتبه، تُحوَّل تلقائيًا يوم الراتب. هاتف جديد يناديه، وخطة تقاعده يمكنها أن تأخذ أكثر. ولن يقرر أحد غيره.</p>',
+          '<h3>Pay yourself first</h3><p>Karim gets a raise: <strong>200 more</strong> a month. He already saves 10% of his pay, moved automatically on payday. A new phone is calling his name, and his retirement plan could take more. Nobody else will decide this for him.</p>',
+          '<h3>ادفع لنفسك أولًا</h3><p>حصل كريم على زيادة: <strong>200 إضافية</strong> شهريًا. وهو يدّخر أصلًا 10% من راتبه، تُحوَّل تلقائيًا يوم الراتب. هاتف جديد يناديه، وخطة تقاعده يمكنها أن تأخذ أكثر. ولن يقرر أحد غيره.</p>',
         )),
         choice(L('What would you do with Karim’s raise?', 'ماذا كنت ستفعل بزيادة كريم؟'), [
           [
@@ -311,20 +305,32 @@ export const retirement: Module = {
         )),
         exercise('invr-q008'),
         exercise('invr-q009'),
+        takeaways([
+          L('Tax-advantaged accounts change when you pay tax; the rules differ by country.', 'الحسابات ذات المزايا الضريبية تغيّر موعد دفع الضريبة، والقواعد تختلف من بلد لآخر.'),
+          L('Growth that is not taxed every year compounds on a bigger base.', 'النمو الذي لا يخضع للضريبة كل عام يتراكم على أساس أكبر.'),
+          L('Save a set percentage first, automatically, and raise it with each pay rise.', 'ادّخر نسبة محددة أولًا، تلقائيًا، وارفعها مع كل زيادة في الأجر.'),
+          L('Keep a separate emergency fund, so retirement money stays untouched.', 'احتفظ بصندوق طوارئ منفصل، ليبقى مال التقاعد دون مساس.'),
+        ]),
       ],
     }),
+
     section({
       id: 'lifecycle',
       lessons: ['lifecycle'],
-      label: L('Part 4', 'الجزء ٤'),
-      nav: L('Target-date funds', 'صناديق التاريخ المستهدف'),
-      title: L('A mix that changes with age', 'مزيج يتغير مع العمر'),
-      standfirst: L('One fund that gets calmer as retirement gets closer.', 'صندوق واحد يهدأ كلما اقترب التقاعد.'),
-      time: L('5 min', '5 دقائق'),
+      label: L('Lesson 3', 'الدرس 3'),
+      nav: L('A changing mix, and making it last', 'مزيج متغير، وكيف يدوم المال'),
+      title: L('Nearing retirement, and making the money last', 'الاقتراب من التقاعد، وكيف يدوم المال'),
+      standfirst: L('A mix that calms down with age, and a pot that must cover decades of rising prices.', 'مزيج يهدأ مع العمر، ومبلغ عليه أن يغطي عقودًا من الأسعار المتزايدة.'),
       blocks: [
+        objectives([
+          L('How a target-date fund and its glide path work', 'كيف يعمل صندوق التاريخ المستهدف ومسار الانحدار'),
+          L('Why risk should fall as retirement gets closer', 'لماذا ينبغي أن تقل المخاطرة كلما اقترب التقاعد'),
+          L('How inflation affects a long retirement', 'كيف يؤثر التضخم في تقاعد طويل'),
+          L('What the 4% rule says, and why it is only a rough guide', 'ماذا تقول قاعدة 4%، ولماذا هي دليل تقريبي فقط'),
+        ]),
         html(L(
-          '<p>Noor’s workplace plan offers a fund named after the year she will turn 65. The leaflet says it “takes care of everything until your retirement date”. Her aunt reads it over her shoulder and is impressed: “So your money is safe on that date.” Is it?</p>',
-          '<p>تعرض خطة عمل نور صندوقًا يحمل اسم السنة التي ستبلغ فيها 65. تقول النشرة إنه «يتولى كل شيء حتى موعد تقاعدك». تقرأ خالتها من فوق كتفها وتنبهر: «إذن مالك آمن في ذلك التاريخ». فهل هو كذلك؟</p>',
+          '<h3>A mix that changes with age</h3><p>Noor’s workplace plan offers a fund named after the year she will turn 65. The leaflet says it “takes care of everything until your retirement date”. Her aunt reads it over her shoulder and is impressed: “So your money is safe on that date.” Is it?</p>',
+          '<h3>مزيج يتغير مع العمر</h3><p>تعرض خطة عمل نور صندوقًا يحمل اسم السنة التي ستبلغ فيها 65. تقول النشرة إنه «يتولى كل شيء حتى موعد تقاعدك». تقرأ خالتها من فوق كتفها وتنبهر: «إذن مالك آمن في ذلك التاريخ». فهل هو كذلك؟</p>',
         )),
         myth(
           L('A target-date fund guarantees your money on the target date.', 'صندوق التاريخ المستهدف يضمن مالك في التاريخ المستهدف.'),
@@ -360,20 +366,9 @@ export const retirement: Module = {
         exercise('invr-q010'),
         exercise('invr-q011'),
         exercise('invr-q015'),
-      ],
-    }),
-    section({
-      id: 'drawdown',
-      lessons: ['drawdown'],
-      label: L('Part 5', 'الجزء ٥'),
-      nav: L('Making it last', 'كيف يدوم المال'),
-      title: L('Making the money last', 'كيف يدوم المال'),
-      standfirst: L('Retirement can last decades, and prices keep rising the whole time.', 'قد يمتد التقاعد عقودًا، والأسعار تواصل الارتفاع طوال الوقت.'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>Jump ahead: Noor is 65 and retiring. She works out that her life costs <strong>20,000</strong> a year. Retirement could last 25 years or more, and prices keep rising about 3% a year the whole time. She wants to know what the same life will cost when she is 89.</p>',
-          '<p>لننتقل إلى المستقبل: نور في الخامسة والستين وتتقاعد. حسبت أن حياتها تكلّف <strong>20,000</strong> سنويًا. وقد يمتد التقاعد 25 سنة أو أكثر، والأسعار ترتفع نحو 3% سنويًا طوال الوقت. وتريد أن تعرف كم ستكلّف الحياة نفسها عندما تبلغ 89.</p>',
+          '<h3>Making the money last</h3><p>Jump ahead: Noor is 65 and retiring. She works out that her life costs <strong>20,000</strong> a year. Retirement could last 25 years or more, and prices keep rising about 3% a year the whole time. She wants to know what the same life will cost when she is 89.</p>',
+          '<h3>كيف يدوم المال</h3><p>لننتقل إلى المستقبل: نور في الخامسة والستين وتتقاعد. حسبت أن حياتها تكلّف <strong>20,000</strong> سنويًا. وقد يمتد التقاعد 25 سنة أو أكثر، والأسعار ترتفع نحو 3% سنويًا طوال الوقت. وتريد أن تعرف كم ستكلّف الحياة نفسها عندما تبلغ 89.</p>',
         )),
         predict(
           L('At 3% inflation, what does Noor’s year cost at 89?', 'بتضخم 3%، كم تكلّف سنة نور في سن 89؟'),
@@ -411,14 +406,14 @@ export const retirement: Module = {
         exercise('invr-q013'),
         exercise('invr-q014'),
         takeaways([
-          L('Start early: the first years of saving grow the longest', 'ابدأ مبكرًا: سنوات الادخار الأولى تنمو أطول مدة'),
-          L('An employer match is extra money on top of yours', 'مطابقة صاحب العمل مال إضافي فوق مالك'),
-          L('Tax-advantaged accounts change when tax is paid; rules differ by country', 'الحسابات ذات المزايا الضريبية تغيّر موعد دفع الضريبة؛ والقواعد تختلف من بلد لآخر'),
-          L('Pay yourself first and avoid early withdrawals', 'ادفع لنفسك أولًا وتجنّب السحب المبكر'),
-          L('Inflation and the 4% rule: plan for a long retirement, with rough guides only', 'التضخم وقاعدة 4%: خطّط لتقاعد طويل، بأدلة تقريبية فقط'),
+          L('A lifecycle mix takes more risk early and less near the end.', 'مزيج دورة الحياة يتحمّل مخاطرة أكبر في البداية وأقل قرب النهاية.'),
+          L('Funds with the same target date can hold very different mixes: read what is inside.', 'الصناديق ذات التاريخ المستهدف نفسه قد تحمل أمزجة مختلفة جدًا: اقرأ ما بداخلها.'),
+          L('Plan for a long retirement with rising prices.', 'خطّط لتقاعد طويل بأسعار متزايدة.'),
+          L('The 4% rule is a rough guide, not a guarantee.', 'قاعدة 4% دليل تقريبي لا ضمان.'),
         ]),
       ],
     }),
+
     section({
       id: 'practice-auto',
       lessons: ['practice-auto'],

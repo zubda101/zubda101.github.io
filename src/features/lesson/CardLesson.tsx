@@ -17,7 +17,7 @@ import { PAY_PER_CORRECT } from '../../domain/money'
 import { levelUp as reachedLevel } from '../../domain/levels'
 import { newBadges, playgroundFacts, progressFacts, unitFacts } from '../../domain/badges'
 import { buzz, useCountUp } from '../../components/motion/motion'
-import { learnHref, lessonKey, lessonsFor, readTo, type CardStep, type Lesson } from '../../domain/lessons'
+import { learnHref, lessonKey, lessonsFor, readTo, runFits, type CardStep, type Lesson } from '../../domain/lessons'
 import { clearLessonRun, lessonRunStore, saveLessonRun } from '../../state/lessonRun'
 import { saveBadges } from '../../state/useBadges'
 import { SpaceGuide } from './SpaceGuide'
@@ -92,7 +92,7 @@ function CardRun({ mod, lesson }: { mod: Module; lesson: Lesson }) {
   // Where they left off, if they quit this lesson half way (not on a replay: that starts from the top)
   const [resume] = useState(() => {
     const run = lessonRunStore.get()
-    return pays && run?.key === key && run.index < steps.length ? run : null
+    return pays && run?.key === key && runFits(steps, run) ? run : null
   })
   // On a laptop the lesson reads as one page: every step so far stays on screen, and plain reading runs on (readTo)
   // A reading course reads as one page on every screen; card courses do so on a laptop

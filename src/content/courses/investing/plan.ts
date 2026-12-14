@@ -1,7 +1,7 @@
 // Original course content. Every mix and figure is an illustrative example, not a recommendation.
 // The story ends here: Noor (نور) puts everything she has learned into a one-page plan, with Karim (كريم) along.
 import type { Module } from '../../types'
-import { L, box, choice, cover, diagram, exercise, html, keyIdea, mcq, myth, practice, predict, section, sort, table, takeaways } from '../../helpers'
+import { L, box, choice, cover, diagram, exercise, html, keyIdea, mcq, myth, objectives, practice, predict, section, sort, table, takeaways } from '../../helpers'
 
 const W = 'plan'
 const P = 'invp'
@@ -78,15 +78,20 @@ export const plan: Module = {
     section({
       id: 'goals',
       lessons: ['goals'],
-      label: L('Part 1', 'الجزء ١'),
-      nav: L('Goals and time horizons', 'الأهداف والآفاق الزمنية'),
-      title: L('Start with goals and dates', 'ابدأ بالأهداف والمواعيد'),
-      standfirst: L('Noor writes her plan. It starts with what the money is for, and when.', 'تكتب نور خطتها. وتبدأ بالغرض من المال، ومتى تحتاجه.'),
-      time: L('5 min', '5 دقائق'),
+      label: L('Lesson 1', 'الدرس 1'),
+      nav: L('Goals, risk and your mix', 'الأهداف والمخاطرة ومزيجك'),
+      title: L('Goals, dates and the risk each can carry', 'الأهداف والمواعيد والمخاطرة التي يتحملها كل منها'),
+      standfirst: L('A plan starts with what the money is for and when, then sets a mix for each goal.', 'تبدأ الخطة بالغرض من المال وموعده، ثم تحدد مزيجًا لكل هدف.'),
       blocks: [
+        objectives([
+          L('How to give each goal a date and a bucket', 'كيف تمنح كل هدف موعدًا وسلة'),
+          L('The difference between risk tolerance and risk capacity', 'الفرق بين تحمّل المخاطرة والقدرة عليها'),
+          L('How to choose a mix for each bucket', 'كيف تختار مزيجًا لكل سلة'),
+          L('Why a goal’s mix gets calmer as its date nears', 'لماذا يهدأ مزيج الهدف كلما اقترب موعده'),
+        ]),
         html(L(
-          '<p>Five years after the money in the drawer, Noor sits down to write a real plan. She lists her goals: a trip next summer, a car in two years, a home deposit in twelve, retirement in thirty. Karim asks which of them she should invest for. Help her sort them.</p>',
-          '<p>بعد خمس سنوات من المال في الدرج، تجلس نور لتكتب خطة حقيقية. تدوّن أهدافها: رحلة الصيف القادم، وسيارة بعد سنتين، ودفعة أولى لمنزل بعد اثني عشر عامًا، والتقاعد بعد ثلاثين. يسألها كريم أيها تستثمر من أجله. ساعدها على تصنيفها.</p>',
+          '<h3>Start with goals and dates</h3><p>Five years after the money in the drawer, Noor sits down to write a real plan. She lists her goals: a trip next summer, a car in two years, a home deposit in twelve, retirement in thirty. Karim asks which of them she should invest for. Help her sort them.</p>',
+          '<h3>ابدأ بالأهداف والمواعيد</h3><p>بعد خمس سنوات من المال في الدرج، تجلس نور لتكتب خطة حقيقية. تدوّن أهدافها: رحلة الصيف القادم، وسيارة بعد سنتين، ودفعة أولى لمنزل بعد اثني عشر عامًا، والتقاعد بعد ثلاثين. يسألها كريم أيها تستثمر من أجله. ساعدها على تصنيفها.</p>',
         )),
         sort(
           L('Keep it in savings, or invest it?', 'تبقيه في التوفير أم تستثمره؟'),
@@ -119,20 +124,9 @@ export const plan: Module = {
         )),
         exercise('invp-q001'),
         exercise('invp-q002'),
-      ],
-    }),
-    section({
-      id: 'risk-profile',
-      lessons: ['risk-profile'],
-      label: L('Part 2', 'الجزء ٢'),
-      nav: L('Risk tolerance and capacity', 'تحمّل المخاطر والقدرة عليها'),
-      title: L('How much risk can you take?', 'كم من المخاطرة يمكنك أن تتحمّل؟'),
-      standfirst: L('Karim feels brave. His finances may not agree.', 'كريم يشعر بالشجاعة. وأمواله قد لا توافقه.'),
-      time: L('5 min', '5 دقائق'),
-      blocks: [
         html(L(
-          '<p>Karim tells Noor he can take any risk: “Falls don’t scare me anymore.” But he has just changed jobs, his emergency fund is half empty, and he still owes on his car. Noor wonders whether feeling calm is the same as being able to afford a big fall.</p>',
-          '<p>يقول كريم لنور إنه يستطيع تحمّل أي مخاطرة: «الهبوط لم يعد يخيفني». لكنه غيّر وظيفته للتوّ، وصندوق طوارئه نصف فارغ، وما زال عليه قسط السيارة. تتساءل نور: هل الشعور بالهدوء هو نفسه القدرة على تحمّل هبوط كبير؟</p>',
+          '<h3>How much risk can you take?</h3><p>Karim tells Noor he can take any risk: “Falls don’t scare me anymore.” But he has just changed jobs, his emergency fund is half empty, and he still owes on his car. Noor wonders whether feeling calm is the same as being able to afford a big fall.</p>',
+          '<h3>كم من المخاطرة يمكنك أن تتحمّل؟</h3><p>يقول كريم لنور إنه يستطيع تحمّل أي مخاطرة: «الهبوط لم يعد يخيفني». لكنه غيّر وظيفته للتوّ، وصندوق طوارئه نصف فارغ، وما زال عليه قسط السيارة. تتساءل نور: هل الشعور بالهدوء هو نفسه القدرة على تحمّل هبوط كبير؟</p>',
         )),
         myth(
           L('If you feel calm about losses, you can afford more risk.', 'إذا كنت هادئًا تجاه الخسائر، فبإمكانك تحمّل مخاطرة أكبر.'),
@@ -163,20 +157,9 @@ export const plan: Module = {
         )),
         exercise('invp-q003'),
         exercise('invp-q004'),
-      ],
-    }),
-    section({
-      id: 'asset-mix',
-      lessons: ['asset-mix'],
-      label: L('Part 3', 'الجزء ٣'),
-      nav: L('Choosing a mix', 'اختيار المزيج'),
-      title: L('A mix for each bucket', 'مزيج لكل سلة'),
-      standfirst: L('Same person, three goals, three very different mixes.', 'شخص واحد، وثلاثة أهداف، وثلاثة أمزجة مختلفة جدًا.'),
-      time: L('5 min', '5 دقائق'),
-      blocks: [
         html(L(
-          '<p>Noor now picks a split for each bucket between <strong>stocks</strong> (growth, big swings), <strong>bonds</strong> (steadier) and <strong>cash</strong> (ready to spend). In the example she follows, money for 25 years from now holds about 80% stocks. She has to fill in her one-year goal.</p>',
-          '<p>تختار نور الآن لكل سلة تقسيمًا بين <strong>الأسهم</strong> (نمو وتقلبات كبيرة) و<strong>السندات</strong> (أكثر ثباتًا) و<strong>النقد</strong> (جاهز للإنفاق). في المثال الذي تتبعه، يحمل المال المخصص لما بعد 25 سنة نحو 80% أسهمًا. وعليها أن تملأ هدف السنة الواحدة.</p>',
+          '<h3>A mix for each bucket</h3><p>Noor now picks a split for each bucket between <strong>stocks</strong> (growth, big swings), <strong>bonds</strong> (steadier) and <strong>cash</strong> (ready to spend). In the example she follows, money for 25 years from now holds about 80% stocks. She has to fill in her one-year goal.</p>',
+          '<h3>مزيج لكل سلة</h3><p>تختار نور الآن لكل سلة تقسيمًا بين <strong>الأسهم</strong> (نمو وتقلبات كبيرة) و<strong>السندات</strong> (أكثر ثباتًا) و<strong>النقد</strong> (جاهز للإنفاق). في المثال الذي تتبعه، يحمل المال المخصص لما بعد 25 سنة نحو 80% أسهمًا. وعليها أن تملأ هدف السنة الواحدة.</p>',
         )),
         predict(
           L('In the example, how much of the one-year money is in stocks?', 'في المثال، ما نسبة الأسهم في مال السنة الواحدة؟'),
@@ -211,20 +194,31 @@ export const plan: Module = {
         )),
         exercise('invp-q005'),
         exercise('invp-q006'),
+        takeaways([
+          L('Every goal needs a date; the date decides how much risk that money can carry.', 'كل هدف يحتاج موعدًا، والموعد يحدد مقدار المخاطرة التي يتحملها ذلك المال.'),
+          L('Let the lower of your tolerance and your capacity set your risk.', 'دع الأدنى من تحمّلك وقدرتك يحدد مخاطرتك.'),
+          L('Do not judge your tolerance in a rising market: everyone feels brave then.', 'لا تحكم على تحمّلك في سوق صاعدة: الجميع يشعر بالشجاعة حينها.'),
+          L('Give each bucket its own mix, calmer as its date comes closer.', 'امنح كل سلة مزيجها الخاص، وأهدأ كلما اقترب موعدها.'),
+        ]),
       ],
     }),
+
     section({
       id: 'automate',
       lessons: ['automate'],
-      label: L('Part 4', 'الجزء ٤'),
-      nav: L('Automate it', 'أتمتة الخطة'),
-      title: L('Make the plan run by itself', 'اجعل الخطة تعمل وحدها'),
-      standfirst: L('Noor sets it up once, and the habit does the rest.', 'تضبطها نور مرة واحدة، والعادة تتولى الباقي.'),
-      time: L('5 min', '5 دقائق'),
+      label: L('Lesson 2', 'الدرس 2'),
+      nav: L('Automate, rebalance, write it down', 'الأتمتة وإعادة التوازن والتدوين'),
+      title: L('A plan that runs by itself, written down', 'خطة تعمل وحدها، ومكتوبة'),
+      standfirst: L('Set the habit up once, keep the mix you chose, and decide in calm what to do in a storm.', 'اضبط العادة مرة واحدة، وحافظ على المزيج الذي اخترته، وقرّر في الهدوء ما تفعله في العاصفة.'),
       blocks: [
+        objectives([
+          L('How to automate a fixed amount on a fixed day', 'كيف تؤتمت مبلغًا ثابتًا في يوم ثابت'),
+          L('Rebalancing by the calendar or by a band', 'إعادة التوازن وفق التقويم أو وفق نطاق'),
+          L('What goes on a one-page plan, including your crash rules', 'ما تتضمنه خطة الصفحة الواحدة، ومنه قواعدك عند الانهيار'),
+        ]),
         html(L(
-          '<p>Noor sets <strong>100 a month</strong> to move into her fund the day after payday. Over three months the price is 10, then 5, then 8. Her 300 buys 42.5 units in total. The average price she saw was about 7.67. What did each of her units actually cost?</p>',
-          '<p>تضبط نور تحويل <strong>100 شهريًا</strong> إلى صندوقها في اليوم التالي للراتب. خلال ثلاثة أشهر كان السعر 10، ثم 5، ثم 8. اشترت الـ300 ما مجموعه 42.5 وحدة. ومتوسط السعر الذي رأته نحو 7.67. فكم كلّفتها كل وحدة فعلًا؟</p>',
+          '<h3>Make the plan run by itself</h3><p>Noor sets <strong>100 a month</strong> to move into her fund the day after payday. Over three months the price is 10, then 5, then 8. Her 300 buys 42.5 units in total. The average price she saw was about 7.67. What did each of her units actually cost?</p>',
+          '<h3>اجعل الخطة تعمل وحدها</h3><p>تضبط نور تحويل <strong>100 شهريًا</strong> إلى صندوقها في اليوم التالي للراتب. خلال ثلاثة أشهر كان السعر 10، ثم 5، ثم 8. اشترت الـ300 ما مجموعه 42.5 وحدة. ومتوسط السعر الذي رأته نحو 7.67. فكم كلّفتها كل وحدة فعلًا؟</p>',
         )),
         predict(
           L('What was Noor’s average cost per unit?', 'كم كان متوسط تكلفة الوحدة لدى نور؟'),
@@ -260,20 +254,9 @@ export const plan: Module = {
         )),
         exercise('invp-q007'),
         exercise('invp-q008'),
-      ],
-    }),
-    section({
-      id: 'rebalance',
-      lessons: ['rebalance'],
-      label: L('Part 5', 'الجزء ٥'),
-      nav: L('Rebalancing', 'إعادة التوازن'),
-      title: L('Keep the mix you chose', 'حافظ على المزيج الذي اخترته'),
-      standfirst: L('Markets move your mix without asking.', 'الأسواق تحرّك مزيجك دون أن تستأذنك.'),
-      time: L('5 min', '5 دقائق'),
-      blocks: [
         html(L(
-          '<p>After two strong years, stocks are now <strong>68%</strong> of Karim’s long-term money. His target was 60%, and his rule is to act when a weight drifts more than 5 points. He has some new money arriving next month. What would you do in his place?</p>',
-          '<p>بعد عامين قويين، صارت الأسهم <strong>68%</strong> من مال كريم طويل الأجل. وكان هدفه 60%، وقاعدته أن يتحرك عندما ينحرف وزن بأكثر من 5 نقاط. ولديه مال جديد يصل الشهر القادم. ماذا كنت ستفعل مكانه؟</p>',
+          '<h3>Keep the mix you chose</h3><p>After two strong years, stocks are now <strong>68%</strong> of Karim’s long-term money. His target was 60%, and his rule is to act when a weight drifts more than 5 points. He has some new money arriving next month. What would you do in his place?</p>',
+          '<h3>حافظ على المزيج الذي اخترته</h3><p>بعد عامين قويين، صارت الأسهم <strong>68%</strong> من مال كريم طويل الأجل. وكان هدفه 60%، وقاعدته أن يتحرك عندما ينحرف وزن بأكثر من 5 نقاط. ولديه مال جديد يصل الشهر القادم. ماذا كنت ستفعل مكانه؟</p>',
         )),
         choice(L('Stocks are 68% against a 60% target. What would you do?', 'الأسهم 68% مقابل هدف 60%. ماذا كنت ستفعل؟'), [
           [
@@ -309,20 +292,9 @@ export const plan: Module = {
         )),
         exercise('invp-q009'),
         exercise('invp-q010'),
-      ],
-    }),
-    section({
-      id: 'written-plan',
-      lessons: ['written-plan'],
-      label: L('Part 6', 'الجزء ٦'),
-      nav: L('Your one-page plan', 'خطتك في صفحة واحدة'),
-      title: L('Write it down, before the storm', 'دوّنها قبل العاصفة'),
-      standfirst: L('One page, written while calm, for the day the market is not.', 'صفحة واحدة، تُكتب في الهدوء، ليوم لا يكون فيه السوق هادئًا.'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>Noor puts it all on <strong>one page</strong>. Karim offers to “improve” it with what he picked up online this week. A plan you can read in two minutes is a plan you will actually check, so only some things belong on it. Which ones?</p>',
-          '<p>تجمع نور كل شيء في <strong>صفحة واحدة</strong>. ويعرض كريم أن «يحسّنها» بما التقطه على الإنترنت هذا الأسبوع. الخطة التي تقرؤها في دقيقتين هي خطة ستراجعها فعلًا، لذا لا ينتمي إليها إلا بعض الأشياء. فأيها؟</p>',
+          '<h3>Write it down, before the storm</h3><p>Noor puts it all on <strong>one page</strong>. Karim offers to “improve” it with what he picked up online this week. A plan you can read in two minutes is a plan you will actually check, so only some things belong on it. Which ones?</p>',
+          '<h3>دوّنها قبل العاصفة</h3><p>تجمع نور كل شيء في <strong>صفحة واحدة</strong>. ويعرض كريم أن «يحسّنها» بما التقطه على الإنترنت هذا الأسبوع. الخطة التي تقرؤها في دقيقتين هي خطة ستراجعها فعلًا، لذا لا ينتمي إليها إلا بعض الأشياء. فأيها؟</p>',
         )),
         sort(
           L('On Noor’s one-page plan, or not?', 'في خطة نور ذات الصفحة الواحدة أم لا؟'),
@@ -360,14 +332,14 @@ export const plan: Module = {
         exercise('invp-q011'),
         exercise('invp-q012'),
         takeaways([
-          L('Give every goal a date and put it in a bucket', 'امنح كل هدف موعدًا وضعه في سلة'),
-          L('Let the lower of tolerance and capacity set your risk', 'دع الأدنى من التحمّل والقدرة يحدد مخاطرتك'),
-          L('Pick a mix per bucket and make it calmer as the date nears', 'اختر مزيجًا لكل سلة واجعله أهدأ مع اقتراب الموعد'),
-          L('Automate a fixed amount and rebalance on a schedule', 'أتمت مبلغًا ثابتًا وأعد التوازن وفق جدول'),
-          L('Write one page, with crash rules, and follow it', 'اكتب صفحة واحدة بقواعد للانهيار والتزم بها'),
+          L('Automate a fixed amount on a fixed day, in good months and bad.', 'أتمت مبلغًا ثابتًا في يوم ثابت، في الأشهر الجيدة والسيئة.'),
+          L('Rebalance on a schedule or a band, not on a hunch.', 'أعد التوازن وفق جدول أو نطاق، لا وفق حدس.'),
+          L('Write one page, with crash rules, while markets are calm.', 'اكتب صفحة واحدة بقواعد للانهيار، والأسواق هادئة.'),
+          L('Change the plan when your life changes, not in the middle of a fall.', 'غيّر الخطة حين تتغير حياتك، لا في منتصف الهبوط.'),
         ]),
       ],
     }),
+
     section({
       id: 'practice-goal',
       lessons: ['practice-goal'],

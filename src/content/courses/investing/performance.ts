@@ -2,7 +2,7 @@
 // Judging and valuing, unit 14: how to judge a fund's performance. Noor (نور) and Karim (كريم) measure alpha and beta,
 // ask whether a winning record is luck or skill, compare funds fairly and test the idea of efficient markets.
 import type { Module } from '../../types'
-import { L, box, cover, diagram, exercise, formula, html, keyIdea, mcq, myth, predict, section, table, takeaways } from '../../helpers'
+import { L, box, cover, diagram, exercise, formula, html, keyIdea, mcq, myth, objectives, predict, section, table, takeaways } from '../../helpers'
 
 const W = 'performance'
 const P = 'invpe'
@@ -71,15 +71,20 @@ export const performance: Module = {
     section({
       id: 'alpha-beta',
       lessons: ['alpha-beta'],
-      label: L('Intro', 'مقدمة'),
-      nav: L('Alpha, beta and R²', 'ألفا وبيتا ومعامل التحديد'),
-      title: L('Did the fund beat its risk?', 'هل تفوّق الصندوق على مخاطرته؟'),
-      standfirst: L('Beating the market is not the test. Beating the return your risk called for is.', 'التفوق على السوق ليس هو الاختبار. الاختبار هو التفوق على العائد الذي تستدعيه مخاطرتك.'),
-      time: L('6 min', '6 دقائق'),
+      label: L('Lesson 1', 'الدرس 1'),
+      nav: L('Alpha, luck and skill', 'ألفا والحظ والمهارة'),
+      title: L('Did the fund beat its risk, and was it skill?', 'هل تفوّق الصندوق على مخاطرته، وهل كانت مهارة؟'),
+      standfirst: L('Measuring a fund against the return its risk called for, and why a winning streak proves little.', 'قياس الصندوق بالعائد الذي تستدعيه مخاطرته، ولماذا لا تثبت سلسلة النجاح إلا القليل.'),
       blocks: [
+        objectives([
+          L('How to measure a fund’s alpha against its beta', 'كيف تقيس ألفا الصندوق مقابل بيتا'),
+          L('What R² tells you about a fund', 'ماذا يخبرك معامل التحديد عن الصندوق'),
+          L('Why luck produces winning streaks', 'لماذا يصنع الحظ سلاسل نجاح'),
+          L('How many years it takes to tell skill from luck', 'كم سنة يتطلب التمييز بين المهارة والحظ'),
+        ]),
         html(L(
-          '<p>Karim’s colleague is thrilled with <strong>Horizon Fund (fictional)</strong>: over ten years it returned <strong>14%</strong> a year, while the market returned <strong>10%</strong>. “Four points a year better than the market!” Noor asks one question first: how much risk did it take? The fund’s beta was <strong>1.5</strong>, and safe government bills paid <strong>2%</strong>.</p>',
-          '<p>زميل كريم متحمس لـ<strong>صندوق الأفق (خيالي)</strong>: خلال عشر سنوات حقق <strong>14%</strong> سنويًا، بينما حقق السوق <strong>10%</strong>. «أفضل من السوق بأربع نقاط سنويًا!» تسأل نور سؤالًا واحدًا أولًا: ما قدر المخاطرة التي تحمّلها؟ كانت بيتا الصندوق <strong>1.5</strong>، وكانت الأذونات الحكومية الآمنة تدفع <strong>2%</strong>.</p>',
+          '<h3>Did the fund beat its risk?</h3><p>Karim’s colleague is thrilled with <strong>Horizon Fund (fictional)</strong>: over ten years it returned <strong>14%</strong> a year, while the market returned <strong>10%</strong>. “Four points a year better than the market!” Noor asks one question first: how much risk did it take? The fund’s beta was <strong>1.5</strong>, and safe government bills paid <strong>2%</strong>.</p>',
+          '<h3>هل تفوّق الصندوق على مخاطرته؟</h3><p>زميل كريم متحمس لـ<strong>صندوق الأفق (خيالي)</strong>: خلال عشر سنوات حقق <strong>14%</strong> سنويًا، بينما حقق السوق <strong>10%</strong>. «أفضل من السوق بأربع نقاط سنويًا!» تسأل نور سؤالًا واحدًا أولًا: ما قدر المخاطرة التي تحمّلها؟ كانت بيتا الصندوق <strong>1.5</strong>، وكانت الأذونات الحكومية الآمنة تدفع <strong>2%</strong>.</p>',
         )),
         predict(
           L('With a beta of 1.5, what return did Horizon’s market risk alone call for?', 'ببيتا 1.5، ما العائد الذي تستدعيه مخاطرة السوق في صندوق الأفق وحدها؟'),
@@ -119,20 +124,9 @@ export const performance: Module = {
         exercise('invpe-q001'),
         exercise('invpe-q002'),
         exercise('invpe-q003'),
-      ],
-    }),
-    section({
-      id: 'luck-skill',
-      lessons: ['luck-skill'],
-      label: L('Part 1', 'الجزء ١'),
-      nav: L('Luck or skill?', 'حظ أم مهارة؟'),
-      title: L('Five winning years in a row', 'خمس سنوات رابحة متتالية'),
-      standfirst: L('Why a great track record proves less than it seems.', 'لماذا يثبت السجل الرائع أقل مما يبدو.'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>Karim reads about a manager who beat the market <strong>five years in a row</strong>. “That cannot be luck,” he says. Noor suggests a game: picture <strong>1,000 managers</strong> with no skill at all, each with an even chance of beating the market in any year, like tossing a coin.</p>',
-          '<p>يقرأ كريم عن مدير تفوّق على السوق <strong>خمس سنوات متتالية</strong>. يقول: «هذا لا يمكن أن يكون حظًا». تقترح نور لعبة: تخيّل <strong>1,000 مدير</strong> بلا أي مهارة، لكل منهم فرصة متساوية للتفوق على السوق في أي سنة، كرمي قطعة نقود.</p>',
+          '<h3>Five winning years in a row</h3><p>Karim reads about a manager who beat the market <strong>five years in a row</strong>. “That cannot be luck,” he says. Noor suggests a game: picture <strong>1,000 managers</strong> with no skill at all, each with an even chance of beating the market in any year, like tossing a coin.</p>',
+          '<h3>خمس سنوات رابحة متتالية</h3><p>يقرأ كريم عن مدير تفوّق على السوق <strong>خمس سنوات متتالية</strong>. يقول: «هذا لا يمكن أن يكون حظًا». تقترح نور لعبة: تخيّل <strong>1,000 مدير</strong> بلا أي مهارة، لكل منهم فرصة متساوية للتفوق على السوق في أي سنة، كرمي قطعة نقود.</p>',
         )),
         predict(
           L('How many of the 1,000 beat the market five years in a row, by luck alone?', 'كم مديرًا من الألف يتفوق على السوق خمس سنوات متتالية بالحظ وحده؟'),
@@ -176,20 +170,32 @@ export const performance: Module = {
         exercise('invpe-q004'),
         exercise('invpe-q005'),
         exercise('invpe-q006'),
+        takeaways([
+          L('Judge a fund by its alpha: the return beyond what its beta called for.', 'احكم على الصندوق بألفا: العائد الزائد عمّا تستدعيه بيتا.'),
+          L('R² shows how much of a fund’s movement the market explains.', 'معامل التحديد يبيّن كم يفسّر السوق من حركة الصندوق.'),
+          L('Luck produces streaks; proving skill takes decades of data.', 'الحظ يصنع سلاسل نجاح، وإثبات المهارة يتطلب عقودًا من البيانات.'),
+          L('Survivorship bias hides the funds that closed, so the averages look better than they were.', 'انحياز البقاء يخفي الصناديق التي أُغلقت، فتبدو المتوسطات أفضل مما كانت.'),
+        ]),
       ],
     }),
+
     section({
       id: 'fair-compare',
       lessons: ['fair-compare'],
-      label: L('Part 2', 'الجزء ٢'),
-      nav: L('Comparing funds fairly', 'مقارنة الصناديق بإنصاف'),
-      title: L('The right yardstick', 'المقياس الصحيح'),
-      standfirst: L('Sharpe, Treynor, the information ratio, and a benchmark that holds what the fund holds.', 'نسبة شارب ونسبة ترينور ونسبة المعلومات، ومؤشر مرجعي يملك ما يملكه الصندوق.'),
-      time: L('6 min', '6 دقائق'),
+      label: L('Lesson 2', 'الدرس 2'),
+      nav: L('Fair comparisons and efficient markets', 'المقارنة المنصفة وكفاءة الأسواق'),
+      title: L('The right yardstick, and whether anyone can win', 'المقياس الصحيح، وهل يمكن لأحد أن يربح'),
+      standfirst: L('Ratios and benchmarks that compare funds fairly, and what efficient markets mean for beating them.', 'نسب ومؤشرات تقارن الصناديق بإنصاف، وماذا تعني كفاءة الأسواق لمن يريد التفوق عليها.'),
       blocks: [
+        objectives([
+          L('When to use the Sharpe ratio, the Treynor ratio and the information ratio', 'متى تستخدم نسبة شارب ونسبة ترينور ونسبة المعلومات'),
+          L('How factor models and matching give a fair benchmark', 'كيف تعطي نماذج العوامل والمطابقة مؤشرًا مرجعيًا منصفًا'),
+          L('The efficient market hypothesis and its three forms', 'فرضية كفاءة السوق وأشكالها الثلاثة'),
+          L('Why anomalies fade once they are published', 'لماذا تتلاشى الظواهر الشاذة بعد نشرها'),
+        ]),
         html(L(
-          '<p>Noor keeps most of her savings in a low-cost index fund and wants to add one active fund. <strong>Cedar Fund (fictional)</strong>, which buys small, cheap companies, beat the market index by <strong>3 points</strong> a year for a decade. Noor wonders whether that is skill, or just the kind of shares it holds.</p>',
-          '<p>تحتفظ نور بمعظم مدخراتها في صندوق مؤشر منخفض التكلفة، وتريد إضافة صندوق نشط واحد. <strong>صندوق الأرز (خيالي)</strong>، الذي يشتري شركات صغيرة ورخيصة، تفوّق على مؤشر السوق بـ<strong>3 نقاط</strong> سنويًا طوال عقد. تتساءل نور: هل هذه مهارة، أم مجرد نوع الأسهم التي يملكها؟</p>',
+          '<h3>The right yardstick</h3><p>Noor keeps most of her savings in a low-cost index fund and wants to add one active fund. <strong>Cedar Fund (fictional)</strong>, which buys small, cheap companies, beat the market index by <strong>3 points</strong> a year for a decade. Noor wonders whether that is skill, or just the kind of shares it holds.</p>',
+          '<h3>المقياس الصحيح</h3><p>تحتفظ نور بمعظم مدخراتها في صندوق مؤشر منخفض التكلفة، وتريد إضافة صندوق نشط واحد. <strong>صندوق الأرز (خيالي)</strong>، الذي يشتري شركات صغيرة ورخيصة، تفوّق على مؤشر السوق بـ<strong>3 نقاط</strong> سنويًا طوال عقد. تتساءل نور: هل هذه مهارة، أم مجرد نوع الأسهم التي يملكها؟</p>',
         )),
         predict(
           L('Measured against the market, size and value factors, how much of Cedar’s 3-point edge is left?', 'بالقياس إلى عوامل السوق والحجم والقيمة، كم يبقى من تفوّق صندوق الأرز البالغ 3 نقاط؟'),
@@ -237,20 +243,9 @@ export const performance: Module = {
         exercise('invpe-q007'),
         exercise('invpe-q008'),
         exercise('invpe-q009'),
-      ],
-    }),
-    section({
-      id: 'efficiency',
-      lessons: ['efficiency'],
-      label: L('Part 3', 'الجزء ٣'),
-      nav: L('Efficient markets', 'كفاءة الأسواق'),
-      title: L('Can anyone beat the market?', 'هل يمكن لأحد أن يتفوق على السوق؟'),
-      standfirst: L('How fast prices take in news, and why winning patterns fade.', 'ما مدى سرعة دخول الأخبار في الأسعار، ولماذا تتلاشى الأنماط الرابحة.'),
-      time: L('6 min', '6 دقائق'),
-      blocks: [
         html(L(
-          '<p>Karim finds a tip online: “Shares tend to fall on Mondays. Buy on Monday afternoon, sell on Friday, and beat the market.” The pattern looks great in old data. Noor asks a simple question: if it is that easy, why has no one already traded it away?</p>',
-          '<p>يجد كريم نصيحة على الإنترنت: «الأسهم تميل إلى الهبوط أيام الاثنين. اشترِ بعد ظهر الاثنين وبِع يوم الجمعة، وتفوّق على السوق». يبدو النمط رائعًا في البيانات القديمة. تسأل نور سؤالًا بسيطًا: إن كان بهذه السهولة، فلماذا لم يستغله أحد حتى يختفي؟</p>',
+          '<h3>Can anyone beat the market?</h3><p>Karim finds a tip online: “Shares tend to fall on Mondays. Buy on Monday afternoon, sell on Friday, and beat the market.” The pattern looks great in old data. Noor asks a simple question: if it is that easy, why has no one already traded it away?</p>',
+          '<h3>هل يمكن لأحد أن يتفوق على السوق؟</h3><p>يجد كريم نصيحة على الإنترنت: «الأسهم تميل إلى الهبوط أيام الاثنين. اشترِ بعد ظهر الاثنين وبِع يوم الجمعة، وتفوّق على السوق». يبدو النمط رائعًا في البيانات القديمة. تسأل نور سؤالًا بسيطًا: إن كان بهذه السهولة، فلماذا لم يستغله أحد حتى يختفي؟</p>',
         )),
         myth(
           L('A pattern that made easy money in the past will keep making money once it is widely known.', 'النمط الذي حقق أرباحًا سهلة في الماضي سيواصل تحقيقها بعد أن يعرفه الجميع.'),
@@ -298,11 +293,10 @@ export const performance: Module = {
         exercise('invpe-q011'),
         exercise('invpe-q012'),
         takeaways([
-          L('Judge a fund by its alpha: the return beyond what its beta called for', 'احكم على الصندوق بألفا: العائد الزائد عمّا تستدعيه بيتا'),
-          L('R² shows how much of a fund’s movement the market explains', 'معامل التحديد يبيّن كم يفسّر السوق من حركة الصندوق'),
-          L('Luck produces streaks; proving skill takes decades of data', 'الحظ يصنع سلاسل نجاح؛ وإثبات المهارة يتطلب عقودًا من البيانات'),
-          L('Sharpe for all your risky money, Treynor for one fund of many, information ratio against a benchmark', 'شارب لكل أموالك الخطرة، وترينور لصندوق بين كثيرة، ونسبة المعلومات مقابل مؤشر مرجعي'),
-          L('Prices take in news fast; published patterns tend to fade', 'الأخبار تدخل الأسعار بسرعة؛ والأنماط المنشورة تميل إلى التلاشي'),
+          L('Sharpe for all your risky money, Treynor for one fund of many, the information ratio against a benchmark.', 'شارب لكل أموالك الخطرة، وترينور لصندوق بين كثيرة، ونسبة المعلومات مقابل مؤشر مرجعي.'),
+          L('Measure a fund against what it really holds: much apparent alpha is cheap factor exposure.', 'قِس الصندوق بما يملكه فعلًا: كثير مما يبدو ألفا هو ميل رخيص إلى العوامل.'),
+          L('Prices take in news fast, so easy profits rarely last.', 'تدخل الأخبار في الأسعار بسرعة، لذا نادرًا ما تدوم الأرباح السهلة.'),
+          L('Published patterns tend to fade; what remains may be pay for risk.', 'الأنماط المنشورة تميل إلى التلاشي، وما يبقى قد يكون ثمنًا للمخاطرة.'),
         ]),
       ],
     }),
