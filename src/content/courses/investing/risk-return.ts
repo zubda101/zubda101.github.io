@@ -85,7 +85,7 @@ export const riskReturn: Module = {
         ),
         html(L(
           '<p>The <strong>arithmetic average</strong> adds the yearly returns and divides by the number of years. The <strong>geometric average</strong> asks a different question: what steady yearly return would turn the starting sum into the end sum? From 1,000 to 750 in two years is about −13.4% a year. The geometric average is what your money actually earned.</p>',
-          '<p><strong>المتوسط الحسابي</strong> يجمع العوائد السنوية ويقسمها على عدد السنوات. أما <strong>المتوسط الهندسي</strong> فيطرح سؤالًا آخر: ما العائد السنوي الثابت الذي يحوّل المبلغ الأول إلى المبلغ الأخير؟ من 1,000 إلى 750 في عامين يعني نحو −13.4% سنويًا. والمتوسط الهندسي هو ما ربحه مالك فعلًا.</p>',
+          '<p><strong>المتوسط الحسابي</strong> (<span lang="en">Arithmetic Average</span>) يجمع العوائد السنوية ويقسمها على عدد السنوات. أما <strong>المتوسط الهندسي</strong> (<span lang="en">Geometric Average</span>) فيطرح سؤالًا آخر: ما العائد السنوي الثابت الذي يحوّل المبلغ الأول إلى المبلغ الأخير؟ من 1,000 إلى 750 في عامين يعني نحو −13.4% سنويًا. والمتوسط الهندسي هو ما ربحه مالك فعلًا.</p>',
         )),
         formula('Geometric average = (end ÷ start) ^ (1 ÷ years) − 1', L(
           'Also called the compound annual growth rate. Example: (750 ÷ 1,000) ^ (1 ÷ 2) − 1 ≈ −13.4% a year.',
@@ -93,7 +93,7 @@ export const riskReturn: Module = {
         )),
         html(L(
           '<p>The two averages match only when returns never change. The more they swing, the wider the gap. Take three funds over two years: a steady +5% a year ends at about 1,103; +30% then −20% averages the same 5% on paper but ends at 1,040; Karim’s +50% then −50% ends at 750. Volatility quietly eats into what you keep.</p>',
-          '<p>يتطابق المتوسطان فقط حين لا تتغير العوائد أبدًا. وكلما زاد تأرجحها، اتسعت الفجوة. خذ ثلاثة صناديق على عامين: +5% ثابتة سنويًا تنتهي عند نحو 1,103؛ و+30% ثم −20% متوسطها 5% نفسها على الورق لكنها تنتهي عند 1,040؛ و+50% ثم −50% لدى كريم تنتهي عند 750. التقلب يأكل بصمت مما تحتفظ به.</p>',
+          '<p>يتطابق المتوسطان فقط حين لا تتغير العوائد أبدًا. وكلما زاد تأرجحها، اتسعت الفجوة. خذ ثلاثة صناديق على عامين: +5% ثابتة سنويًا تنتهي عند نحو 1,103؛ و+30% ثم −20% متوسطها 5% نفسها على الورق لكنها تنتهي عند 1,040؛ و+50% ثم −50% لدى كريم تنتهي عند 750. التقلب (<span lang="en">Volatility</span>) يأكل بصمت مما تحتفظ به.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -136,7 +136,7 @@ export const riskReturn: Module = {
         ]),
         html(L(
           '<p>Investors measure risk by how widely returns spread around their average. The usual yardstick is the <strong>standard deviation</strong>, also called <strong>volatility</strong>. If returns are roughly bell-shaped, about two years in three land within one standard deviation of the average, and about 19 in 20 within two. Fund A’s volatility is about 3%; Fund B’s about 15%.</p>',
-          '<p>يقيس المستثمرون المخاطرة بمدى انتشار العوائد حول متوسطها. والمقياس المعتاد هو <strong>الانحراف المعياري</strong>، ويُسمّى أيضًا <strong>التقلب</strong>. إن كانت العوائد على شكل الجرس تقريبًا، فنحو عامين من كل ثلاثة يقعان ضمن انحراف معياري واحد من المتوسط، ونحو 19 من 20 ضمن انحرافين. تقلب الصندوق A نحو 3%؛ والصندوق B نحو 15%.</p>',
+          '<p>يقيس المستثمرون المخاطرة بمدى انتشار العوائد حول متوسطها. والمقياس المعتاد هو <strong>الانحراف المعياري</strong> (<span lang="en">Standard Deviation</span>)، ويُسمّى أيضًا <strong>التقلب</strong>. إن كانت العوائد على شكل الجرس تقريبًا، فنحو عامين من كل ثلاثة يقعان ضمن انحراف معياري واحد من المتوسط، ونحو 19 من 20 ضمن انحرافين. تقلب الصندوق A نحو 3%؛ والصندوق B نحو 15%.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -154,7 +154,7 @@ export const riskReturn: Module = {
         )),
         html(L(
           '<p>Standard deviation has limits. It treats a surprise gain like a surprise loss, and real markets have <strong>fat tails</strong>: crashes come more often than a bell curve says. So investors also use other measures:</p>',
-          '<p>للانحراف المعياري حدود. فهو يعامل المكسب المفاجئ كالخسارة المفاجئة، والأسواق الحقيقية لها <strong>ذيول سميكة</strong>: الانهيارات تأتي أكثر مما يقول منحنى الجرس. لذا يستخدم المستثمرون مقاييس أخرى أيضًا:</p>',
+          '<p>للانحراف المعياري حدود. فهو يعامل المكسب المفاجئ كالخسارة المفاجئة، والأسواق الحقيقية لها <strong>ذيول سميكة</strong> (<span lang="en">Fat Tails</span>): الانهيارات تأتي أكثر مما يقول منحنى الجرس. لذا يستخدم المستثمرون مقاييس أخرى أيضًا:</p>',
         )),
         table(
           [L('Measure', 'المقياس'), L('What it asks', 'ما الذي يسأله')],
@@ -197,7 +197,7 @@ export const riskReturn: Module = {
         ]),
         html(L(
           '<p>“If shares can fall a third in a year,” Karim asks, “why does anyone hold them instead of safe government bills?” Noor finds long histories that track many countries’ markets for more than a century. The rough answer sits in the averages, after inflation.</p>',
-          '<p>يسأل كريم: «إن كانت الأسهم قد تهبط الثلث في عام، فلماذا يملكها أحد بدل أذونات الحكومة الآمنة؟» تجد نور سجلات تاريخية طويلة تتبع أسواق دول كثيرة لأكثر من قرن. والجواب التقريبي في المتوسطات، بعد التضخم.</p>',
+          '<p>يسأل كريم: «إن كانت الأسهم (<span lang="en">Stocks</span>) قد تهبط الثلث في عام، فلماذا يملكها أحد بدل أذونات الحكومة الآمنة؟» تجد نور سجلات تاريخية طويلة تتبع أسواق دول كثيرة لأكثر من قرن. والجواب التقريبي في المتوسطات، بعد التضخم (<span lang="en">Inflation</span>).</p>',
         )),
         predict(
           L('Over the long run, roughly how much more a year have shares earned than safe bills?', 'على المدى الطويل، كم تقريبًا حققت الأسهم سنويًا أكثر من الأذونات الآمنة؟'),
@@ -210,7 +210,7 @@ export const riskReturn: Module = {
         ),
         html(L(
           '<p>That extra return is the <strong>risk premium</strong>: what investors have earned for bearing risk instead of holding a safe asset. It is the <strong>risk–return trade-off</strong> at work. No one would hold a volatile asset unless it was expected to pay more on average. But “expected” and “on average” matter: the premium shows up over decades, not every year.</p>',
-          '<p>هذا العائد الإضافي هو <strong>علاوة المخاطرة</strong>: ما حققه المستثمرون مقابل تحمّل المخاطرة بدل امتلاك أصل آمن. إنها <strong>المقايضة بين المخاطرة والعائد</strong> وهي تعمل. لا أحد يمتلك أصلًا متقلبًا ما لم يُتوقع أن يدفع أكثر في المتوسط. لكن «متوقع» و«في المتوسط» مهمتان: العلاوة تظهر على مدى عقود، لا كل عام.</p>',
+          '<p>هذا العائد الإضافي هو <strong>علاوة المخاطرة</strong> (<span lang="en">Risk Premium</span>): ما حققه المستثمرون مقابل تحمّل المخاطرة بدل امتلاك أصل آمن. إنها <strong>المقايضة بين المخاطرة والعائد</strong> (<span lang="en">Risk–return Trade-off</span>) وهي تعمل. لا أحد يمتلك أصلًا متقلبًا ما لم يُتوقع أن يدفع أكثر في المتوسط. لكن «متوقع» و«في المتوسط» مهمتان: العلاوة تظهر على مدى عقود، لا كل عام.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),

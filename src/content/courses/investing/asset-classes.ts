@@ -105,7 +105,7 @@ export const assetClasses: Module = {
         ),
         html(L(
           '<p>Investments that behave alike form an <strong>asset class</strong>: <strong>stocks</strong> (owning part of a business), <strong>bonds</strong> (lending), <strong>cash</strong> (keeping money safe and close) and alternatives such as property or gold. In the same year they can do very different things.</p>',
-          '<p>الاستثمارات التي تتصرف بشكل متشابه تشكّل <strong>فئة أصول</strong>: <strong>الأسهم</strong> (امتلاك جزء من شركة)، و<strong>السندات</strong> (الإقراض)، و<strong>النقد</strong> (حفظ المال آمنًا وقريبًا)، والبدائل مثل العقار أو الذهب. وفي العام نفسه قد تفعل أشياء مختلفة جدًا.</p>',
+          '<p>الاستثمارات التي تتصرف بشكل متشابه تشكّل <strong>فئة أصول</strong> (<span lang="en">Asset Class</span>): <strong>الأسهم</strong> (امتلاك جزء من شركة)، و<strong>السندات</strong> (الإقراض)، و<strong>النقد</strong> (حفظ المال آمنًا وقريبًا)، والبدائل مثل العقار أو الذهب. وفي العام نفسه قد تفعل أشياء مختلفة جدًا.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -139,7 +139,7 @@ export const assetClasses: Module = {
         ),
         html(L(
           '<p>A share is a small slice of a company. When profits grow, the slice tends to be worth more. Some companies also hand part of their profits to shareholders as <strong>dividends</strong>. Add the two and you get the <strong>total return</strong>: price change plus dividends.</p>',
-          '<p>السهم شريحة صغيرة من شركة. عندما تنمو الأرباح، تميل قيمة الشريحة إلى الارتفاع. وتعطي بعض الشركات جزءًا من أرباحها للمساهمين على شكل <strong>توزيعات أرباح</strong>. اجمع الاثنين تحصل على <strong>العائد الكلي</strong>: تغيّر السعر مع التوزيعات.</p>',
+          '<p>السهم شريحة صغيرة من شركة. عندما تنمو الأرباح، تميل قيمة الشريحة إلى الارتفاع. وتعطي بعض الشركات جزءًا من أرباحها للمساهمين على شكل <strong>توزيعات أرباح</strong> (<span lang="en">Dividends</span>). اجمع الاثنين تحصل على <strong>العائد الكلي</strong> (<span lang="en">Total Return</span>): تغيّر السعر مع التوزيعات.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -187,7 +187,7 @@ export const assetClasses: Module = {
         ]),
         html(L(
           '<h3>Bonds: lending your money</h3><p>Noor likes steady things, so she buys a <strong>bond</strong>: a 10-year loan to the government for 100, paying 3% a year. Soon after, interest rates jump: new government bonds pay <strong>5%</strong>. Noor wonders what someone would pay her for her old 3% bond.</p>',
-          '<h3>السندات: إقراض مالك</h3><p>نور تحب الأشياء المستقرة، فاشترت <strong>سندًا</strong>: قرضًا للحكومة مدته 10 سنوات بـ100، يدفع 3% سنويًا. وبعد وقت قصير قفزت أسعار الفائدة: صارت السندات الحكومية الجديدة تدفع <strong>5%</strong>. تتساءل نور كم سيدفع لها أحد مقابل سندها القديم ذي الـ3%.</p>',
+          '<h3>السندات: إقراض مالك</h3><p>نور تحب الأشياء المستقرة، فاشترت <strong>سندًا</strong>: قرضًا للحكومة مدته 10 سنوات بـ100، يدفع 3% سنويًا. وبعد وقت قصير قفزت أسعار الفائدة: صارت السندات (<span lang="en">Bonds</span>) الحكومية الجديدة تدفع <strong>5%</strong>. تتساءل نور كم سيدفع لها أحد مقابل سندها القديم ذي الـ3%.</p>',
         )),
         predict(
           L('Roughly what would a buyer pay for Noor’s 3% bond now?', 'كم سيدفع المشتري تقريبًا الآن مقابل سند نور ذي الـ3%؟'),
@@ -200,7 +200,7 @@ export const assetClasses: Module = {
         ),
         html(L(
           '<p>A bond is a loan to a government or a company. The borrower pays regular interest, the <strong>coupon</strong>, and returns the original amount at <strong>maturity</strong>. Held to the end, Noor still gets her 100 back. Sold early, she gets today’s price.</p>',
-          '<p>السند قرض لحكومة أو شركة. يدفع المقترض فائدة منتظمة هي <strong>الكوبون</strong>، ويعيد المبلغ الأصلي عند <strong>الاستحقاق</strong>. إن احتفظت نور به حتى النهاية تسترد الـ100. وإن باعته مبكرًا تحصل على سعر اليوم.</p>',
+          '<p>السند قرض لحكومة أو شركة. يدفع المقترض فائدة منتظمة هي <strong>الكوبون</strong> (<span lang="en">Coupon</span>)، ويعيد المبلغ الأصلي عند <strong>الاستحقاق</strong> (<span lang="en">Maturity</span>). إن احتفظت نور به حتى النهاية تسترد الـ100. وإن باعته مبكرًا تحصل على سعر اليوم.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -245,7 +245,7 @@ export const assetClasses: Module = {
         ),
         html(L(
           '<p><strong>Cash</strong> means savings accounts, term deposits, money-market funds and short-term government bills. Its value barely moves, so it is ready the day you need it. Over many years, though, its low interest often trails rising prices.</p>',
-          '<p><strong>النقد</strong> يعني حسابات التوفير والودائع لأجل وصناديق سوق النقد وأذون الخزانة قصيرة الأجل. قيمته بالكاد تتحرك، فهو جاهز يوم تحتاجه. لكن على مدى سنوات طويلة كثيرًا ما تتأخر فائدته المنخفضة عن ارتفاع الأسعار.</p>',
+          '<p><strong>النقد</strong> يعني حسابات التوفير والودائع لأجل وصناديق سوق النقد (<span lang="en">Money Market</span>) وأذون الخزانة (<span lang="en">Treasury Bill</span>) قصيرة الأجل. قيمته بالكاد تتحرك، فهو جاهز يوم تحتاجه. لكن على مدى سنوات طويلة كثيرًا ما تتأخر فائدته المنخفضة عن ارتفاع الأسعار.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -292,7 +292,7 @@ export const assetClasses: Module = {
         ]),
         html(L(
           '<h3>Funds: buying many investments at once</h3><p>Karim has 500 more to put into stocks. He has three ideas: more of the bakery chain he knows, a fund whose manager picks companies to try to beat the market, or an <strong>index fund</strong> that simply holds every large company in the market.</p>',
-          '<h3>الصناديق: شراء استثمارات كثيرة دفعة واحدة</h3><p>لدى كريم 500 إضافية يريد وضعها في الأسهم. لديه ثلاث أفكار: المزيد من سلسلة المخابز التي يعرفها، أو صندوق يختار مديره الشركات محاولًا التفوق على السوق، أو <strong>صندوق مؤشر</strong> يمتلك ببساطة كل الشركات الكبيرة في السوق.</p>',
+          '<h3>الصناديق: شراء استثمارات كثيرة دفعة واحدة</h3><p>لدى كريم 500 إضافية يريد وضعها في الأسهم (<span lang="en">Stocks</span>). لديه ثلاث أفكار: المزيد من سلسلة المخابز التي يعرفها، أو صندوق يختار مديره الشركات محاولًا التفوق على السوق، أو <strong>صندوق مؤشر</strong> (<span lang="en">Index Fund</span>) يمتلك ببساطة كل الشركات الكبيرة في السوق.</p>',
         )),
         choice(L('Where would you put Karim’s 500?', 'أين كنت ستضع الـ500 التي لدى كريم؟'), [
           [
@@ -334,7 +334,7 @@ export const assetClasses: Module = {
         )),
         box('keypoint', L('Check the cost', 'تحقّق من التكلفة'), L(
           'Every fund charges a yearly fee, the <strong>expense ratio</strong>, taken from your money automatically. The next module shows how much a small difference adds up to.',
-          'كل صندوق يفرض رسومًا سنوية تسمى <strong>نسبة المصاريف</strong>، تُقتطع من مالك تلقائيًا. توضح الوحدة التالية كم يتراكم فرق صغير منها.',
+          'كل صندوق يفرض رسومًا سنوية تسمى <strong>نسبة المصاريف</strong> (<span lang="en">Expense Ratio</span>)، تُقتطع من مالك تلقائيًا. توضح الوحدة التالية كم يتراكم فرق صغير منها.',
         )),
         keyIdea(L(
           '<p>A fund buys <strong>many investments at once</strong>; an index fund simply follows the market, usually for a low fee.</p>',
@@ -406,12 +406,12 @@ export const assetClasses: Module = {
       blocks: [
         html(L(
           '<p>Put the asset classes side by side. With <strong>play money</strong> and made-up prices (practice, not advice), hold <strong>three different investments</strong> at once, for example Safe Savings, Government Bonds and a stock fund. Tap each one, choose an amount and buy. Then watch cash, lending and ownership each move in their own way.</p>',
-          '<p>ضع فئات الأصول جنبًا إلى جنب. بـ<strong>مال افتراضي</strong> وأسعار مُختلَقة (للتدريب، لا نصيحة)، امتلك <strong>ثلاثة استثمارات مختلفة</strong> معًا، مثل الادخار الآمن والسندات الحكومية وصندوق أسهم. اضغط على كل منها، وحدّد مبلغًا، واشترِ. ثم شاهد النقد والإقراض والملكية يتحرك كلٌّ منها بطريقته.</p>',
+          '<p>ضع فئات الأصول (<span lang="en">Asset Class</span>) جنبًا إلى جنب. بـ<strong>مال افتراضي</strong> وأسعار مُختلَقة (للتدريب، لا نصيحة)، امتلك <strong>ثلاثة استثمارات مختلفة</strong> معًا، مثل الادخار الآمن والسندات (<span lang="en">Bonds</span>) الحكومية وصندوق أسهم. اضغط على كل منها، وحدّد مبلغًا، واشترِ. ثم شاهد النقد والإقراض والملكية يتحرك كلٌّ منها بطريقته.</p>',
         )),
         practice('spread'),
         keyIdea(L(
           '<p>Each kind of asset carries a <strong>different risk</strong>: cash stays steady, bonds follow interest rates, stocks follow company profits.</p>',
-          '<p>لكل نوع من الأصول <strong>مخاطرة مختلفة</strong>: النقد يبقى مستقرًا، والسندات تتبع أسعار الفائدة، والأسهم تتبع أرباح الشركات.</p>',
+          '<p>لكل نوع من الأصول <strong>مخاطرة مختلفة</strong>: النقد يبقى مستقرًا، والسندات تتبع أسعار الفائدة، والأسهم (<span lang="en">Stocks</span>) تتبع أرباح الشركات.</p>',
         )),
         exercise('inva-q013'),
         exercise('inva-q014'),

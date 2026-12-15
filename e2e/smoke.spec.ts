@@ -107,6 +107,18 @@ test('finishing a lesson with the keyboard saves progress and pays the bank', as
   expect(errors).toEqual([])
 })
 
+test.describe('a first visit, with nothing saved', () => {
+  test.use({ storageState: { cookies: [], origins: [] } })
+  test('opens in Arabic, right to left', async ({ page }) => {
+    await page.goto('')
+    await expect(page).toHaveURL(/\/welcome$/)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar')
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+    expect(await page.title()).toContain('زبدة')
+    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText(/[A-Za-z]{3,}/)
+  })
+})
+
 test('Arabic is right-to-left and uses its own font', async ({ page }) => {
   const errors = watchErrors(page)
   await onboarded(page, { lang: 'ar' })

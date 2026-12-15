@@ -15,6 +15,12 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}/Courses/`,
     viewport: { width: 390, height: 844 },
     trace: 'retain-on-failure',
+    // The app opens in Arabic by default; the specs start in English unless they set 'lang' themselves (smoke.spec.ts
+    // checks the Arabic first visit with an empty storage).
+    storageState: {
+      cookies: [],
+      origins: [PORT, PLAIN_PORT].map((port) => ({ origin: `http://localhost:${port}`, localStorage: [{ name: 'lang', value: 'en' }] })),
+    },
     // Locally the browser is preinstalled (PLAYWRIGHT_BROWSERS_PATH); CI runs `npx playwright install chromium`.
   },
   // Most specs drive the play-money wallet and the simulator, so their build switches it on (VITE_SIMULATOR=1); the

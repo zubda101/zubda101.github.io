@@ -86,7 +86,7 @@ export const basics: Module = {
         ),
         html(L(
           '<p>That silent loss is <strong>inflation</strong>: prices creep up almost every year. The number in Noor’s drawer never moves, so every year it buys a little less. Nothing was stolen and nothing crashed. The cash simply stood still while the world got more expensive.</p>',
-          '<p>هذه الخسارة الصامتة هي <strong>التضخم</strong>: الأسعار تزحف للأعلى كل عام تقريبًا. الرقم في درج نور لا يتحرك، فيشتري أقل قليلًا كل عام. لم يُسرق شيء ولم ينهَر شيء. النقد ببساطة وقف مكانه بينما صار العالم أغلى.</p>',
+          '<p>هذه الخسارة الصامتة هي <strong>التضخم</strong> (<span lang="en">Inflation</span>): الأسعار تزحف للأعلى كل عام تقريبًا. الرقم في درج نور لا يتحرك، فيشتري أقل قليلًا كل عام. لم يُسرق شيء ولم ينهَر شيء. النقد ببساطة وقف مكانه بينما صار العالم أغلى.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -145,7 +145,7 @@ export const basics: Module = {
         ),
         html(L(
           '<p>That is <strong>compounding</strong>: returns earning returns. In the chart, the dark part of each bar is Karim’s 1,000; everything above it is growth. Look at the last ten years: they add more than the first twenty put together.</p>',
-          '<p>هذه هي <strong>الفائدة المركبة</strong>: عوائد تربح عوائد. في الرسم، الجزء الداكن من كل عمود هو الـ1,000 التي وضعها كريم؛ وكل ما فوقه نمو. انظر إلى السنوات العشر الأخيرة: تضيف أكثر من العشرين الأولى مجتمعة.</p>',
+          '<p>هذه هي <strong>الفائدة المركبة</strong> (<span lang="en">Compound Interest</span>): عوائد تربح عوائد. في الرسم، الجزء الداكن من كل عمود هو الـ1,000 التي وضعها كريم؛ وكل ما فوقه نمو. انظر إلى السنوات العشر الأخيرة: تضيف أكثر من العشرين الأولى مجتمعة.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -248,7 +248,7 @@ export const basics: Module = {
         ),
         html(L(
           '<p>Each bar runs from a bad year to a good year. The bigger the possible <strong>gain</strong>, the bigger the possible <strong>fall</strong>: Karim’s 30% drop sits well inside the stocks bar.</p>',
-          '<p>يمتد كل عمود من عام سيئ إلى عام جيد. كلما كبر <strong>الربح</strong> الممكن، كبر <strong>الهبوط</strong> الممكن: هبوط كريم بنسبة 30% يقع داخل عمود الأسهم بوضوح.</p>',
+          '<p>يمتد كل عمود من عام سيئ إلى عام جيد. كلما كبر <strong>الربح</strong> الممكن، كبر <strong>الهبوط</strong> الممكن: هبوط كريم بنسبة 30% يقع داخل عمود الأسهم (<span lang="en">Stocks</span>) بوضوح.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -262,7 +262,7 @@ export const basics: Module = {
         }),
         html(L(
           '<p>Why can Karim sit tight when Noor could not? His <strong>time horizon</strong>, how long until he needs the money, is 20 years: plenty of time for prices to recover. Noor is saving for a wedding next year. A 30% fall would hit her before it could heal, so that money should not depend on the stock market.</p>',
-          '<p>لماذا يستطيع كريم الصبر بينما لا تستطيع نور؟ <strong>أفقه الزمني</strong>، أي المدة حتى يحتاج المال، 20 سنة: وقت كافٍ لتتعافى الأسعار. أما نور فتدّخر لعرس في العام القادم. هبوط 30% سيصيبها قبل أن يتعافى، لذا لا ينبغي أن يعتمد ذلك المال على سوق الأسهم.</p>',
+          '<p>لماذا يستطيع كريم الصبر بينما لا تستطيع نور؟ <strong>أفقه الزمني</strong> (<span lang="en">Time Horizon</span>)، أي المدة حتى يحتاج المال، 20 سنة: وقت كافٍ لتتعافى الأسعار. أما نور فتدّخر لعرس في العام القادم. هبوط 30% سيصيبها قبل أن يتعافى، لذا لا ينبغي أن يعتمد ذلك المال على سوق الأسهم.</p>',
         )),
         box('analogy', L('Analogy', 'تشبيه'), L(
           'A short trip by car versus a long road trip: on a short trip one traffic jam ruins your timing; on a long trip the delays average out over the journey.',
@@ -274,7 +274,7 @@ export const basics: Module = {
         )),
         keyIdea(L(
           '<p>Higher expected return comes with <strong>bigger falls</strong> along the way, so match the risk to when you need the money.</p>',
-          '<p>العائد المتوقع الأعلى يأتي مع <strong>هبوط أكبر</strong> على الطريق، فاجعل المخاطرة تناسب موعد حاجتك للمال.</p>',
+          '<p>العائد المتوقع (<span lang="en">Expected Return</span>) الأعلى يأتي مع <strong>هبوط أكبر</strong> على الطريق، فاجعل المخاطرة تناسب موعد حاجتك للمال.</p>',
         )),
         exercise('invb-q004'),
         exercise('invb-q005'),
@@ -312,7 +312,7 @@ export const basics: Module = {
         }),
         html(L(
           '<ol><li><strong>Emergency fund</strong>: a common guideline is 3–6 months of essential expenses in easy-to-reach savings.</li><li><strong>High-interest debt</strong>: like Noor’s card, clear it first.</li><li><strong>Clear goals</strong>: what is the money for, and when will you need it?</li><li><strong>Risk tolerance</strong>: could you watch your investments fall by a third, as Karim did, without selling in panic?</li></ol>',
-          '<ol><li><strong>صندوق الطوارئ</strong>: إرشاد شائع هو ادخار مصاريف من 3 إلى 6 أشهر من النفقات الأساسية في حساب سهل الوصول.</li><li><strong>الديون ذات الفائدة المرتفعة</strong>: مثل بطاقة نور، سدّدها أولًا.</li><li><strong>أهداف واضحة</strong>: لأي غرض هذا المال، ومتى ستحتاجه؟</li><li><strong>تحمّل المخاطر</strong>: هل يمكنك رؤية استثماراتك تهبط بمقدار الثلث، كما حدث لكريم، دون أن تبيع بذعر؟</li></ol>',
+          '<ol><li><strong>صندوق الطوارئ</strong> (<span lang="en">Emergency Fund</span>): إرشاد شائع هو ادخار مصاريف من 3 إلى 6 أشهر من النفقات الأساسية في حساب سهل الوصول.</li><li><strong>الديون ذات الفائدة المرتفعة</strong>: مثل بطاقة نور، سدّدها أولًا.</li><li><strong>أهداف واضحة</strong>: لأي غرض هذا المال، ومتى ستحتاجه؟</li><li><strong>تحمّل المخاطر</strong> (<span lang="en">Risk Tolerance</span>): هل يمكنك رؤية استثماراتك تهبط بمقدار الثلث، كما حدث لكريم، دون أن تبيع بذعر؟</li></ol>',
         )),
         myth(
           L('Once you invest, your money is locked away for years.', 'بمجرد أن تستثمر، يُحبس مالك لسنوات.'),

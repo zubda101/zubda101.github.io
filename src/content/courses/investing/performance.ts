@@ -97,7 +97,7 @@ export const performance: Module = {
         ),
         html(L(
           '<p>So judge a fund against the return its risk called for. Analysts use <strong>excess returns</strong>, each year’s return minus the safe rate, and fit a straight line through the fund’s excess returns plotted against the market’s. The slope is the fund’s beta. Where the line crosses the up axis is its <strong>alpha</strong>, or Jensen’s alpha, after Michael Jensen, who used it in 1968.</p>',
-          '<p>لذلك احكم على الصندوق مقارنةً بالعائد الذي تستدعيه مخاطرته. يستخدم المحللون <strong>العوائد الفائضة</strong>، أي عائد كل سنة ناقص المعدل الآمن، ويمرّرون خطًا مستقيمًا بين العوائد الفائضة للصندوق مرسومةً مقابل عوائد السوق. ميل الخط هو بيتا الصندوق، ونقطة تقاطعه مع المحور الرأسي هي <strong>ألفا</strong>، أو ألفا جنسن، نسبةً إلى مايكل جنسن الذي استخدمها عام 1968.</p>',
+          '<p>لذلك احكم على الصندوق مقارنةً بالعائد الذي تستدعيه مخاطرته. يستخدم المحللون <strong>العوائد الفائضة</strong> (<span lang="en">Excess Returns</span>)، أي عائد كل سنة ناقص المعدل الآمن، ويمرّرون خطًا مستقيمًا بين العوائد الفائضة للصندوق مرسومةً مقابل عوائد السوق. ميل الخط هو بيتا الصندوق، ونقطة تقاطعه مع المحور الرأسي هي <strong>ألفا</strong>، أو ألفا جنسن، نسبةً إلى مايكل جنسن الذي استخدمها عام 1968.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -115,7 +115,7 @@ export const performance: Module = {
         )),
         html(L(
           '<p>The same line gives a third number, <strong>R-squared (R²)</strong>: the share of the fund’s ups and downs that the market explains, from 0 to 1. A broad index fund scores close to 1. A fund of a few unusual shares may score 0.6: the market tells only part of its story, so it may be the wrong yardstick.</p>',
-          '<p>ويعطي الخط نفسه رقمًا ثالثًا هو <strong>معامل التحديد (R²)</strong>: الحصة التي يفسّرها السوق من صعود الصندوق وهبوطه، من 0 إلى 1. صندوق المؤشر الواسع يقترب من 1. أما صندوق يملك أسهمًا قليلة غير مألوفة فقد يسجّل 0.6: السوق لا يروي إلا جزءًا من قصته، فقد يكون المقياس الخطأ.</p>',
+          '<p>ويعطي الخط نفسه رقمًا ثالثًا هو <strong>معامل التحديد (R²)</strong>: الحصة التي يفسّرها السوق من صعود الصندوق وهبوطه، من 0 إلى 1. صندوق المؤشر (<span lang="en">Index Fund</span>) الواسع يقترب من 1. أما صندوق يملك أسهمًا قليلة غير مألوفة فقد يسجّل 0.6: السوق لا يروي إلا جزءًا من قصته، فقد يكون المقياس الخطأ.</p>',
         )),
         keyIdea(L(
           '<p>Judge a fund by its <strong>alpha</strong>, the return beyond what its beta called for, and check its <strong>R²</strong> to see how much of its story the market tells.</p>',
@@ -149,7 +149,7 @@ export const performance: Module = {
         }),
         html(L(
           '<p>Returns are noisy, so a few good years prove little. Statisticians weigh a fund’s alpha against its <strong>tracking error</strong>, how far its return wanders from its benchmark’s each year, and the number of years. With an alpha of 2% and a tracking error of 8%, telling skill from luck takes about <strong>64 years</strong> of data.</p>',
-          '<p>العوائد كثيرة الضجيج، فبضع سنوات جيدة لا تثبت إلا القليل. يزن الإحصائيون ألفا الصندوق مقابل <strong>خطأ التتبع</strong>، أي مقدار ابتعاد عائده عن عائد مؤشره المرجعي كل سنة، ومقابل عدد السنوات. وبألفا 2% وخطأ تتبع 8%، يتطلب التمييز بين المهارة والحظ نحو <strong>64 سنة</strong> من البيانات.</p>',
+          '<p>العوائد كثيرة الضجيج، فبضع سنوات جيدة لا تثبت إلا القليل. يزن الإحصائيون ألفا الصندوق مقابل <strong>خطأ التتبع</strong> (<span lang="en">Tracking Error</span>)، أي مقدار ابتعاد عائده عن عائد مؤشره المرجعي كل سنة، ومقابل عدد السنوات. وبألفا 2% وخطأ تتبع 8%، يتطلب التمييز بين المهارة والحظ نحو <strong>64 سنة</strong> من البيانات.</p>',
         )),
         formula('t ≈ alpha ÷ tracking error × √years', L(
           'Above about 2, luck becomes an unlikely explanation. 2% ÷ 8% × √64 = 0.25 × 8 = 2.',
@@ -157,7 +157,7 @@ export const performance: Module = {
         )),
         html(L(
           '<p>If skill were common, past winners would keep winning. S&amp;P’s yearly scorecards find little sign of it: of the US share funds in the top quarter at the end of 2020, none stayed in the top quarter in each of the next four years. Records also flatter the survivors: weak funds are often closed or merged and drop out of the averages, a <strong>survivorship bias</strong>.</p>',
-          '<p>لو كانت المهارة شائعة لاستمر الفائزون في الفوز. لكن التقارير السنوية لمؤسسة S&amp;P لا تجد إلا القليل من ذلك: من صناديق الأسهم الأمريكية التي كانت في الربع الأعلى نهاية 2020، لم يبقَ أي منها في الربع الأعلى في كل سنة من السنوات الأربع التالية. والسجلات تجامل الناجين أيضًا: كثيرًا ما تُغلق الصناديق الضعيفة أو تُدمج فتختفي من المتوسطات، وهذا <strong>انحياز البقاء</strong>.</p>',
+          '<p>لو كانت المهارة شائعة لاستمر الفائزون في الفوز. لكن التقارير السنوية لمؤسسة S&amp;P لا تجد إلا القليل من ذلك: من صناديق الأسهم (<span lang="en">Stocks</span>) الأمريكية التي كانت في الربع الأعلى نهاية 2020، لم يبقَ أي منها في الربع الأعلى في كل سنة من السنوات الأربع التالية. والسجلات تجامل الناجين أيضًا: كثيرًا ما تُغلق الصناديق الضعيفة أو تُدمج فتختفي من المتوسطات، وهذا <strong>انحياز البقاء</strong> (<span lang="en">Survivorship Bias</span>).</p>',
         )),
         box('example', L('In real life', 'من الواقع'), L(
           'Bill Miller’s Legg Mason Value Trust beat the S&amp;P 500 every year from 1991 to 2005: fifteen in a row. It then trailed the index in 2006 and 2007, and in 2008 lost about 55% while the index fell 37%. A streak can come from skill, luck or both; the numbers alone cannot say which.',
@@ -195,7 +195,7 @@ export const performance: Module = {
         ]),
         html(L(
           '<h3>The right yardstick</h3><p>Noor keeps most of her savings in a low-cost index fund and wants to add one active fund. <strong>Cedar Fund (fictional)</strong>, which buys small, cheap companies, beat the market index by <strong>3 points</strong> a year for a decade. Noor wonders whether that is skill, or just the kind of shares it holds.</p>',
-          '<h3>المقياس الصحيح</h3><p>تحتفظ نور بمعظم مدخراتها في صندوق مؤشر منخفض التكلفة، وتريد إضافة صندوق نشط واحد. <strong>صندوق الأرز (خيالي)</strong>، الذي يشتري شركات صغيرة ورخيصة، تفوّق على مؤشر السوق بـ<strong>3 نقاط</strong> سنويًا طوال عقد. تتساءل نور: هل هذه مهارة، أم مجرد نوع الأسهم التي يملكها؟</p>',
+          '<h3>المقياس الصحيح</h3><p>تحتفظ نور بمعظم مدخراتها في صندوق مؤشر (<span lang="en">Index Fund</span>) منخفض التكلفة، وتريد إضافة صندوق نشط واحد. <strong>صندوق الأرز (خيالي)</strong>، الذي يشتري شركات صغيرة ورخيصة، تفوّق على مؤشر السوق بـ<strong>3 نقاط</strong> سنويًا طوال عقد. تتساءل نور: هل هذه مهارة، أم مجرد نوع الأسهم (<span lang="en">Stocks</span>) التي يملكها؟</p>',
         )),
         predict(
           L('Measured against the market, size and value factors, how much of Cedar’s 3-point edge is left?', 'بالقياس إلى عوامل السوق والحجم والقيمة، كم يبقى من تفوّق صندوق الأرز البالغ 3 نقاط؟'),
@@ -208,7 +208,7 @@ export const performance: Module = {
         ),
         html(L(
           '<p>Measure a fund against what it actually holds: a fund of small value companies should face small value shares, not the big-company index. A <strong>factor model</strong> does this, explaining the fund’s returns with the market, size and value; what is left is its factor alpha. Or use <strong>matching</strong>: compare it with a cheap mix of index funds with the same leanings.</p>',
-          '<p>قِس الصندوق بما يملكه فعلًا: صندوق شركات القيمة الصغيرة يُقارن بأسهم القيمة الصغيرة، لا بمؤشر الشركات الكبيرة. و<strong>نموذج العوامل</strong> يفعل ذلك، فيفسّر عوائد الصندوق بالسوق والحجم والقيمة؛ وما يتبقى هو ألفا العوامل. أو استخدم <strong>المطابقة</strong>: قارنه بمزيج رخيص من صناديق المؤشرات بالميول نفسها.</p>',
+          '<p>قِس الصندوق بما يملكه فعلًا: صندوق شركات القيمة الصغيرة يُقارن بأسهم القيمة الصغيرة، لا بمؤشر الشركات الكبيرة. و<strong>نموذج العوامل</strong> (<span lang="en">Factor Model</span>) يفعل ذلك، فيفسّر عوائد الصندوق بالسوق والحجم والقيمة؛ وما يتبقى هو ألفا العوامل. أو استخدم <strong>المطابقة</strong>: قارنه بمزيج رخيص من صناديق المؤشرات بالميول نفسها.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -226,7 +226,7 @@ export const performance: Module = {
         )),
         html(L(
           '<p>Which ratio to use depends on the fund’s job. If it holds all your risky money, its total swings matter: use the Sharpe ratio. If it is one fund among many, diversification cancels its own swings and only its beta counts: use the <strong>Treynor ratio</strong>. If it is meant to beat a benchmark, ask how steady its edge is: use the <strong>information ratio</strong>.</p>',
-          '<p>النسبة المناسبة تعتمد على مهمة الصندوق. إن كان يضم كل أموالك الخطرة، فتأرجحاته الكلية هي المهمة: استخدم نسبة شارب. وإن كان صندوقًا بين صناديق كثيرة، فالتنويع يلغي تأرجحاته الخاصة ولا تُحسب إلا بيتا: استخدم <strong>نسبة ترينور</strong>. وإن كان هدفه التفوق على مؤشر مرجعي، فاسأل عن ثبات تفوّقه: استخدم <strong>نسبة المعلومات</strong>.</p>',
+          '<p>النسبة المناسبة تعتمد على مهمة الصندوق. إن كان يضم كل أموالك الخطرة، فتأرجحاته الكلية هي المهمة: استخدم نسبة شارب (<span lang="en">Sharpe Ratio</span>). وإن كان صندوقًا بين صناديق كثيرة، فالتنويع (<span lang="en">Diversification</span>) يلغي تأرجحاته الخاصة ولا تُحسب إلا بيتا: استخدم <strong>نسبة ترينور</strong> (<span lang="en">Treynor Ratio</span>). وإن كان هدفه التفوق على مؤشر مرجعي، فاسأل عن ثبات تفوّقه: استخدم <strong>نسبة المعلومات</strong> (<span lang="en">Information Ratio</span>).</p>',
         )),
         table(
           [L('Measure', 'المقياس'), L('Formula', 'الصيغة'), L('Use it when', 'استخدمه حين')],
@@ -257,7 +257,7 @@ export const performance: Module = {
         ),
         html(L(
           '<p>The <strong>efficient market hypothesis</strong>, set out by Eugene Fama in 1970, says prices already reflect the information available. They move on news, and real news cannot be predicted, so price moves cannot be predicted either. It comes in three strengths, depending on which information prices are said to include.</p>',
-          '<p>تقول <strong>فرضية كفاءة السوق</strong>، التي صاغها يوجين فاما عام 1970، إن الأسعار تعكس مسبقًا المعلومات المتاحة. فهي تتحرك مع الأخبار، والأخبار الحقيقية لا يمكن التنبؤ بها، فلا يمكن التنبؤ بحركة الأسعار أيضًا. ولها ثلاث درجات، حسب المعلومات التي يُفترض أن الأسعار تتضمنها.</p>',
+          '<p>تقول <strong>فرضية كفاءة السوق</strong> (<span lang="en">Efficient Market Hypothesis</span>)، التي صاغها يوجين فاما عام 1970، إن الأسعار تعكس مسبقًا المعلومات المتاحة. فهي تتحرك مع الأخبار، والأخبار الحقيقية لا يمكن التنبؤ بها، فلا يمكن التنبؤ بحركة الأسعار أيضًا. ولها ثلاث درجات، حسب المعلومات التي يُفترض أن الأسعار تتضمنها.</p>',
         )),
         table(
           [L('Form', 'الدرجة'), L('Prices reflect', 'الأسعار تعكس'), L('So this cannot reliably beat the market', 'لذا لا يتفوق هذا على السوق بانتظام')],
@@ -273,7 +273,7 @@ export const performance: Module = {
         )),
         html(L(
           '<p>Researchers have found <strong>anomalies</strong>, patterns efficient prices should not allow, such as the size and value effects. Three explanations compete. <strong>Risk</strong>: the extra return pays for a hidden danger. <strong>Mispricing</strong>: habits such as overpaying for exciting stories push prices off course. <strong>Data mining</strong>: test enough ideas on one dataset and some shine by chance.</p>',
-          '<p>وجد الباحثون <strong>ظواهر شاذة</strong>، أي أنماطًا لا ينبغي أن تسمح بها الأسعار الكفؤة، مثل أثرَي الحجم والقيمة. وتتنافس ثلاثة تفسيرات. <strong>المخاطرة</strong>: العائد الإضافي ثمن لخطر خفي. <strong>سوء التسعير</strong>: عادات كالمبالغة في دفع ثمن القصص المثيرة تدفع الأسعار عن مسارها. <strong>التنقيب في البيانات</strong>: اختبر أفكارًا كافية على مجموعة بيانات واحدة وسيلمع بعضها بالصدفة.</p>',
+          '<p>وجد الباحثون <strong>ظواهر شاذة</strong> (<span lang="en">Anomalies</span>)، أي أنماطًا لا ينبغي أن تسمح بها الأسعار الكفؤة، مثل أثرَي الحجم والقيمة. وتتنافس ثلاثة تفسيرات. <strong>المخاطرة</strong>: العائد الإضافي ثمن لخطر خفي. <strong>سوء التسعير</strong> (<span lang="en">Mispricing</span>): عادات كالمبالغة في دفع ثمن القصص المثيرة تدفع الأسعار عن مسارها. <strong>التنقيب في البيانات</strong> (<span lang="en">Data Mining</span>): اختبر أفكارًا كافية على مجموعة بيانات واحدة وسيلمع بعضها بالصدفة.</p>',
         )),
         diagram({
           fig: L('Figure', 'شكل'),

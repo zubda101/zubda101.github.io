@@ -84,7 +84,7 @@ export const trading: Module = {
         ]),
         html(L(
           '<h3>Who is in the market, and where prices come from</h3><p><strong>Desert Tech (fictional)</strong> goes public. In its <strong>initial public offering (IPO)</strong> it sells 10 million new shares at <strong>20</strong>, raising 200 million to build a factory. A month later Karim buys 100 shares on the exchange at <strong>26</strong>, paying 2,600. He is proud to be “funding” the factory.</p>',
-          '<h3>من في السوق، ومن أين تأتي الأسعار</h3><p>تطرح <strong>ديزرت تك (خيالية)</strong> أسهمها للعموم. في <strong>طرحها العام الأولي</strong> تبيع 10 ملايين سهم جديد بسعر <strong>20</strong>، فتجمع 200 مليون لبناء مصنع. وبعد شهر يشتري كريم 100 سهم في البورصة بسعر <strong>26</strong>، فيدفع 2,600. ويفخر بأنه «يموّل» المصنع.</p>',
+          '<h3>من في السوق، ومن أين تأتي الأسعار</h3><p>تطرح <strong>ديزرت تك (خيالية)</strong> أسهمها للعموم. في <strong>طرحها العام الأولي</strong> (<span lang="en">Initial Public Offering</span>) تبيع 10 ملايين سهم جديد بسعر <strong>20</strong>، فتجمع 200 مليون لبناء مصنع. وبعد شهر يشتري كريم 100 سهم في البورصة بسعر <strong>26</strong>، فيدفع 2,600. ويفخر بأنه «يموّل» المصنع.</p>',
         )),
         predict(
           L('How much of Karim’s 2,600 goes to Desert Tech?', 'كم من الـ2,600 التي دفعها كريم يذهب إلى ديزرت تك؟'),
@@ -97,15 +97,15 @@ export const trading: Module = {
         ),
         html(L(
           '<p>Four groups meet in financial markets. <strong>Households</strong> save, mostly through banks, pension funds and their own accounts. <strong>Companies</strong> raise money to build and grow. <strong>Governments</strong> borrow to cover their deficits, and also set the rules. <strong>Intermediaries</strong>, such as banks, brokers, funds and insurers, stand between them, while the central bank steers interest rates.</p>',
-          '<p>تلتقي أربع فئات في الأسواق المالية. <strong>الأسر</strong> تدّخر، غالبًا عبر البنوك وصناديق التقاعد وحساباتها الخاصة. و<strong>الشركات</strong> تجمع المال لتبني وتنمو. و<strong>الحكومات</strong> تقترض لتغطية عجزها، وتضع القواعد أيضًا. و<strong>الوسطاء</strong>، مثل البنوك والوسطاء الماليين والصناديق وشركات التأمين، يقفون بينها، بينما يوجّه البنك المركزي أسعار الفائدة.</p>',
+          '<p>تلتقي أربع فئات في الأسواق المالية. <strong>الأسر</strong> تدّخر، غالبًا عبر البنوك وصناديق التقاعد وحساباتها الخاصة. و<strong>الشركات</strong> تجمع المال لتبني وتنمو. و<strong>الحكومات</strong> تقترض لتغطية عجزها، وتضع القواعد أيضًا. و<strong>الوسطاء</strong>، مثل البنوك والوسطاء الماليين (<span lang="en">Financial Intermediaries</span>) والصناديق وشركات التأمين، يقفون بينها، بينما يوجّه البنك المركزي أسعار الفائدة.</p>',
         )),
         html(L(
           '<p>New shares and bonds are sold in the <strong>primary market</strong>: that is where companies and governments actually raise money. After that, investors trade with one another in the <strong>secondary market</strong>. Desert Tech gets nothing from Karim’s trade, but it still needs that market: buyers pay more in an IPO when they know they can sell later.</p>',
-          '<p>تُباع الأسهم والسندات الجديدة في <strong>السوق الأولية</strong>: هناك تجمع الشركات والحكومات المال فعلًا. بعد ذلك يتداول المستثمرون فيما بينهم في <strong>السوق الثانوية</strong>. لا تحصل ديزرت تك على شيء من صفقة كريم، لكنها تحتاج تلك السوق: فالمشترون يدفعون أكثر في الطرح الأولي حين يعرفون أنهم يستطيعون البيع لاحقًا.</p>',
+          '<p>تُباع الأسهم (<span lang="en">Stocks</span>) والسندات (<span lang="en">Bonds</span>) الجديدة في <strong>السوق الأولية</strong> (<span lang="en">Primary Market</span>): هناك تجمع الشركات والحكومات المال فعلًا. بعد ذلك يتداول المستثمرون فيما بينهم في <strong>السوق الثانوية</strong> (<span lang="en">Secondary Market</span>). لا تحصل ديزرت تك على شيء من صفقة كريم، لكنها تحتاج تلك السوق: فالمشترون يدفعون أكثر في الطرح الأولي حين يعرفون أنهم يستطيعون البيع لاحقًا.</p>',
         )),
         html(L(
           '<p>Every trade is a buyer and a seller agreeing on a price. Together, millions of trades pool what everyone knows and expects into one number: this is <strong>price discovery</strong>. When news arrives, a strong quarter, a lawsuit, a change in interest rates, buyers and sellers change their prices, and the share moves within seconds.</p>',
-          '<p>كل صفقة اتفاق بين مشترٍ وبائع على سعر. وملايين الصفقات معًا تجمع ما يعرفه الجميع ويتوقعونه في رقم واحد: هذا هو <strong>اكتشاف السعر</strong>. وحين تصل الأخبار، ربع قوي أو دعوى قضائية أو تغير في أسعار الفائدة، يغيّر المشترون والبائعون أسعارهم، فيتحرك السهم خلال ثوانٍ.</p>',
+          '<p>كل صفقة اتفاق بين مشترٍ وبائع على سعر. وملايين الصفقات معًا تجمع ما يعرفه الجميع ويتوقعونه في رقم واحد: هذا هو <strong>اكتشاف السعر</strong> (<span lang="en">Price Discovery</span>). وحين تصل الأخبار، ربع قوي أو دعوى قضائية أو تغير في أسعار الفائدة، يغيّر المشترون والبائعون أسعارهم، فيتحرك السهم خلال ثوانٍ.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -139,7 +139,7 @@ export const trading: Module = {
         ),
         html(L(
           '<p>Every quote has two prices. The <strong>bid</strong> is the highest price a buyer is offering right now; the <strong>ask</strong> is the lowest a seller will accept. You buy at the ask and sell at the bid. The gap, the <strong>bid–ask spread</strong>, is a hidden cost of trading. Busy shares have spreads of a cent or less; rarely traded ones can be far wider.</p>',
-          '<p>لكل تسعيرة سعران. <strong>سعر الطلب</strong> أعلى سعر يعرضه مشترٍ الآن؛ و<strong>سعر العرض</strong> أدنى سعر يقبله بائع. تشتري بسعر العرض وتبيع بسعر الطلب. والفرق بينهما، <strong>فارق الطلب والعرض</strong>، تكلفة خفية للتداول. للأسهم النشطة فوارق بسنت أو أقل؛ وقد تكون أوسع بكثير للأسهم نادرة التداول.</p>',
+          '<p>لكل تسعيرة سعران. <strong>سعر الطلب</strong> (<span lang="en">Bid</span>) أعلى سعر يعرضه مشترٍ الآن؛ و<strong>سعر العرض</strong> (<span lang="en">Ask</span>) أدنى سعر يقبله بائع. تشتري بسعر العرض وتبيع بسعر الطلب. والفرق بينهما، <strong>فارق الطلب والعرض</strong> (<span lang="en">Bid–ask Spread</span>)، تكلفة خفية للتداول. للأسهم النشطة فوارق بسنت أو أقل؛ وقد تكون أوسع بكثير للأسهم نادرة التداول.</p>',
         )),
         table(
           [L('Order', 'الأمر'), L('What it does', 'ما يفعله'), L('The risk', 'الخطر')],
@@ -151,7 +151,7 @@ export const trading: Module = {
         ),
         html(L(
           '<p>Limit orders that do not fill wait in the <strong>order book</strong>, sorted by price. A market order to buy 600 shares here takes the 400 offered at 10.02, then 200 at 10.03. Big market orders “walk the book” and pay more as they go, which is why large investors split their orders or use limits.</p>',
-          '<p>الأوامر محددة السعر التي لم تُنفَّذ تنتظر في <strong>سجل الأوامر</strong>، مرتبة حسب السعر. أمر سوق لشراء 600 سهم هنا يأخذ الـ400 المعروضة بـ10.02، ثم 200 بـ10.03. أوامر السوق الكبيرة «تمشي في السجل» وتدفع أكثر كلما تقدمت، لذا يقسّم كبار المستثمرين أوامرهم أو يستخدمون الأوامر محددة السعر.</p>',
+          '<p>الأوامر محددة السعر التي لم تُنفَّذ تنتظر في <strong>سجل الأوامر</strong> (<span lang="en">Order Book</span>)، مرتبة حسب السعر. أمر سوق لشراء 600 سهم هنا يأخذ الـ400 المعروضة بـ10.02، ثم 200 بـ10.03. أوامر السوق الكبيرة «تمشي في السجل» وتدفع أكثر كلما تقدمت، لذا يقسّم كبار المستثمرين أوامرهم أو يستخدمون الأوامر محددة السعر.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -165,7 +165,7 @@ export const trading: Module = {
         }),
         keyIdea(L(
           '<p>You buy at the ask and sell at the bid. A <strong>market order</strong> is fast but its price is not certain; a <strong>limit order</strong> fixes the price but may never fill.</p>',
-          '<p>تشتري بسعر العرض وتبيع بسعر الطلب. <strong>أمر السوق</strong> سريع لكن سعره غير مؤكد؛ و<strong>الأمر محدد السعر</strong> يثبّت السعر لكنه قد لا يُنفَّذ أبدًا.</p>',
+          '<p>تشتري بسعر العرض وتبيع بسعر الطلب. <strong>أمر السوق</strong> (<span lang="en">Market Order</span>) سريع لكن سعره غير مؤكد؛ و<strong>الأمر محدد السعر</strong> (<span lang="en">Limit Order</span>) يثبّت السعر لكنه قد لا يُنفَّذ أبدًا.</p>',
         )),
         exercise('invm-q004'),
         exercise('invm-q005'),
@@ -213,11 +213,11 @@ export const trading: Module = {
         ),
         html(L(
           '<p>In a <strong>dealer market</strong>, dealers, also called market makers, quote a bid and an ask and trade from their own inventory. They earn the spread and carry the risk of holding stock. Most bonds and currencies trade this way. In an <strong>auction market</strong>, orders meet directly and are matched by price, then by time. Most stock exchanges work like this, with market makers adding quotes.</p>',
-          '<p>في <strong>سوق المتعاملين</strong>، يعرض المتعاملون، ويُسمَّون أيضًا صانعي السوق، سعر طلب وسعر عرض ويتداولون من مخزونهم. يربحون الفارق ويتحملون خطر الاحتفاظ بالمخزون. ومعظم السندات والعملات تُتداول هكذا. وفي <strong>سوق المزاد</strong> تلتقي الأوامر مباشرة وتُطابَق حسب السعر ثم الوقت. ومعظم بورصات الأسهم تعمل هكذا، مع صانعي سوق يضيفون عروضهم.</p>',
+          '<p>في <strong>سوق المتعاملين</strong> (<span lang="en">Dealer Market</span>)، يعرض المتعاملون، ويُسمَّون أيضًا صانعي السوق، سعر طلب وسعر عرض ويتداولون من مخزونهم. يربحون الفارق ويتحملون خطر الاحتفاظ بالمخزون. ومعظم السندات (<span lang="en">Bonds</span>) والعملات تُتداول هكذا. وفي <strong>سوق المزاد</strong> (<span lang="en">Auction Market</span>) تلتقي الأوامر مباشرة وتُطابَق حسب السعر ثم الوقت. ومعظم بورصات الأسهم (<span lang="en">Stocks</span>) تعمل هكذا، مع صانعي سوق يضيفون عروضهم.</p>',
         )),
         html(L(
           '<p>Trading floors full of shouting brokers have given way to computers. <strong>Algorithmic trading</strong> uses programs to place orders: a pension fund may slice one big order into thousands of small ones. <strong>High-frequency trading</strong> firms trade in millionths of a second, earning tiny amounts on huge volumes. They narrow spreads in calm times, but can vanish in a panic, as in the 2010 “flash crash”, when US shares plunged and rebounded within minutes.</p>',
-          '<p>قاعات التداول المليئة بالوسطاء الصاخبين أفسحت المجال للحواسيب. <strong>التداول الخوارزمي</strong> يستخدم برامج لإرسال الأوامر: قد يقسّم صندوق تقاعد أمرًا كبيرًا واحدًا إلى آلاف الأوامر الصغيرة. وشركات <strong>التداول عالي التردد</strong> تتداول في أجزاء من المليون من الثانية، وتربح مبالغ ضئيلة على أحجام هائلة. تضيّق الفوارق في الأوقات الهادئة، لكنها قد تختفي في الذعر، كما في «الانهيار الخاطف» عام 2010، حين هوت الأسهم الأمريكية ثم ارتدت خلال دقائق.</p>',
+          '<p>قاعات التداول المليئة بالوسطاء الصاخبين أفسحت المجال للحواسيب. <strong>التداول الخوارزمي</strong> (<span lang="en">Algorithmic Trading</span>) يستخدم برامج لإرسال الأوامر: قد يقسّم صندوق تقاعد أمرًا كبيرًا واحدًا إلى آلاف الأوامر الصغيرة. وشركات <strong>التداول عالي التردد</strong> (<span lang="en">High-frequency Trading</span>) تتداول في أجزاء من المليون من الثانية، وتربح مبالغ ضئيلة على أحجام هائلة. تضيّق الفوارق في الأوقات الهادئة، لكنها قد تختفي في الذعر، كما في «الانهيار الخاطف» عام 2010، حين هوت الأسهم الأمريكية ثم ارتدت خلال دقائق.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -255,7 +255,7 @@ export const trading: Module = {
         ),
         html(L(
           '<p><strong>Buying on margin</strong> means borrowing from your broker to buy more than your cash allows. It is <strong>leverage</strong>: with half the money borrowed, every move in the shares hits your own money twice as hard, and you pay interest on the loan. A 25% rise would turn Karim’s 10,000 into 15,000; a 25% fall cuts it to 5,000.</p>',
-          '<p><strong>الشراء بالهامش</strong> يعني الاقتراض من وسيطك لتشتري أكثر مما يسمح به نقدك. إنه <strong>رافعة مالية</strong>: حين يكون نصف المال مقترضًا، تضرب كل حركة في الأسهم مالك الخاص بقوة مضاعفة، وتدفع فائدة على القرض. ارتفاع 25% يحوّل الـ10,000 لدى كريم إلى 15,000؛ وهبوط 25% يخفضها إلى 5,000.</p>',
+          '<p><strong>الشراء بالهامش</strong> (<span lang="en">Buying on Margin</span>) يعني الاقتراض من وسيطك لتشتري أكثر مما يسمح به نقدك. إنه <strong>رافعة مالية</strong> (<span lang="en">Leverage</span>): حين يكون نصف المال مقترضًا، تضرب كل حركة في الأسهم مالك الخاص بقوة مضاعفة، وتدفع فائدة على القرض. ارتفاع 25% يحوّل الـ10,000 لدى كريم إلى 15,000؛ وهبوط 25% يخفضها إلى 5,000.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -273,7 +273,7 @@ export const trading: Module = {
         )),
         html(L(
           '<p>A <strong>margin call</strong> means: add cash, or the broker sells your shares, often at the worst moment. <strong>Short selling</strong> is the mirror image: you borrow shares, sell them, and hope to buy them back cheaper. Short at 50 and the price falls to 40, you gain 10; if it climbs to 80, you lose 30. Since a price can keep rising, the possible loss has no limit.</p>',
-          '<p><strong>طلب تغطية الهامش</strong> يعني: أضِف نقدًا، وإلا باع الوسيط أسهمك، غالبًا في أسوأ لحظة. و<strong>البيع على المكشوف</strong> صورته المعكوسة: تقترض أسهمًا وتبيعها، وتأمل أن تعيد شراءها بأرخص. إن بعت على المكشوف عند 50 وهبط السعر إلى 40، تربح 10؛ وإن صعد إلى 80، تخسر 30. ولأن السعر قد يواصل الصعود، فلا حد للخسارة الممكنة.</p>',
+          '<p><strong>طلب تغطية الهامش</strong> (<span lang="en">Margin Call</span>) يعني: أضِف نقدًا، وإلا باع الوسيط أسهمك، غالبًا في أسوأ لحظة. و<strong>البيع على المكشوف</strong> (<span lang="en">Short Selling</span>) صورته المعكوسة: تقترض أسهمًا وتبيعها، وتأمل أن تعيد شراءها بأرخص. إن بعت على المكشوف عند 50 وهبط السعر إلى 40، تربح 10؛ وإن صعد إلى 80، تخسر 30. ولأن السعر قد يواصل الصعود، فلا حد للخسارة الممكنة.</p>',
         )),
         box('keypoint', L('Why short sellers matter', 'لماذا يهم البائعون على المكشوف'), L(
           'Short sellers pay to borrow the shares and must cover any dividends, so they need to be right fairly soon. They are often unpopular, but they hunt for overpriced or fraudulent companies, and their selling pulls prices towards value. Some countries ban shorting in a crisis; critics say bans raise trading costs without stopping falls.',

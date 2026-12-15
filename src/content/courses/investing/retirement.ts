@@ -116,7 +116,7 @@ export const retirement: Module = {
         ),
         html(L(
           '<p>Retirement is the longest goal most people save for: money put aside at 25 may not be spent until 65, and then has to last 20 or 30 years. That long horizon is exactly what lets <strong>compounding</strong> do the heavy lifting, as long as the money is left alone.</p>',
-          '<p>التقاعد هو أطول هدف يدّخر له معظم الناس: المال الذي يُدّخر في سن 25 قد لا يُنفق قبل سن 65، ثم عليه أن يكفي 20 أو 30 سنة. هذا الأفق الطويل هو بالضبط ما يتيح لـ<strong>الفائدة المركبة</strong> أن تقوم بالعمل الأكبر، طالما بقي المال دون أن يُمس.</p>',
+          '<p>التقاعد هو أطول هدف يدّخر له معظم الناس: المال الذي يُدّخر في سن 25 قد لا يُنفق قبل سن 65، ثم عليه أن يكفي 20 أو 30 سنة. هذا الأفق الطويل هو بالضبط ما يتيح لـ<strong>الفائدة المركبة</strong> (<span lang="en">Compound Interest</span>) أن تقوم بالعمل الأكبر، طالما بقي المال دون أن يُمس.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -154,7 +154,7 @@ export const retirement: Module = {
         ),
         html(L(
           '<p>That is a <strong>matching contribution</strong>. Many employers, and some governments, run a <strong>workplace pension</strong>: a share of each salary goes into a retirement plan automatically, before it reaches your account. Because nothing has to be decided each month, it is one of the easiest ways to save for decades.</p>',
-          '<p>هذه <strong>مساهمة مطابقة</strong>. يدير كثير من أصحاب العمل، وبعض الحكومات، <strong>معاش عمل</strong>: تذهب نسبة من كل راتب إلى خطة تقاعد تلقائيًا، قبل أن تصل إلى حسابك. ولأنه لا حاجة لأي قرار كل شهر، فهو من أسهل طرق الادخار لعقود.</p>',
+          '<p>هذه <strong>مساهمة مطابقة</strong> (<span lang="en">Matching Contribution</span>). يدير كثير من أصحاب العمل، وبعض الحكومات، <strong>معاش عمل</strong> (<span lang="en">Workplace Pension</span>): تذهب نسبة من كل راتب إلى خطة تقاعد تلقائيًا، قبل أن تصل إلى حسابك. ولأنه لا حاجة لأي قرار كل شهر، فهو من أسهل طرق الادخار لعقود.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -209,7 +209,7 @@ export const retirement: Module = {
         ]),
         html(L(
           '<h3>Tax now, tax later, or tax-free</h3><p>Karim holds his index fund in an ordinary account, where interest, dividends and gains can be taxed as they arrive. Noor’s workplace plan is a <strong>tax-advantaged</strong> account: to encourage saving, many countries let retirement money grow without tax along the way, in exchange for rules. Which accounts let growth build untaxed?</p>',
-          '<h3>ضريبة الآن أم لاحقًا أم إعفاء</h3><p>يحتفظ كريم بصندوق المؤشر في حساب عادي، حيث قد تُفرض الضريبة على الفوائد والتوزيعات والمكاسب عند تحققها. أما خطة عمل نور فحساب <strong>ذو مزايا ضريبية</strong>: لتشجيع الادخار، تسمح دول كثيرة لمال التقاعد بالنمو دون ضريبة على الطريق، مقابل قواعد. أي الحسابات تترك النمو يتراكم دون ضريبة؟</p>',
+          '<h3>ضريبة الآن أم لاحقًا أم إعفاء</h3><p>يحتفظ كريم بصندوق المؤشر (<span lang="en">Index Fund</span>) في حساب عادي، حيث قد تُفرض الضريبة على الفوائد والتوزيعات والمكاسب عند تحققها. أما خطة عمل نور فحساب <strong>ذو مزايا ضريبية</strong>: لتشجيع الادخار، تسمح دول كثيرة لمال التقاعد بالنمو دون ضريبة على الطريق، مقابل قواعد. أي الحسابات تترك النمو يتراكم دون ضريبة؟</p>',
         )),
         sort(
           L('Taxed along the way, or growing untaxed?', 'تُفرض عليه الضريبة على الطريق، أم ينمو دون ضريبة؟'),
@@ -342,7 +342,7 @@ export const retirement: Module = {
         ),
         html(L(
           '<p>A <strong>target-date fund</strong>, or lifecycle fund, starts with mostly stocks for growth, then shifts step by step towards bonds and cash as its year approaches. That planned path is the <strong>glide path</strong>: close to retirement there is little time to recover from a big fall.</p>',
-          '<p><strong>صندوق التاريخ المستهدف</strong>، أو صندوق دورة الحياة، يبدأ بالأسهم غالبًا من أجل النمو، ثم ينتقل خطوة بخطوة نحو السندات والنقد كلما اقتربت سنته. هذا المسار المخطط هو <strong>مسار الانحدار</strong>: قرب التقاعد يقل الوقت المتاح للتعافي من هبوط كبير.</p>',
+          '<p><strong>صندوق التاريخ المستهدف</strong> (<span lang="en">Target-date Fund</span>)، أو صندوق دورة الحياة، يبدأ بالأسهم (<span lang="en">Stocks</span>) غالبًا من أجل النمو، ثم ينتقل خطوة بخطوة نحو السندات (<span lang="en">Bonds</span>) والنقد كلما اقتربت سنته. هذا المسار المخطط هو <strong>مسار الانحدار</strong> (<span lang="en">Glide Path</span>): قرب التقاعد يقل الوقت المتاح للتعافي من هبوط كبير.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -357,7 +357,7 @@ export const retirement: Module = {
         )),
         html(L(
           '<p>The trade-offs: one path is set for everyone born around the same year, fees differ from fund to fund, and the mix inside is worth reading. Some savers want options that follow <strong>Islamic finance</strong> principles; Sharia-compliant plans exist in many markets, still carry market risk, and the same habits apply.</p>',
-          '<p>المفاضلات: مسار واحد يُحدد لكل من وُلدوا في السنوات نفسها تقريبًا، والرسوم تختلف من صندوق لآخر، والمزيج الذي بداخله يستحق القراءة. ويريد بعض المدّخرين خيارات تتبع مبادئ <strong>التمويل الإسلامي</strong>؛ والخطط المتوافقة مع الشريعة موجودة في أسواق كثيرة، وتحمل مخاطر السوق أيضًا، وتنطبق عليها العادات نفسها.</p>',
+          '<p>المفاضلات: مسار واحد يُحدد لكل من وُلدوا في السنوات نفسها تقريبًا، والرسوم تختلف من صندوق لآخر، والمزيج الذي بداخله يستحق القراءة. ويريد بعض المدّخرين خيارات تتبع مبادئ <strong>التمويل الإسلامي</strong>؛ والخطط المتوافقة مع الشريعة موجودة في أسواق كثيرة، وتحمل مخاطر السوق (<span lang="en">Market Risk</span>) أيضًا، وتنطبق عليها العادات نفسها.</p>',
         )),
         keyIdea(L(
           '<p>A lifecycle mix takes <strong>more risk early and less near the end</strong>, matching risk to the time left.</p>',
@@ -381,7 +381,7 @@ export const retirement: Module = {
         ),
         html(L(
           '<p><strong>Inflation</strong> keeps working through retirement: an income that feels comfortable at 65 buys about half as much at 89. That is why most retirement plans keep part of the money invested for growth, even after the paychecks stop.</p>',
-          '<p><strong>التضخم</strong> يواصل عمله طوال التقاعد: الدخل الذي يبدو مريحًا في سن 65 يشتري نحو نصف ذلك في سن 89. لهذا تُبقي معظم خطط التقاعد جزءًا من المال مستثمرًا من أجل النمو، حتى بعد توقف الرواتب.</p>',
+          '<p><strong>التضخم</strong> (<span lang="en">Inflation</span>) يواصل عمله طوال التقاعد: الدخل الذي يبدو مريحًا في سن 65 يشتري نحو نصف ذلك في سن 89. لهذا تُبقي معظم خطط التقاعد جزءًا من المال مستثمرًا من أجل النمو، حتى بعد توقف الرواتب.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),

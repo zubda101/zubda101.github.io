@@ -9,7 +9,10 @@ test.use({ viewport: { width: 1440, height: 900 } })
 const start = (page: Page, items: Record<string, string> = {}) =>
   page.addInitScript((items) => {
     if (!localStorage.getItem('profile:v1')) localStorage.setItem('profile:v1', JSON.stringify({ onboarded: true }))
-    for (const [k, v] of Object.entries(items)) if (!localStorage.getItem(k)) localStorage.setItem(k, v)
+    // The config presets 'lang' to 'en', so a 'lang' given here is set once per tab, not only when missing.
+    for (const [k, v] of Object.entries(items))
+      if (k === 'lang' ? !sessionStorage.getItem('e2e-lang') : !localStorage.getItem(k)) localStorage.setItem(k, v)
+    if ('lang' in items) sessionStorage.setItem('e2e-lang', '1')
   }, items)
 
 const outline = (page: Page) => page.getByRole('navigation', { name: 'Courses' })

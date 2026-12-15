@@ -109,7 +109,7 @@ export const plan: Module = {
         ),
         html(L(
           '<p>Write each goal with a rough amount and a <strong>date</strong>. Then sort them into buckets: <strong>short-term</strong> (under about 3 years) stays in savings, <strong>medium-term</strong> (about 3–10 years) takes a cautious mix, <strong>long-term</strong> (10+ years) can carry more stocks. The emergency fund stays apart: a safety net, not a goal.</p>',
-          '<p>دوّن كل هدف بمبلغ تقريبي و<strong>موعد</strong>. ثم صنّفها في سلال: <strong>قصيرة الأجل</strong> (أقل من 3 سنوات تقريبًا) تبقى في التوفير، و<strong>متوسطة الأجل</strong> (من 3 إلى 10 سنوات تقريبًا) تأخذ مزيجًا حذرًا، و<strong>طويلة الأجل</strong> (10 سنوات فأكثر) يمكنها حمل أسهم أكثر. ويبقى صندوق الطوارئ منفصلًا: شبكة أمان لا هدف.</p>',
+          '<p>دوّن كل هدف بمبلغ تقريبي و<strong>موعد</strong>. ثم صنّفها في سلال: <strong>قصيرة الأجل</strong> (أقل من 3 سنوات تقريبًا) تبقى في التوفير، و<strong>متوسطة الأجل</strong> (من 3 إلى 10 سنوات تقريبًا) تأخذ مزيجًا حذرًا، و<strong>طويلة الأجل</strong> (10 سنوات فأكثر) يمكنها حمل أسهم أكثر. ويبقى صندوق الطوارئ (<span lang="en">Emergency Fund</span>) منفصلًا: شبكة أمان لا هدف.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -138,7 +138,7 @@ export const plan: Module = {
         ),
         html(L(
           '<p><strong>Risk tolerance</strong> is how big a fall you can watch without selling. <strong>Risk capacity</strong> is how big a fall your life can absorb: steady income, an emergency fund, little debt and a long horizon all raise it. When the two disagree, let the <strong>lower one</strong> set your risk.</p>',
-          '<p><strong>التحمّل النفسي للمخاطر</strong> هو حجم الهبوط الذي تستطيع مشاهدته دون أن تبيع. و<strong>القدرة على تحمّل المخاطر</strong> هي حجم الهبوط الذي تستطيع حياتك امتصاصه: الدخل الثابت وصندوق الطوارئ وقلة الديون والأفق الطويل كلها ترفعها. وعندما يختلفان، دع <strong>الأدنى منهما</strong> يحدد مخاطرتك.</p>',
+          '<p><strong>التحمّل النفسي للمخاطر</strong> (<span lang="en">Risk Tolerance</span>) هو حجم الهبوط الذي تستطيع مشاهدته دون أن تبيع. و<strong>القدرة على تحمّل المخاطر</strong> (<span lang="en">Risk Capacity</span>) هي حجم الهبوط الذي تستطيع حياتك امتصاصه: الدخل الثابت (<span lang="en">Fixed Income</span>) وصندوق الطوارئ وقلة الديون والأفق الطويل كلها ترفعها. وعندما يختلفان، دع <strong>الأدنى منهما</strong> يحدد مخاطرتك.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -231,7 +231,7 @@ export const plan: Module = {
         ),
         html(L(
           '<p>A good plan runs without you. <strong>Automate</strong> a fixed amount on a fixed day and you stop relying on willpower or guessing the moment. Investing on a schedule like this is <strong>dollar-cost averaging</strong>: it quietly buys more when prices are low.</p>',
-          '<p>الخطة الجيدة تعمل من دونك. <strong>أتمت</strong> مبلغًا ثابتًا في يوم ثابت، فتتوقف عن الاعتماد على قوة الإرادة أو تخمين اللحظة. والاستثمار وفق جدول كهذا هو <strong>متوسط التكلفة</strong>: يشتري بهدوء أكثر عندما تنخفض الأسعار.</p>',
+          '<p>الخطة الجيدة تعمل من دونك. <strong>أتمت</strong> مبلغًا ثابتًا في يوم ثابت، فتتوقف عن الاعتماد على قوة الإرادة أو تخمين اللحظة. والاستثمار وفق جدول كهذا هو <strong>متوسط التكلفة</strong> (<span lang="en">Dollar-cost Averaging</span>): يشتري بهدوء أكثر عندما تنخفض الأسعار.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -256,7 +256,7 @@ export const plan: Module = {
         exercise('invp-q008'),
         html(L(
           '<h3>Keep the mix you chose</h3><p>After two strong years, stocks are now <strong>68%</strong> of Karim’s long-term money. His target was 60%, and his rule is to act when a weight drifts more than 5 points. He has some new money arriving next month. What would you do in his place?</p>',
-          '<h3>حافظ على المزيج الذي اخترته</h3><p>بعد عامين قويين، صارت الأسهم <strong>68%</strong> من مال كريم طويل الأجل. وكان هدفه 60%، وقاعدته أن يتحرك عندما ينحرف وزن بأكثر من 5 نقاط. ولديه مال جديد يصل الشهر القادم. ماذا كنت ستفعل مكانه؟</p>',
+          '<h3>حافظ على المزيج الذي اخترته</h3><p>بعد عامين قويين، صارت الأسهم (<span lang="en">Stocks</span>) <strong>68%</strong> من مال كريم طويل الأجل. وكان هدفه 60%، وقاعدته أن يتحرك عندما ينحرف وزن بأكثر من 5 نقاط. ولديه مال جديد يصل الشهر القادم. ماذا كنت ستفعل مكانه؟</p>',
         )),
         choice(L('Stocks are 68% against a 60% target. What would you do?', 'الأسهم 68% مقابل هدف 60%. ماذا كنت ستفعل؟'), [
           [
@@ -274,7 +274,7 @@ export const plan: Module = {
         ]),
         html(L(
           '<p>After a strong run for stocks, a 60/40 target drifts, and you carry more risk than you chose. <strong>Rebalancing</strong> puts it back: trim what grew, or point new money at what fell behind. Do it <strong>by the calendar</strong>, once or twice a year, or <strong>by a band</strong>, when a weight drifts more than about 5 points.</p>',
-          '<p>بعد صعود قوي للأسهم ينحرف هدف 60/40، فتتحمّل مخاطرة أكبر مما اخترت. و<strong>إعادة التوازن</strong> تعيده: قلّص ما نما، أو وجّه المال الجديد إلى ما تأخر. افعل ذلك <strong>حسب التقويم</strong>، مرة أو مرتين في السنة، أو <strong>حسب النطاق</strong>، عندما ينحرف وزن بأكثر من 5 نقاط تقريبًا.</p>',
+          '<p>بعد صعود قوي للأسهم ينحرف هدف 60/40، فتتحمّل مخاطرة أكبر مما اخترت. و<strong>إعادة التوازن</strong> (<span lang="en">Rebalancing</span>) تعيده: قلّص ما نما، أو وجّه المال الجديد إلى ما تأخر. افعل ذلك <strong>حسب التقويم</strong>، مرة أو مرتين في السنة، أو <strong>حسب النطاق</strong>، عندما ينحرف وزن بأكثر من 5 نقاط تقريبًا.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -354,7 +354,7 @@ export const plan: Module = {
       blocks: [
         html(L(
           '<p>A plan starts with a goal. With <strong>play money</strong> and simulated prices (practice, not advice), open the <strong>Season goal</strong> card and pick one: beat inflation, never fall more than 15% from a peak, or earn $50 in dividends and interest. The season summary checks it at the end, so you see whether your choices matched your plan.</p>',
-          '<p>تبدأ الخطة بهدف. بـ<strong>مال افتراضي</strong> وأسعار محاكاة (للتدريب، لا نصيحة)، افتح بطاقة <strong>هدف الموسم</strong> واختر واحدًا: التفوّق على التضخم، أو ألا تهبط أكثر من 15% عن أعلى قمة، أو ربح 50 دولارًا من التوزيعات والفوائد. يتحقق ملخص الموسم منه في النهاية، فترى هل وافقت اختياراتك خطتك.</p>',
+          '<p>تبدأ الخطة بهدف. بـ<strong>مال افتراضي</strong> وأسعار محاكاة (للتدريب، لا نصيحة)، افتح بطاقة <strong>هدف الموسم</strong> واختر واحدًا: التفوّق على التضخم (<span lang="en">Inflation</span>)، أو ألا تهبط أكثر من 15% عن أعلى قمة، أو ربح 50 دولارًا من التوزيعات والفوائد. يتحقق ملخص الموسم منه في النهاية، فترى هل وافقت اختياراتك خطتك.</p>',
         )),
         practice('goal'),
         keyIdea(L(

@@ -88,7 +88,7 @@ export const timeValue: Module = {
         ),
         html(L(
           '<p>Money today is worth more than the same money later. You can put it to work and earn a return in the meantime, prices may rise while you wait, and a promise to pay later might not be kept. This is the <strong>time value of money</strong>. To compare amounts paid on different dates, first move them all to the same date.</p>',
-          '<p>المال اليوم يساوي أكثر من المبلغ نفسه لاحقًا. يمكنك تشغيله وتحقيق عائد في هذه الأثناء، وقد ترتفع الأسعار أثناء انتظارك، والوعد بالدفع لاحقًا قد لا يُوفى. هذه هي <strong>القيمة الزمنية للنقود</strong>. ولمقارنة مبالغ تُدفع في تواريخ مختلفة، انقلها كلها أولًا إلى التاريخ نفسه.</p>',
+          '<p>المال اليوم يساوي أكثر من المبلغ نفسه لاحقًا. يمكنك تشغيله وتحقيق عائد في هذه الأثناء، وقد ترتفع الأسعار أثناء انتظارك، والوعد بالدفع لاحقًا قد لا يُوفى. هذه هي <strong>القيمة الزمنية للنقود</strong> (<span lang="en">Time Value of Money</span>). ولمقارنة مبالغ تُدفع في تواريخ مختلفة، انقلها كلها أولًا إلى التاريخ نفسه.</p>',
         )),
         formula('FV = PV × (1 + r) ^ n', L(
           'FV is the future value, PV the present value (the amount today), r the yearly rate and n the number of years. Example: 1,000 × 1.06 ^ 2 ≈ 1,124.',
@@ -96,7 +96,7 @@ export const timeValue: Module = {
         )),
         html(L(
           '<p>Going the other way is called <strong>discounting</strong>: divide by (1 + r) once for every year of waiting. The 1,100 in two years is worth 1,100 ÷ 1.06 ^ 2 ≈ 979 today, less than 1,000. The rate r is the <strong>discount rate</strong>: what the money could earn elsewhere at similar risk.</p>',
-          '<p>السير في الاتجاه المعاكس يُسمّى <strong>الخصم</strong>: اقسم على (1 + r) مرة عن كل سنة انتظار. الـ1,100 بعد سنتين تساوي اليوم 1,100 ÷ 1.06 ^ 2 ≈ 979، أي أقل من 1,000. والمعدل r هو <strong>معدل الخصم</strong>: ما يمكن أن يربحه المال في مكان آخر بمخاطرة مماثلة.</p>',
+          '<p>السير في الاتجاه المعاكس يُسمّى <strong>الخصم</strong>: اقسم على (1 + r) مرة عن كل سنة انتظار. الـ1,100 بعد سنتين تساوي اليوم 1,100 ÷ 1.06 ^ 2 ≈ 979، أي أقل من 1,000. والمعدل r هو <strong>معدل الخصم</strong> (<span lang="en">Discount Rate</span>): ما يمكن أن يربحه المال في مكان آخر بمخاطرة مماثلة.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -144,7 +144,7 @@ export const timeValue: Module = {
         ]),
         html(L(
           '<p>Equal payments at regular dates form an <strong>annuity</strong>: rent, a pension, loan repayments. One that never ends is a <strong>perpetuity</strong>. To value either, find the present value of each payment and add them up. Each one counts for less the further away it is, so even a never-ending stream has a finite value today.</p>',
-          '<p>الدفعات المتساوية في مواعيد منتظمة تُسمّى <strong>سلسلة دفعات متساوية</strong> (annuity): الإيجار، والمعاش، وأقساط القرض. والسلسلة التي لا تنتهي تُسمّى <strong>الدفعة الدائمة</strong>. ولتقييم أي منهما، احسب القيمة الحالية لكل دفعة ثم اجمعها. كل دفعة تساوي أقل كلما بعدت، لذا حتى السلسلة التي لا تنتهي لها قيمة محدودة اليوم.</p>',
+          '<p>الدفعات المتساوية في مواعيد منتظمة تُسمّى <strong>سلسلة دفعات متساوية</strong> (annuity): الإيجار، والمعاش، وأقساط القرض. والسلسلة التي لا تنتهي تُسمّى <strong>الدفعة الدائمة</strong> (<span lang="en">Perpetuity</span>). ولتقييم أي منهما، احسب القيمة الحالية لكل دفعة ثم اجمعها. كل دفعة تساوي أقل كلما بعدت، لذا حتى السلسلة التي لا تنتهي لها قيمة محدودة اليوم.</p>',
         )),
         formula('Perpetuity: PV = C ÷ r', L(
           'C is the payment each year and r the discount rate. Example: 500 ÷ 0.05 = 10,000.',
@@ -215,7 +215,7 @@ export const timeValue: Module = {
         ),
         html(L(
           '<p>A loan is an annuity seen from the bank’s side. The bank hands over 200,000 today; in return Noor makes 25 equal payments whose present value, at 6%, is exactly 200,000. Turn the annuity formula around and you get the payment.</p>',
-          '<p>القرض سلسلة دفعات متساوية من وجهة نظر البنك. يدفع البنك 200,000 اليوم؛ وفي المقابل تسدد نور 25 قسطًا متساويًا قيمتها الحالية، بمعدل 6%، تساوي 200,000 بالضبط. اقلب معادلة السلسلة فتحصل على القسط.</p>',
+          '<p>القرض سلسلة دفعات متساوية (<span lang="en">Annuity</span>) من وجهة نظر البنك. يدفع البنك 200,000 اليوم؛ وفي المقابل تسدد نور 25 قسطًا متساويًا قيمتها الحالية، بمعدل 6%، تساوي 200,000 بالضبط. اقلب معادلة السلسلة فتحصل على القسط.</p>',
         )),
         formula('Payment = loan × r ÷ (1 − (1 + r) ^ −n)', L(
           'r is the rate per period and n the number of payments. Example: 200,000 × 0.06 ÷ (1 − 1.06 ^ −25) ≈ 15,645 a year.',
@@ -223,7 +223,7 @@ export const timeValue: Module = {
         )),
         html(L(
           '<p>Each payment has two parts: <strong>interest</strong> on what is still owed, and the rest, which pays down the loan itself, the <strong>principal</strong>. At first the balance is large, so most of the payment is interest. By the last years almost all of it pays off the loan. This schedule is called <strong>amortisation</strong>.</p>',
-          '<p>لكل قسط جزآن: <strong>فائدة</strong> على المبلغ المتبقي، والباقي يسدد القرض نفسه، أي <strong>أصل القرض</strong>. في البداية يكون الرصيد كبيرًا، فيذهب معظم القسط إلى الفائدة. وفي السنوات الأخيرة يذهب كله تقريبًا إلى سداد القرض. ويُسمّى هذا الجدول <strong>إطفاء القرض</strong>.</p>',
+          '<p>لكل قسط جزآن: <strong>فائدة</strong> على المبلغ المتبقي، والباقي يسدد القرض نفسه، أي <strong>أصل القرض</strong> (<span lang="en">Principal</span>). في البداية يكون الرصيد كبيرًا، فيذهب معظم القسط إلى الفائدة. وفي السنوات الأخيرة يذهب كله تقريبًا إلى سداد القرض. ويُسمّى هذا الجدول <strong>إطفاء القرض</strong> (<span lang="en">Amortisation</span>).</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -247,7 +247,7 @@ export const timeValue: Module = {
         exercise('invt-q008'),
         html(L(
           '<h3>How much is enough, and how much a year?</h3><p>Karim is 35. He hopes to stop work at 65 and spend <strong>30,000 a year for 25 years</strong> from his savings, in today’s money. He assumes his investments earn <strong>4% a year after inflation</strong>. “Easy,” he says. “30,000 times 25 is 750,000. That is my target.”</p>',
-          '<h3>كم يكفي، وكم كل عام؟</h3><p>كريم عمره 35 سنة. يأمل أن يتوقف عن العمل في 65 وأن ينفق <strong>30,000 كل عام لمدة 25 سنة</strong> من مدخراته، بقيمة مال اليوم. ويفترض أن استثماراته تربح <strong>4% سنويًا بعد التضخم</strong>. يقول: «سهلة. 30,000 ضرب 25 تساوي 750,000. هذا هدفي».</p>',
+          '<h3>كم يكفي، وكم كل عام؟</h3><p>كريم عمره 35 سنة. يأمل أن يتوقف عن العمل في 65 وأن ينفق <strong>30,000 كل عام لمدة 25 سنة</strong> من مدخراته، بقيمة مال اليوم. ويفترض أن استثماراته تربح <strong>4% سنويًا بعد التضخم</strong> (<span lang="en">Inflation</span>). يقول: «سهلة. 30,000 ضرب 25 تساوي 750,000. هذا هدفي».</p>',
         )),
         myth(
           L('To spend 30,000 a year for 25 years, Karim needs 750,000 on the day he retires.', 'لينفق 30,000 كل عام لمدة 25 سنة، يحتاج كريم إلى 750,000 يوم تقاعده.'),
