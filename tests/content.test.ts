@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { AUDIENCES, courses } from '../src/content/courses'
+import { outlineCourses } from '../src/content/outlines'
 import type { Block, Localized, Module } from '../src/content/types'
+
+/** The registry plus the planned outlines kept out of the app (src/content/outlines.ts): the course-level rules
+ *  hold for both. */
+const everyCourse = [...courses, ...outlineCourses]
 
 /** Every module of every course, loaded the same way the app loads them. */
 async function allModules() {
@@ -44,7 +49,7 @@ function* localizedIn(mod: Module): Generator<Localized> {
 
 describe('course content', () => {
   it('every nav item with a loader resolves to a module with matching ids', async () => {
-    for (const course of courses) {
+    for (const course of everyCourse) {
       const navIds = course.groups.flatMap((g) => g.items.map((i) => i.id))
       expect(new Set(navIds).size, `${course.id}: duplicate nav ids`).toBe(navIds.length)
       for (const [id, load] of Object.entries(course.loaders)) {
@@ -102,16 +107,16 @@ describe('course content', () => {
   })
 
   it('every course says who it is for, in both languages', () => {
-    for (const course of courses) {
+    for (const course of everyCourse) {
       expect(course.audience?.en, course.id).toBeTruthy()
       expect(course.audience?.ar, course.id).toBeTruthy()
     }
   })
 
   it('every course has a unique id, a known category and at least one audience', () => {
-    const ids = courses.map((c) => c.id)
+    const ids = everyCourse.map((c) => c.id)
     expect(new Set(ids).size).toBe(ids.length)
-    for (const course of courses) {
+    for (const course of everyCourse) {
       expect(['careers', 'business', 'management'], course.id).toContain(course.category)
       expect(course.audiences.length, `${course.id}: no audience`).toBeGreaterThan(0)
       expect(new Set(course.audiences).size, `${course.id}: duplicate audience`).toBe(course.audiences.length)
@@ -120,13 +125,22 @@ describe('course content', () => {
   })
 
   it('every course and chapter title has both languages, including planned (unwritten) chapters', () => {
-    for (const course of courses) {
+    for (const course of everyCourse) {
       expect(course.title.ar, course.id).toBeTruthy()
       expect(course.description.ar, course.id).toBeTruthy()
       for (const group of course.groups) {
         expect(group.label.ar, `${course.id}: group`).toBeTruthy()
         for (const item of group.items) expect(item.title.ar, `${course.id}/${item.id}`).toBeTruthy()
       }
+    }
+  })
+
+  it('outlines stay out of the app until their first module is written', () => {
+    const registry = courses.map((c) => c.id)
+    for (const course of outlineCourses) {
+      expect(Object.keys(course.loaders), `${course.id}: has a module, so move it into courses.ts`).toEqual([])
+      expect(registry, `${course.id}: listed in both courses.ts and outlines.ts`).not.toContain(course.id)
+      expect(course.groups.length, `${course.id}: no units`).toBeGreaterThan(0)
     }
   })
 
