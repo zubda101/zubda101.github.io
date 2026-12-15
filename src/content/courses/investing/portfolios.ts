@@ -101,7 +101,7 @@ export const portfolios: Module = {
         ),
         html(L(
           '<p>A portfolio’s <strong>expected return</strong> is simply the weighted average of its holdings’ returns. Its <strong>risk</strong> is not: it depends on how the holdings move together. That co-movement is measured by the <strong>covariance</strong>, or more simply by the <strong>correlation</strong>, a number from −1 to +1.</p>',
-          '<p><strong>العائد المتوقع</strong> لمحفظة هو ببساطة المتوسط المرجّح لعوائد مكوّناتها. أما <strong>مخاطرتها</strong> فليست كذلك: إنها تعتمد على كيفية تحرك المكونات معًا. ويُقاس هذا التحرك المشترك بـ<strong>التغاير</strong>، أو ببساطة أكبر بـ<strong>الارتباط</strong>، وهو رقم من −1 إلى +1.</p>',
+          '<p><strong>العائد المتوقع</strong> (<span lang="en">Expected Return</span>) لمحفظة هو ببساطة المتوسط المرجّح لعوائد مكوّناتها. أما <strong>مخاطرتها</strong> فليست كذلك: إنها تعتمد على كيفية تحرك المكونات معًا. ويُقاس هذا التحرك المشترك بـ<strong>التغاير</strong> (<span lang="en">Covariance</span>)، أو ببساطة أكبر بـ<strong>الارتباط</strong> (<span lang="en">Correlation</span>)، وهو رقم من −1 إلى +1.</p>',
         )),
         formula('Expected return = w1 × r1 + w2 × r2', L(
           'w are the shares of the money in each asset and r their expected returns. Noor: 0.5 × 30% + 0.5 × (−10%) = 10%.',
@@ -109,7 +109,7 @@ export const portfolios: Module = {
         )),
         html(L(
           '<p>A correlation of <strong>+1</strong> means two assets move in lockstep, and mixing them removes nothing. <strong>0</strong> means unrelated: mixing cuts risk a lot. <strong>−1</strong> means perfect opposites, like Noor’s pair: the right mix removes risk entirely. Real assets mostly sit between 0 and +1, so mixing cuts risk, but never all of it.</p>',
-          '<p>ارتباط <strong>+1</strong> يعني أن الأصلين يتحركان بالخطى نفسها، ومزجهما لا يزيل شيئًا. و<strong>0</strong> يعني أنهما غير مرتبطين: المزج يخفض المخاطرة كثيرًا. و<strong>−1</strong> يعني تعاكسًا تامًا، مثل زوج نور: المزيج الصحيح يزيل المخاطرة كليًا. ومعظم الأصول الحقيقية بين 0 و+1، فالمزج يخفض المخاطرة، لكن ليس كلها.</p>',
+          '<p>ارتباط <strong>+1</strong> يعني أن الأصلين يتحركان بالخطى نفسها، ومزجهما لا يزيل شيئًا. و<strong>0</strong> يعني أنهما غير مرتبطين: المزج يخفض المخاطرة كثيرًا. و<strong>−1</strong> يعني تعاكسًا تامًا، مثل زوج نور: المزيج الصحيح يزيل المخاطرة كليًا. ومعظم الأصول الحقيقية (<span lang="en">Real Assets</span>) بين 0 و+1، فالمزج يخفض المخاطرة، لكن ليس كلها.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -143,7 +143,7 @@ export const portfolios: Module = {
         ),
         html(L(
           '<p>Each company’s risk has two parts. <strong>Firm-specific risk</strong>, also called idiosyncratic or diversifiable risk: a failed product, a lawsuit, a strike. It hits one company and cancels out across many. <strong>Systematic risk</strong>, or market risk: recessions, interest rates, wars and pandemics hit almost all companies at once, and no amount of spreading removes it.</p>',
-          '<p>لمخاطرة كل شركة جزآن. <strong>المخاطرة الخاصة بالشركة</strong>، وتُسمّى أيضًا المخاطرة الفردية أو القابلة للتنويع: منتج فاشل، أو دعوى قضائية، أو إضراب. تصيب شركة واحدة وتلغي بعضها عبر شركات كثيرة. و<strong>المخاطرة المنتظمة</strong>، أو مخاطرة السوق: الركود وأسعار الفائدة والحروب والأوبئة تصيب كل الشركات تقريبًا في آن واحد، ولا يزيلها أي قدر من التوزيع.</p>',
+          '<p>لمخاطرة كل شركة جزآن. <strong>المخاطرة الخاصة بالشركة</strong> (<span lang="en">Firm-specific Risk</span>)، وتُسمّى أيضًا المخاطرة الفردية أو القابلة للتنويع (<span lang="en">Diversification</span>): منتج فاشل، أو دعوى قضائية، أو إضراب. تصيب شركة واحدة وتلغي بعضها عبر شركات كثيرة. و<strong>المخاطرة المنتظمة</strong> (<span lang="en">Systematic Risk</span>)، أو مخاطرة السوق: الركود وأسعار الفائدة والحروب والأوبئة تصيب كل الشركات تقريبًا في آن واحد، ولا يزيلها أي قدر من التوزيع.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -195,7 +195,7 @@ export const portfolios: Module = {
         ]),
         html(L(
           '<h3>The best mixes on the menu</h3><p>Noor can mix two funds. A <strong>bond fund</strong> is expected to return <strong>4%</strong> a year with <strong>6%</strong> volatility; a <strong>stock fund</strong>, <strong>8%</strong> with <strong>18%</strong>. In her example their returns are unrelated: a correlation of 0. Cautious by nature, she assumes the safest choice is all bonds.</p>',
-          '<h3>أفضل الأمزجة في القائمة</h3><p>تستطيع نور مزج صندوقين. <strong>صندوق سندات</strong> عائده المتوقع <strong>4%</strong> سنويًا بتقلب <strong>6%</strong>؛ و<strong>صندوق أسهم</strong> عائده <strong>8%</strong> بتقلب <strong>18%</strong>. وفي مثالها لا ارتباط بين عوائدهما: ارتباط 0. ولأنها حذرة بطبعها، تفترض أن الخيار الأكثر أمانًا هو السندات وحدها.</p>',
+          '<h3>أفضل الأمزجة في القائمة</h3><p>تستطيع نور مزج صندوقين. <strong>صندوق سندات</strong> عائده المتوقع <strong>4%</strong> سنويًا بتقلب <strong>6%</strong>؛ و<strong>صندوق أسهم</strong> عائده <strong>8%</strong> بتقلب <strong>18%</strong>. وفي مثالها لا ارتباط بين عوائدهما: ارتباط 0. ولأنها حذرة بطبعها، تفترض أن الخيار الأكثر أمانًا هو السندات (<span lang="en">Bonds</span>) وحدها.</p>',
         )),
         predict(
           L('Which mix has the lowest volatility?', 'أي مزيج له أدنى تقلب؟'),
@@ -208,7 +208,7 @@ export const portfolios: Module = {
         ),
         html(L(
           '<p>Plot every possible mix by its risk (across) and expected return (up), and you get a curve that bulges to the left: the <strong>minimum-variance frontier</strong>. Its lowest-risk point is the <strong>minimum-variance portfolio</strong>. Below that point the curve doubles back: those mixes, like 100% bonds, are <strong>dominated</strong>, since another mix has the same risk and more return.</p>',
-          '<p>ارسم كل مزيج ممكن حسب مخاطرته (أفقيًا) وعائده المتوقع (رأسيًا)، فتحصل على منحنى ينتفخ نحو اليسار: <strong>حد التباين الأدنى</strong>. وأدنى نقطة مخاطرة فيه هي <strong>محفظة التباين الأدنى</strong>. وتحت تلك النقطة ينثني المنحنى: تلك الأمزجة، مثل 100% سندات، <strong>مهيمَن عليها</strong>، إذ يوجد مزيج آخر بالمخاطرة نفسها وعائد أعلى.</p>',
+          '<p>ارسم كل مزيج ممكن حسب مخاطرته (أفقيًا) وعائده المتوقع (رأسيًا)، فتحصل على منحنى ينتفخ نحو اليسار: <strong>حد التباين الأدنى</strong> (<span lang="en">Minimum-variance Frontier</span>). وأدنى نقطة مخاطرة فيه هي <strong>محفظة التباين الأدنى</strong> (<span lang="en">Minimum-variance Portfolio</span>). وتحت تلك النقطة ينثني المنحنى: تلك الأمزجة، مثل 100% سندات، <strong>مهيمَن عليها</strong>، إذ يوجد مزيج آخر بالمخاطرة نفسها وعائد أعلى.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -222,7 +222,7 @@ export const portfolios: Module = {
         }),
         html(L(
           '<p>The upper part of the curve, from the minimum-variance point up, is the <strong>efficient frontier</strong>: the best expected return for each level of risk. With many assets the idea is the same, and the curve moves further up and to the left. Which point suits you depends on how much risk you can bear, the subject of the next lesson.</p>',
-          '<p>الجزء العلوي من المنحنى، من نقطة التباين الأدنى صعودًا، هو <strong>الحد الكفء</strong>: أفضل عائد متوقع عند كل مستوى من المخاطرة. ومع أصول كثيرة تبقى الفكرة نفسها، ويتحرك المنحنى أبعد نحو الأعلى واليسار. أما النقطة التي تناسبك فتعتمد على مقدار المخاطرة التي تتحملها، وهو موضوع الدرس التالي.</p>',
+          '<p>الجزء العلوي من المنحنى، من نقطة التباين الأدنى صعودًا، هو <strong>الحد الكفء</strong> (<span lang="en">Efficient Frontier</span>): أفضل عائد متوقع عند كل مستوى من المخاطرة. ومع أصول كثيرة تبقى الفكرة نفسها، ويتحرك المنحنى أبعد نحو الأعلى واليسار. أما النقطة التي تناسبك فتعتمد على مقدار المخاطرة التي تتحملها، وهو موضوع الدرس التالي.</p>',
         )),
         box('analogy', L('Analogy', 'تشبيه'), L(
           'Think of a menu where some dishes cost more and taste worse than others. No one should order those. The efficient frontier crosses the bad deals off the menu; your own taste for risk then picks among the dishes that are left.',
@@ -254,7 +254,7 @@ export const portfolios: Module = {
         ]),
         html(L(
           '<p>Preferring a sure amount to a gamble worth more on average is <strong>risk aversion</strong>. Economists capture it with <strong>utility</strong>, a score for how good an outcome feels to you. With <strong>mean-variance preferences</strong>, an investor scores a portfolio by its expected return minus a penalty for its risk. The size of that penalty, A, is personal.</p>',
-          '<p>تفضيل مبلغ مؤكد على رهان قيمته المتوسطة أعلى هو <strong>النفور من المخاطرة</strong>. ويعبّر عنه الاقتصاديون بـ<strong>المنفعة</strong>، وهي درجة لمدى رضاك عن نتيجة ما. ومع <strong>تفضيلات المتوسط والتباين</strong>، يقيّم المستثمر المحفظة بعائدها المتوقع مطروحًا منه عقوبة على مخاطرتها. وحجم هذه العقوبة، A، شخصي.</p>',
+          '<p>تفضيل مبلغ مؤكد على رهان قيمته المتوسطة أعلى هو <strong>النفور من المخاطرة</strong> (<span lang="en">Risk Aversion</span>). ويعبّر عنه الاقتصاديون بـ<strong>المنفعة</strong> (<span lang="en">Utility</span>)، وهي درجة لمدى رضاك عن نتيجة ما. ومع <strong>تفضيلات المتوسط والتباين</strong>، يقيّم المستثمر المحفظة بعائدها المتوقع مطروحًا منه عقوبة على مخاطرتها. وحجم هذه العقوبة، A، شخصي.</p>',
         )),
         formula('U = E(r) − ½ × A × σ²', L(
           'E(r) is the expected return, σ the volatility and A the risk aversion: higher means more cautious. A fund with E(r) = 8% and σ = 20% scores 0.08 − 0.5 × A × 0.04.',
@@ -262,7 +262,7 @@ export const portfolios: Module = {
         )),
         html(L(
           '<p>Same fund, different people. For Karim, with A = 1, it scores 6%, well above a safe deposit at 3%. For Noor, with A = 4, it scores 0%, below the deposit. Neither is wrong: risk aversion depends on temperament, job security, wealth and time horizon. Treating risk as volatility alone is a simplification, but a useful one.</p>',
-          '<p>الصندوق نفسه وأشخاص مختلفون. لكريم، مع A = 1، درجته 6%، أعلى بكثير من وديعة آمنة بـ3%. ولنور، مع A = 4، درجته 0%، أقل من الوديعة. لا أحد منهما مخطئ: النفور من المخاطرة يعتمد على الطبع واستقرار العمل والثروة والأفق الزمني. واعتبار المخاطرة تقلبًا فقط تبسيط، لكنه مفيد.</p>',
+          '<p>الصندوق نفسه وأشخاص مختلفون. لكريم، مع A = 1، درجته 6%، أعلى بكثير من وديعة آمنة بـ3%. ولنور، مع A = 4، درجته 0%، أقل من الوديعة. لا أحد منهما مخطئ: النفور من المخاطرة يعتمد على الطبع واستقرار العمل والثروة والأفق الزمني (<span lang="en">Time Horizon</span>). واعتبار المخاطرة تقلبًا فقط تبسيط، لكنه مفيد.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -295,7 +295,7 @@ export const portfolios: Module = {
         ),
         html(L(
           '<p>Mixing the safe asset with a risky fund traces a straight line, the <strong>capital allocation line</strong>, from 3% with no risk up to the fund itself. Put 60% in Fund X and 40% in the deposit: expected return 0.6 × 7% + 0.4 × 3% = 5.4%, volatility 0.6 × 10% = 6%. The line’s slope is the reward for each unit of risk: the <strong>Sharpe ratio</strong>.</p>',
-          '<p>مزج الأصل الآمن بصندوق خطر يرسم خطًا مستقيمًا، هو <strong>خط توزيع رأس المال</strong>، من 3% بلا مخاطرة صعودًا إلى الصندوق نفسه. ضع 60% في الصندوق X و40% في الوديعة: العائد المتوقع 0.6 × 7% + 0.4 × 3% = 5.4%، والتقلب 0.6 × 10% = 6%. وميل الخط هو المكافأة عن كل وحدة مخاطرة: <strong>نسبة شارب</strong>.</p>',
+          '<p>مزج الأصل الآمن بصندوق خطر يرسم خطًا مستقيمًا، هو <strong>خط توزيع رأس المال</strong> (<span lang="en">Capital Allocation Line</span>)، من 3% بلا مخاطرة صعودًا إلى الصندوق نفسه. ضع 60% في الصندوق X و40% في الوديعة: العائد المتوقع (<span lang="en">Expected Return</span>) 0.6 × 7% + 0.4 × 3% = 5.4%، والتقلب (<span lang="en">Volatility</span>) 0.6 × 10% = 6%. وميل الخط هو المكافأة عن كل وحدة مخاطرة: <strong>نسبة شارب</strong> (<span lang="en">Sharpe Ratio</span>).</p>',
         )),
         formula('Sharpe ratio = (E(r) − rf) ÷ σ', L(
           'rf is the safe rate. Fund X: (7% − 3%) ÷ 10% = 0.40. Fund Y: (9% − 3%) ÷ 18% ≈ 0.33.',
@@ -303,7 +303,7 @@ export const portfolios: Module = {
         )),
         html(L(
           '<p>Every investor should want the risky portfolio with the steepest line, the highest Sharpe ratio. On the efficient frontier, it is the point where a line from the safe rate just touches the curve: the <strong>optimal risky portfolio</strong>. Then each person picks how far along the line to go. This is the <strong>separation property</strong>: one best risky mix for all, a different dose of safety for each.</p>',
-          '<p>ينبغي لكل مستثمر أن يريد المحفظة الخطرة ذات الخط الأشد انحدارًا، أي أعلى نسبة شارب. وعلى الحد الكفء، هي النقطة التي يلامس فيها خط من المعدل الآمن المنحنى: <strong>المحفظة الخطرة المثلى</strong>. ثم يختار كل شخص إلى أي مدى يسير على الخط. هذه <strong>خاصية الفصل</strong>: مزيج خطر واحد أفضل للجميع، وجرعة أمان مختلفة لكل شخص.</p>',
+          '<p>ينبغي لكل مستثمر أن يريد المحفظة الخطرة ذات الخط الأشد انحدارًا، أي أعلى نسبة شارب. وعلى الحد الكفء، هي النقطة التي يلامس فيها خط من المعدل الآمن المنحنى: <strong>المحفظة الخطرة المثلى</strong> (<span lang="en">Optimal Risky Portfolio</span>). ثم يختار كل شخص إلى أي مدى يسير على الخط. هذه <strong>خاصية الفصل</strong> (<span lang="en">Separation Property</span>): مزيج خطر واحد أفضل للجميع، وجرعة أمان مختلفة لكل شخص.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),

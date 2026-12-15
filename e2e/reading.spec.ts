@@ -12,7 +12,11 @@ const KEY = 'digital-marketing/revolution/analog-digital'
 const start = (page: Page, lang: 'en' | 'ar' = 'en') =>
   page.addInitScript((lang) => {
     if (!localStorage.getItem('profile:v1')) localStorage.setItem('profile:v1', JSON.stringify({ onboarded: true }))
-    if (!localStorage.getItem('lang')) localStorage.setItem('lang', lang)
+    // Once per tab (a reload keeps a language switched in the lesson); the suite's storage starts in English
+    if (!sessionStorage.getItem('e2e-lang')) {
+      localStorage.setItem('lang', lang)
+      sessionStorage.setItem('e2e-lang', lang)
+    }
   }, lang)
 
 const current = (page: Page) => page.locator('section[aria-current="step"]')

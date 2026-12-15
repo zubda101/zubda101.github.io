@@ -88,7 +88,7 @@ export const stocksDerivatives: Module = {
         ]),
         html(L(
           '<h3>Who gets paid, and in what order</h3><p>Noor owns a <strong>Nile Foods (fictional)</strong> bond; Karim owns its common shares. After years of losses the company is wound up. Its factories and brands sell for <strong>100 million</strong>. It owes <strong>80 million</strong> to bondholders, and its preferred shareholders are owed <strong>30 million</strong>.</p>',
-          '<h3>من يُدفع له، وبأي ترتيب</h3><p>تملك نور سندًا من <strong>نايل فودز (خيالية)</strong>؛ ويملك كريم أسهمها العادية. بعد سنوات من الخسائر تُصفّى الشركة. تُباع مصانعها وعلاماتها التجارية بـ<strong>100 مليون</strong>. وهي مدينة بـ<strong>80 مليونًا</strong> لحملة السندات، ولحملة الأسهم الممتازة <strong>30 مليونًا</strong>.</p>',
+          '<h3>من يُدفع له، وبأي ترتيب</h3><p>تملك نور سندًا من <strong>نايل فودز (خيالية)</strong>؛ ويملك كريم أسهمها العادية. بعد سنوات من الخسائر تُصفّى الشركة. تُباع مصانعها وعلاماتها التجارية بـ<strong>100 مليون</strong>. وهي مدينة بـ<strong>80 مليونًا</strong> لحملة السندات (<span lang="en">Bonds</span>)، ولحملة الأسهم الممتازة (<span lang="en">Preferred Stock</span>) <strong>30 مليونًا</strong>.</p>',
         )),
         predict(
           L('What do common shareholders like Karim receive?', 'ماذا يتسلم حملة الأسهم العادية مثل كريم؟'),
@@ -101,7 +101,7 @@ export const stocksDerivatives: Module = {
         ),
         html(L(
           '<p>A bond is <strong>fixed income</strong>: it promises set payments, and if the company thrives the bondholder still gets just the coupon. A share is <strong>equity</strong>: it promises nothing, and shareholders get whatever is left after everyone else is paid, the <strong>residual claim</strong>. That is why shares fall further in bad times, and can rise without limit in good ones.</p>',
-          '<p>السند <strong>دخل ثابت</strong>: يعد بدفعات محددة، وإن ازدهرت الشركة فلا يحصل حامله إلا على الكوبون. والسهم <strong>ملكية</strong>: لا يعد بشيء، ويحصل المساهمون على ما يتبقى بعد أن يُدفع للجميع، أي <strong>الحق المتبقي</strong>. لهذا تهبط الأسهم أكثر في الأوقات السيئة، وقد ترتفع بلا حد في الأوقات الجيدة.</p>',
+          '<p>السند <strong>دخل ثابت</strong> (<span lang="en">Fixed Income</span>): يعد بدفعات محددة، وإن ازدهرت الشركة فلا يحصل حامله إلا على الكوبون (<span lang="en">Coupon</span>). والسهم <strong>ملكية</strong>: لا يعد بشيء، ويحصل المساهمون على ما يتبقى بعد أن يُدفع للجميع، أي <strong>الحق المتبقي</strong> (<span lang="en">Residual Claim</span>). لهذا تهبط الأسهم (<span lang="en">Stocks</span>) أكثر في الأوقات السيئة، وقد ترتفع بلا حد في الأوقات الجيدة.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -147,7 +147,7 @@ export const stocksDerivatives: Module = {
         ),
         html(L(
           '<p>A share is worth the present value of all the dividends it will ever pay. A company has no end date, so the stream runs forever. Even if you sell next year, the buyer pays you for the dividends after that. When dividends grow at a steady rate, that endless sum shrinks to one line: the <strong>dividend discount model</strong>, or Gordon growth model.</p>',
-          '<p>يساوي السهم القيمة الحالية لكل التوزيعات التي سيدفعها. وليس للشركة تاريخ انتهاء، فالسلسلة تستمر إلى الأبد. وحتى إن بعت العام القادم، فإن المشتري يدفع لك ثمن التوزيعات التي تليه. وحين تنمو التوزيعات بمعدل ثابت، يتقلص ذلك المجموع اللانهائي إلى سطر واحد: <strong>نموذج خصم التوزيعات</strong>، أو نموذج جوردون للنمو.</p>',
+          '<p>يساوي السهم القيمة الحالية لكل التوزيعات التي سيدفعها. وليس للشركة تاريخ انتهاء، فالسلسلة تستمر إلى الأبد. وحتى إن بعت العام القادم، فإن المشتري يدفع لك ثمن التوزيعات التي تليه. وحين تنمو التوزيعات بمعدل ثابت، يتقلص ذلك المجموع اللانهائي إلى سطر واحد: <strong>نموذج خصم التوزيعات</strong> (<span lang="en">Dividend Discount Model</span>)، أو نموذج جوردون للنمو.</p>',
         )),
         formula('P = D1 ÷ (r − g)', L(
           'D1 is next year’s dividend, r the yearly return investors require and g the yearly growth of dividends, forever. It only works when g is below r. Example: 3 ÷ (0.08 − 0.02) = 50.',
@@ -155,7 +155,7 @@ export const stocksDerivatives: Module = {
         )),
         html(L(
           '<p>The model is very sensitive. With growth of 3% instead of 2%, the price jumps to 3 ÷ 0.05 = 60. If investors want 9% instead of 8%, it drops to 3 ÷ 0.07 ≈ 42.86. That is why share prices move so much on news about growth or interest rates. Turned around, it says a share’s expected return is its dividend yield plus its growth.</p>',
-          '<p>النموذج شديد الحساسية. بنمو 3% بدل 2%، يقفز السعر إلى 3 ÷ 0.05 = 60. وإن طلب المستثمرون 9% بدل 8%، ينخفض إلى 3 ÷ 0.07 ≈ 42.86. لهذا تتحرك أسعار الأسهم كثيرًا مع أخبار النمو أو أسعار الفائدة. ومعكوسًا، يقول النموذج إن العائد المتوقع للسهم هو عائد توزيعاته مضافًا إليه نموه.</p>',
+          '<p>النموذج شديد الحساسية. بنمو 3% بدل 2%، يقفز السعر إلى 3 ÷ 0.05 = 60. وإن طلب المستثمرون 9% بدل 8%، ينخفض إلى 3 ÷ 0.07 ≈ 42.86. لهذا تتحرك أسعار الأسهم كثيرًا مع أخبار النمو أو أسعار الفائدة. ومعكوسًا، يقول النموذج إن العائد المتوقع (<span lang="en">Expected Return</span>) للسهم هو عائد توزيعاته مضافًا إليه نموه.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -203,7 +203,7 @@ export const stocksDerivatives: Module = {
         ]),
         html(L(
           '<h3>Paying for a right, not a duty</h3><p>Karim thinks <strong>Desert Tech (fictional)</strong>, now at <strong>100</strong>, could jump after a product launch, but he fears a flop. A friend suggests a <strong>call option</strong>: pay <strong>5</strong> today for the right to buy one share at 100 at any point in the next three months. Three months later, the share is at <strong>120</strong>.</p>',
-          '<h3>أن تدفع ثمن حق لا واجب</h3><p>يظن كريم أن سهم <strong>ديزرت تك (خيالية)</strong>، وسعره الآن <strong>100</strong>، قد يقفز بعد إطلاق منتج، لكنه يخشى الفشل. يقترح صديق <strong>خيار شراء</strong>: ادفع <strong>5</strong> اليوم مقابل حق شراء سهم واحد بـ100 في أي وقت خلال الأشهر الثلاثة القادمة. وبعد ثلاثة أشهر، صار السهم <strong>120</strong>.</p>',
+          '<h3>أن تدفع ثمن حق لا واجب</h3><p>يظن كريم أن سهم <strong>ديزرت تك (خيالية)</strong>، وسعره الآن <strong>100</strong>، قد يقفز بعد إطلاق منتج، لكنه يخشى الفشل. يقترح صديق <strong>خيار شراء</strong> (<span lang="en">Call Option</span>): ادفع <strong>5</strong> اليوم مقابل حق شراء سهم واحد بـ100 في أي وقت خلال الأشهر الثلاثة القادمة. وبعد ثلاثة أشهر، صار السهم <strong>120</strong>.</p>',
         )),
         predict(
           L('What is Karim’s profit on the call?', 'كم ربح كريم من خيار الشراء؟'),
@@ -216,7 +216,7 @@ export const stocksDerivatives: Module = {
         ),
         html(L(
           '<p>A <strong>derivative</strong> is a contract whose value comes from something else: a share, a bond, a currency, a barrel of oil. <strong>Options</strong> are one kind. A <strong>call</strong> gives the right, not the duty, to buy at a fixed price, the <strong>strike</strong>, until a set date. A <strong>put</strong> gives the right to sell. The buyer pays for that right: the <strong>premium</strong>.</p>',
-          '<p><strong>المشتق</strong> عقد تأتي قيمته من شيء آخر: سهم أو سند أو عملة أو برميل نفط. و<strong>الخيارات</strong> نوع منه. <strong>خيار الشراء</strong> يعطي الحق، لا الواجب، في الشراء بسعر ثابت هو <strong>سعر التنفيذ</strong>، حتى تاريخ محدد. و<strong>خيار البيع</strong> يعطي الحق في البيع. ويدفع المشتري ثمن هذا الحق: <strong>علاوة الخيار</strong>.</p>',
+          '<p><strong>المشتق</strong> (<span lang="en">Derivatives</span>) عقد تأتي قيمته من شيء آخر: سهم أو سند أو عملة أو برميل نفط. و<strong>الخيارات</strong> نوع منه. <strong>خيار الشراء</strong> يعطي الحق، لا الواجب، في الشراء بسعر ثابت هو <strong>سعر التنفيذ</strong> (<span lang="en">Strike Price</span>)، حتى تاريخ محدد. و<strong>خيار البيع</strong> (<span lang="en">Put Option</span>) يعطي الحق في البيع. ويدفع المشتري ثمن هذا الحق: <strong>علاوة الخيار</strong>.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -230,7 +230,7 @@ export const stocksDerivatives: Module = {
         }),
         html(L(
           '<p>Whoever <strong>buys</strong> an option can lose only the premium. Whoever <strong>sells</strong> one pockets the premium but takes the other side: on a call, the loss has no limit. Options let investors protect a holding, since a put works like insurance against a fall, or bet with leverage: a small premium controls a large position, and many options bought expire worthless.</p>',
-          '<p>من <strong>يشتري</strong> خيارًا لا يخسر إلا العلاوة. ومن <strong>يبيعه</strong> يقبض العلاوة لكنه يأخذ الطرف الآخر: في خيار الشراء لا حد للخسارة. تتيح الخيارات للمستثمرين حماية ما يملكون، إذ يعمل خيار البيع كتأمين ضد الهبوط، أو المراهنة بالرافعة المالية: علاوة صغيرة تتحكم في مركز كبير، وكثير من الخيارات المشتراة تنتهي بلا قيمة.</p>',
+          '<p>من <strong>يشتري</strong> خيارًا لا يخسر إلا العلاوة. ومن <strong>يبيعه</strong> يقبض العلاوة لكنه يأخذ الطرف الآخر: في خيار الشراء لا حد للخسارة. تتيح الخيارات للمستثمرين حماية ما يملكون، إذ يعمل خيار البيع كتأمين ضد الهبوط، أو المراهنة بالرافعة المالية (<span lang="en">Leverage</span>): علاوة صغيرة تتحكم في مركز كبير، وكثير من الخيارات المشتراة تنتهي بلا قيمة.</p>',
         )),
         keyIdea(L(
           '<p>A call pays when the price ends <strong>above</strong> the strike, a put when it ends <strong>below</strong>. The buyer can lose only the premium; the seller can lose much more.</p>',
@@ -259,7 +259,7 @@ export const stocksDerivatives: Module = {
         ]),
         html(L(
           '<p>That deal is a <strong>forward contract</strong>: a private agreement to trade something at a set price on a set future date. No money changes hands at the start, and both sides lose their uncertainty. But each depends on the other honouring the deal, and getting out early is hard. A <strong>futures contract</strong> fixes those problems by trading the same idea on an exchange.</p>',
-          '<p>هذه الصفقة <strong>عقد آجل</strong>: اتفاق خاص لتبادل شيء بسعر محدد في تاريخ مستقبلي محدد. لا يتغير المال بين الأيدي في البداية، ويتخلص الطرفان من عدم اليقين. لكن كلًا منهما يعتمد على وفاء الآخر، والخروج المبكر صعب. و<strong>العقد المستقبلي</strong> يحل هذه المشكلات بتداول الفكرة نفسها في بورصة.</p>',
+          '<p>هذه الصفقة <strong>عقد آجل</strong> (<span lang="en">Forward Contract</span>): اتفاق خاص لتبادل شيء بسعر محدد في تاريخ مستقبلي محدد. لا يتغير المال بين الأيدي في البداية، ويتخلص الطرفان من عدم اليقين. لكن كلًا منهما يعتمد على وفاء الآخر، والخروج المبكر صعب. و<strong>العقد المستقبلي</strong> (<span lang="en">Futures Contract</span>) يحل هذه المشكلات بتداول الفكرة نفسها في بورصة.</p>',
         )),
         table(
           [L('Feature', 'الخاصية'), L('Forward', 'العقد الآجل'), L('Futures', 'العقد المستقبلي')],
@@ -272,7 +272,7 @@ export const stocksDerivatives: Module = {
         ),
         html(L(
           '<p>Futures are settled every day, which is called <strong>marking to market</strong>. If the price rises, the buyer’s account gains that day and the seller’s loses the same amount. Both sides keep a deposit, the <strong>margin</strong>, so a loser cannot walk away. Farmers and millers use futures to hedge; speculators use them to bet on prices.</p>',
-          '<p>تُسوّى العقود المستقبلية كل يوم، وهو ما يُسمّى <strong>التسوية بسعر السوق</strong>. إن ارتفع السعر، ربح حساب المشتري ذلك اليوم وخسر حساب البائع المبلغ نفسه. ويحتفظ الطرفان بوديعة هي <strong>الهامش</strong>، فلا يستطيع الخاسر أن ينسحب. يستخدم المزارعون والطحّانون العقود المستقبلية للتحوط؛ ويستخدمها المضاربون للمراهنة على الأسعار.</p>',
+          '<p>تُسوّى العقود المستقبلية كل يوم، وهو ما يُسمّى <strong>التسوية بسعر السوق</strong> (<span lang="en">Marking to Market</span>). إن ارتفع السعر، ربح حساب المشتري ذلك اليوم وخسر حساب البائع المبلغ نفسه. ويحتفظ الطرفان بوديعة هي <strong>الهامش</strong>، فلا يستطيع الخاسر أن ينسحب. يستخدم المزارعون والطحّانون العقود المستقبلية للتحوط؛ ويستخدمها المضاربون للمراهنة على الأسعار.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -304,7 +304,7 @@ export const stocksDerivatives: Module = {
         ),
         html(L(
           '<p><strong>Traditional assets</strong> are shares, bonds and cash, traded every day at public prices. <strong>Alternatives</strong> are the rest: hedge funds, private equity and venture capital, property and infrastructure, commodities, even art and wine. Large investors hold them to spread risk and to be paid for locking money away. Four you will hear about:</p>',
-          '<p><strong>الأصول التقليدية</strong> هي الأسهم والسندات والنقد، وتُتداول كل يوم بأسعار علنية. و<strong>البدائل</strong> هي ما سواها: صناديق التحوط، والملكية الخاصة ورأس المال الجريء، والعقار والبنية التحتية، والسلع، وحتى الفن والنبيذ. يملكها كبار المستثمرين لتوزيع المخاطر ولتقاضي ثمن حبس أموالهم. إليك أربعة ستسمع عنها:</p>',
+          '<p><strong>الأصول التقليدية</strong> هي الأسهم (<span lang="en">Stocks</span>) والسندات (<span lang="en">Bonds</span>) والنقد، وتُتداول كل يوم بأسعار علنية. و<strong>البدائل</strong> هي ما سواها: صناديق التحوط، والملكية الخاصة ورأس المال الجريء، والعقار والبنية التحتية، والسلع، وحتى الفن والنبيذ. يملكها كبار المستثمرين لتوزيع المخاطر ولتقاضي ثمن حبس أموالهم. إليك أربعة ستسمع عنها:</p>',
         )),
         table(
           [L('Alternative', 'البديل'), L('What it is', 'ما هو')],

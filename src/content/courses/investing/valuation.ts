@@ -95,7 +95,7 @@ export const valuation: Module = {
         ]),
         html(L(
           '<h3>What you own when you own a share</h3><p>Karim is bored with index funds and wants to pick companies himself. He buys 75 shares of <strong>Nile Foods (fictional)</strong>, a food maker split into 75 million shares. “I own part of a real company now,” he tells Noor. How big a part?</p>',
-          '<h3>ماذا تملك عندما تملك سهمًا</h3><p>ملّ كريم صناديق المؤشرات ويريد أن ينتقي الشركات بنفسه. اشترى 75 سهمًا في <strong>نايل فودز (خيالية)</strong>، وهي شركة أغذية مقسّمة إلى 75 مليون سهم. يقول لنور: «صرت أملك جزءًا من شركة حقيقية». فما حجم هذا الجزء؟</p>',
+          '<h3>ماذا تملك عندما تملك سهمًا</h3><p>ملّ كريم صناديق المؤشرات (<span lang="en">Index Fund</span>) ويريد أن ينتقي الشركات بنفسه. اشترى 75 سهمًا في <strong>نايل فودز (خيالية)</strong>، وهي شركة أغذية مقسّمة إلى 75 مليون سهم. يقول لنور: «صرت أملك جزءًا من شركة حقيقية». فما حجم هذا الجزء؟</p>',
         )),
         predict(
           L('What share of Nile Foods does Karim own?', 'ما حصة كريم من نايل فودز؟'),
@@ -142,7 +142,7 @@ export const valuation: Module = {
         ),
         html(L(
           '<p>The <strong>income statement</strong> sums up a year in three lines. <strong>Revenue</strong> is what customers paid. <strong>Costs</strong> are what the company spent: ingredients, wages, rent, interest and tax. <strong>Profit</strong> (net income, or earnings) is what is left.</p>',
-          '<p>تلخّص <strong>قائمة الدخل</strong> العام في ثلاثة أسطر. <strong>الإيرادات</strong> هي ما دفعه العملاء. و<strong>التكاليف</strong> هي ما أنفقته الشركة: المواد والأجور والإيجار والفوائد والضرائب. و<strong>الربح</strong> (صافي الدخل) هو ما يتبقى.</p>',
+          '<p>تلخّص <strong>قائمة الدخل</strong> (<span lang="en">Income Statement</span>) العام في ثلاثة أسطر. <strong>الإيرادات</strong> هي ما دفعه العملاء. و<strong>التكاليف</strong> هي ما أنفقته الشركة: المواد والأجور والإيجار والفوائد والضرائب. و<strong>الربح</strong> (صافي الدخل) هو ما يتبقى.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -156,7 +156,7 @@ export const valuation: Module = {
         }),
         html(L(
           '<p><strong>Profit margin</strong> = profit ÷ revenue. Nile Foods keeps 150 of every 1,000 it sells: a 15% margin. Watch its direction: revenue rising while the margin falls means costs are growing faster than sales, so each new sale earns less.</p>',
-          '<p><strong>هامش الربح</strong> = الربح ÷ الإيرادات. تحتفظ نايل فودز بـ150 من كل 1,000 تبيعها: هامش 15%. راقب اتجاهه: ارتفاع الإيرادات مع تراجع الهامش يعني أن التكاليف تنمو أسرع من المبيعات، فتربح كل عملية بيع جديدة أقل.</p>',
+          '<p><strong>هامش الربح</strong> (<span lang="en">Profit Margin</span>) = الربح ÷ الإيرادات. تحتفظ نايل فودز بـ150 من كل 1,000 تبيعها: هامش 15%. راقب اتجاهه: ارتفاع الإيرادات مع تراجع الهامش يعني أن التكاليف تنمو أسرع من المبيعات، فتربح كل عملية بيع جديدة أقل.</p>',
         )),
         box('example', L('In real life', 'من الواقع'), L(
           'Uber shows the gap. Its revenue almost tripled between 2019, when its shares were first listed, and 2023. Yet it made an operating loss every year until 2023, when it earned its first full-year operating profit, about $1.1 billion. Growth reached profit only once costs grew more slowly than sales.',
@@ -212,7 +212,7 @@ export const valuation: Module = {
         ]),
         html(L(
           '<p><strong>Earnings per share (EPS)</strong> is profit divided by the number of shares: Nile Foods earns 150 million over 75 million shares, an EPS of 2. The <strong>price-to-earnings ratio (P/E)</strong> compares the price with it: Nile Foods 10, Desert Tech 30.</p>',
-          '<p><strong>ربحية السهم (EPS)</strong> هي الربح مقسومًا على عدد الأسهم: تربح نايل فودز 150 مليونًا على 75 مليون سهم، أي ربحية 2. و<strong>نسبة السعر إلى الربح (P/E)</strong> تقارن السعر بها: نايل فودز 10، وديزرت تك 30.</p>',
+          '<p><strong>ربحية السهم (EPS)</strong> هي الربح مقسومًا على عدد الأسهم (<span lang="en">Stocks</span>): تربح نايل فودز 150 مليونًا على 75 مليون سهم، أي ربحية 2. و<strong>نسبة السعر إلى الربح (P/E)</strong> تقارن السعر بها: نايل فودز 10، وديزرت تك 30.</p>',
         )),
         formula('P/E = price ÷ EPS', L('Price-to-earnings = share price ÷ earnings per share', 'السعر إلى الربح = سعر السهم ÷ ربحية السهم')),
         diagram({
@@ -299,7 +299,7 @@ export const valuation: Module = {
         ]),
         html(L(
           '<h3>The balance sheet and debt</h3><p>Noor opens Desert Tech’s <strong>balance sheet</strong>, a snapshot of one day: everything the company <strong>owns</strong> on one side, everything it <strong>owes</strong> on the other. Karim only ever looked at the share price. Can you tell which is which?</p>',
-          '<h3>الميزانية العمومية والديون</h3><p>تفتح نور <strong>الميزانية العمومية</strong> لديزرت تك، وهي لقطة ليوم واحد: كل ما <strong>تملكه</strong> الشركة في جانب، وكل ما <strong>عليها</strong> في الجانب الآخر. أما كريم فلم ينظر قط إلا إلى سعر السهم. هل تستطيع التمييز بينهما؟</p>',
+          '<h3>الميزانية العمومية والديون</h3><p>تفتح نور <strong>الميزانية العمومية</strong> (<span lang="en">Balance Sheet</span>) لديزرت تك، وهي لقطة ليوم واحد: كل ما <strong>تملكه</strong> الشركة في جانب، وكل ما <strong>عليها</strong> في الجانب الآخر. أما كريم فلم ينظر قط إلا إلى سعر السهم. هل تستطيع التمييز بينهما؟</p>',
         )),
         sort(
           L('Does the company own it, or owe it?', 'هل تملكه الشركة أم هو دين عليها؟'),
@@ -370,7 +370,7 @@ export const valuation: Module = {
         )),
         html(L(
           '<p>Picking winners is hard. You compete with professionals who study the same numbers full time, and news reaches prices in seconds. Over the 15 years to 2024, about nine in ten actively managed large US stock funds trailed the S&P 500. An <strong>index fund</strong> owns every company for a low fee, so you hold the winners without finding them.</p>',
-          '<p>انتقاء الرابحين صعب. فأنت تنافس محترفين يدرسون الأرقام نفسها طوال الوقت، والأخبار تصل إلى الأسعار في ثوانٍ. وفي السنوات الخمس عشرة حتى 2024 تخلّف نحو تسعة من كل عشرة من صناديق أسهم الشركات الأمريكية الكبرى المُدارة إدارةً نشطة عن مؤشر S&P 500. أما <strong>صندوق المؤشر</strong> فيملك كل الشركات برسوم منخفضة، فتملك الرابحين دون البحث عنهم.</p>',
+          '<p>انتقاء الرابحين صعب. فأنت تنافس محترفين يدرسون الأرقام نفسها طوال الوقت، والأخبار تصل إلى الأسعار في ثوانٍ. وفي السنوات الخمس عشرة حتى 2024 تخلّف نحو تسعة من كل عشرة من صناديق أسهم الشركات الأمريكية الكبرى المُدارة إدارةً نشطة عن مؤشر S&P 500. أما <strong>صندوق المؤشر</strong> (<span lang="en">Index Fund</span>) فيملك كل الشركات برسوم منخفضة، فتملك الرابحين دون البحث عنهم.</p>',
         )),
         keyIdea(L(
           '<p>A great company is not always a great investment: it depends on the <strong>price</strong>. An index fund owns the whole market, so you do not have to pick winners.</p>',
@@ -402,7 +402,7 @@ export const valuation: Module = {
       blocks: [
         html(L(
           '<p>Some investments pay you for holding them: <strong>dividends</strong> from stock funds, <strong>rent</strong> from the Property Fund (REIT), <strong>interest</strong> from Government Bonds. With <strong>play money</strong> and simulated prices (practice, not advice), buy one of them. Payouts arrive every quarter: watch <strong>paid out this season</strong> grow, and keep <strong>Reinvest dividends</strong> on to buy more without a fee.</p>',
-          '<p>بعض الاستثمارات تدفع لك مقابل امتلاكها: <strong>أرباح موزّعة</strong> من صناديق الأسهم، و<strong>إيجارات</strong> من صندوق العقارات (REIT)، و<strong>فوائد</strong> من السندات الحكومية. بـ<strong>مال افتراضي</strong> وأسعار محاكاة (للتدريب، لا نصيحة)، اشترِ واحدًا منها. تصل التوزيعات كل ثلاثة أشهر: شاهد سطر <strong>دُفع لك هذا الموسم</strong> يكبر، وأبقِ <strong>إعادة استثمار الأرباح الموزّعة</strong> مفعّلة لتشتري المزيد بلا رسوم.</p>',
+          '<p>بعض الاستثمارات تدفع لك مقابل امتلاكها: <strong>أرباح موزّعة</strong> من صناديق الأسهم (<span lang="en">Stocks</span>)، و<strong>إيجارات</strong> من صندوق العقارات (REIT)، و<strong>فوائد</strong> من السندات (<span lang="en">Bonds</span>) الحكومية. بـ<strong>مال افتراضي</strong> وأسعار محاكاة (للتدريب، لا نصيحة)، اشترِ واحدًا منها. تصل التوزيعات كل ثلاثة أشهر: شاهد سطر <strong>دُفع لك هذا الموسم</strong> يكبر، وأبقِ <strong>إعادة استثمار الأرباح الموزّعة</strong> (<span lang="en">Dividends</span>) مفعّلة لتشتري المزيد بلا رسوم.</p>',
         )),
         practice('income'),
         keyIdea(L(

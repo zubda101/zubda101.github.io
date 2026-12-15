@@ -97,7 +97,7 @@ export const companyValue: Module = {
         ),
         html(L(
           '<p>This is the <strong>market multiples</strong> approach, also called comparables: find similar listed companies, see what the market pays for each 1 of their profit, sales or cash flow, and apply that to your company. It is quick, and it rests on real prices. Analysts check several multiples, because each one suits a different kind of company.</p>',
-          '<p>هذا هو أسلوب <strong>مضاعفات السوق</strong>، ويُسمّى أيضًا المقارنات: ابحث عن شركات مدرجة مماثلة، وانظر كم يدفع السوق مقابل كل 1 من أرباحها أو مبيعاتها أو تدفقها النقدي، ثم طبّق ذلك على شركتك. إنه سريع ويستند إلى أسعار حقيقية. ويفحص المحللون عدة مضاعفات، لأن كلًّا منها يناسب نوعًا مختلفًا من الشركات.</p>',
+          '<p>هذا هو أسلوب <strong>مضاعفات السوق</strong> (<span lang="en">Market Multiples</span>)، ويُسمّى أيضًا المقارنات: ابحث عن شركات مدرجة مماثلة، وانظر كم يدفع السوق مقابل كل 1 من أرباحها أو مبيعاتها أو تدفقها النقدي، ثم طبّق ذلك على شركتك. إنه سريع ويستند إلى أسعار حقيقية. ويفحص المحللون عدة مضاعفات، لأن كلًّا منها يناسب نوعًا مختلفًا من الشركات.</p>',
         )),
         table(
           [L('Multiple', 'المضاعف'), L('Compares the price with', 'يقارن السعر بـ'), L('Handy for', 'مفيد لـ')],
@@ -151,7 +151,7 @@ export const companyValue: Module = {
         ),
         html(L(
           '<p>This is the income approach, or <strong>discounted cash flow (DCF)</strong>: a business is worth the present value of the cash it will hand its owners and lenders. That cash is <strong>free cash flow</strong>, not profit: profit counts sales not yet paid for, and spreads the cost of equipment over many years.</p>',
-          '<p>هذا هو أسلوب الدخل، أو <strong>التدفقات النقدية المخصومة (DCF)</strong>: تساوي الشركة القيمة الحالية للنقد الذي ستسلّمه لمالكيها ومقرضيها. وهذا النقد هو <strong>التدفق النقدي الحر</strong>، لا الربح: فالربح يحسب مبيعات لم تُحصَّل بعد، ويوزّع تكلفة المعدات على سنوات كثيرة.</p>',
+          '<p>هذا هو أسلوب الدخل، أو <strong>التدفقات النقدية المخصومة (DCF)</strong>: تساوي الشركة القيمة الحالية للنقد الذي ستسلّمه لمالكيها ومقرضيها. وهذا النقد هو <strong>التدفق النقدي الحر</strong> (<span lang="en">Free Cash Flow</span>)، لا الربح: فالربح يحسب مبيعات لم تُحصَّل بعد، ويوزّع تكلفة المعدات على سنوات كثيرة.</p>',
         )),
         formula('Free cash flow = cash from operations − capital spending', L(
           'Capital spending is money put into equipment, buildings and vehicles that last for years.',
@@ -159,7 +159,7 @@ export const companyValue: Module = {
         )),
         html(L(
           '<p>The discount rate is the return investors require for the risk. For the shares, the CAPM gives it: a safe 3% plus a beta of 1.2 times a 5% premium is 9%. With debt, blend the costs of shares and borrowing: the <strong>weighted average cost of capital</strong>. Then forecast free cash flow for five to ten years, add a <strong>terminal value</strong> for all the years after, and discount everything to today.</p>',
-          '<p>معدل الخصم هو العائد الذي يطلبه المستثمرون مقابل المخاطرة. للأسهم يعطيه نموذج CAPM: ‏3% آمنة زائد بيتا 1.2 مضروبة في علاوة 5% يساوي 9%. ومع وجود ديون، امزج تكلفة الأسهم وتكلفة الاقتراض: <strong>المتوسط المرجح لتكلفة رأس المال</strong>. ثم توقّع التدفق النقدي الحر لخمس إلى عشر سنوات، وأضف <strong>قيمة نهائية</strong> لكل السنوات بعدها، واخصم كل ذلك إلى اليوم.</p>',
+          '<p>معدل الخصم (<span lang="en">Discount Rate</span>) هو العائد الذي يطلبه المستثمرون مقابل المخاطرة. للأسهم (<span lang="en">Stocks</span>) يعطيه نموذج CAPM: ‏3% آمنة زائد بيتا 1.2 مضروبة في علاوة 5% يساوي 9%. ومع وجود ديون، امزج تكلفة الأسهم وتكلفة الاقتراض: <strong>المتوسط المرجح لتكلفة رأس المال</strong>. ثم توقّع التدفق النقدي الحر لخمس إلى عشر سنوات، وأضف <strong>قيمة نهائية</strong> (<span lang="en">Terminal Value</span>) لكل السنوات بعدها، واخصم كل ذلك إلى اليوم.</p>',
         )),
         box('example', L('In real life', 'من الواقع'), L(
           'In June 2014 Uber raised money at a $17 billion valuation. Finance professor Aswath Damodaran ran a DCF assuming it would win 10% of a $100 billion taxi market, and got about $5.9 billion. An early investor argued the market would be far bigger; with that story, the same method gave about $53 billion. Same maths, different forecasts.',
@@ -211,7 +211,7 @@ export const companyValue: Module = {
         ]),
         html(L(
           '<h3>One hopeful number, twice the price</h3><p>Karim redoes Noor’s sums. “Sahara Snacks grew 20% last year,” he says. “Why assume only 3% a year forever? Put in 6%.” Noor changes that one number and leaves everything else alone: the same 8 million of free cash flow next year, the same 9% discount rate.</p>',
-          '<h3>رقم متفائل واحد، وسعر مضاعف</h3><p>يعيد كريم حسابات نور. يقول: «نمت سهارا سناكس 20% العام الماضي. لماذا نفترض 3% فقط سنويًا إلى الأبد؟ ضعي 6%». تغيّر نور هذا الرقم وحده وتترك كل شيء آخر: التدفق النقدي الحر نفسه البالغ 8 ملايين العام المقبل، ومعدل الخصم نفسه البالغ 9%.</p>',
+          '<h3>رقم متفائل واحد، وسعر مضاعف</h3><p>يعيد كريم حسابات نور. يقول: «نمت سهارا سناكس 20% العام الماضي. لماذا نفترض 3% فقط سنويًا إلى الأبد؟ ضعي 6%». تغيّر نور هذا الرقم وحده وتترك كل شيء آخر: التدفق النقدي الحر (<span lang="en">Free Cash Flow</span>) نفسه البالغ 8 ملايين العام المقبل، ومعدل الخصم (<span lang="en">Discount Rate</span>) نفسه البالغ 9%.</p>',
         )),
         predict(
           L('Long-run growth goes from 3% to 6%. What happens to the value of 133 million?', 'يرتفع النمو طويل الأجل من 3% إلى 6%. ماذا يحدث لقيمة الـ133 مليونًا؟'),
@@ -224,7 +224,7 @@ export const companyValue: Module = {
         ),
         html(L(
           '<p>The terminal value rests on the gap between the discount rate and growth, r − g, so small changes in either swing the answer. In Noor’s model, growth of 2% gives 114 million and 4% gives 160 million. A careful valuer shows a range of values under different assumptions, not one precise number.</p>',
-          '<p>تعتمد القيمة النهائية على الفجوة بين معدل الخصم والنمو، r − g، فأي تغيير صغير في أحدهما يهزّ الإجابة. في نموذج نور، يعطي نمو 2% قيمة 114 مليونًا، ونمو 4% قيمة 160 مليونًا. والمقيّم الحذر يعرض نطاقًا من القيم بافتراضات مختلفة، لا رقمًا دقيقًا واحدًا.</p>',
+          '<p>تعتمد القيمة النهائية (<span lang="en">Terminal Value</span>) على الفجوة بين معدل الخصم والنمو، r − g، فأي تغيير صغير في أحدهما يهزّ الإجابة. في نموذج نور، يعطي نمو 2% قيمة 114 مليونًا، ونمو 4% قيمة 160 مليونًا. والمقيّم الحذر يعرض نطاقًا من القيم بافتراضات مختلفة، لا رقمًا دقيقًا واحدًا.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -261,7 +261,7 @@ export const companyValue: Module = {
         exercise('invcv-q009'),
         html(L(
           '<h3>What a promise costs today</h3><p>Noor’s employer runs a <strong>defined-benefit pension</strong>. It has promised a retiring engineer <strong>20,000 a year for 20 years</strong>. Its trustees must decide how much money the fund needs today to keep that promise. The answer, Noor learns, depends on one number: the interest rate used to discount it.</p>',
-          '<h3>كم يكلّف الوعد اليوم</h3><p>يدير صاحب عمل نور <strong>خطة تقاعد بمنافع محددة</strong>. وقد وعد مهندسًا يتقاعد بـ<strong>20,000 سنويًا لمدة 20 سنة</strong>. وعلى أمناء الصندوق أن يقرروا كم من المال يحتاجه الصندوق اليوم للوفاء بهذا الوعد. والإجابة، كما تتعلم نور، تعتمد على رقم واحد: سعر الفائدة المستخدم لخصمه.</p>',
+          '<h3>كم يكلّف الوعد اليوم</h3><p>يدير صاحب عمل نور <strong>خطة تقاعد بمنافع محددة</strong> (<span lang="en">Defined-benefit Pension</span>). وقد وعد مهندسًا يتقاعد بـ<strong>20,000 سنويًا لمدة 20 سنة</strong>. وعلى أمناء الصندوق أن يقرروا كم من المال يحتاجه الصندوق اليوم للوفاء بهذا الوعد. والإجابة، كما تتعلم نور، تعتمد على رقم واحد: سعر الفائدة المستخدم لخصمه.</p>',
         )),
         predict(
           L('At a 5% rate the promise is worth about 249,000 today. If rates fall to 3%, what is it worth?', 'بسعر 5% يساوي الوعد نحو 249,000 اليوم. إن انخفضت الأسعار إلى 3%، فكم يساوي؟'),
@@ -274,7 +274,7 @@ export const companyValue: Module = {
         ),
         html(L(
           '<p>A pension promise is a stream of fixed payments, valued like the annuities of unit 7. When rates fall, its present value rises. Trustees watch the <strong>funding ratio</strong>: the fund’s assets divided by the value of its promises. Below 100%, the employer may have to pay in more.</p>',
-          '<p>وعد التقاعد سلسلة من الدفعات الثابتة، تُقيَّم كالدفعات المنتظمة في الوحدة 7. وحين تنخفض الأسعار ترتفع قيمتها الحالية. ويراقب الأمناء <strong>نسبة التمويل</strong>: أصول الصندوق مقسومة على قيمة وعوده. وتحت 100% قد يضطر صاحب العمل إلى دفع المزيد.</p>',
+          '<p>وعد التقاعد سلسلة من الدفعات الثابتة، تُقيَّم كالدفعات المنتظمة في الوحدة 7. وحين تنخفض الأسعار ترتفع قيمتها الحالية. ويراقب الأمناء <strong>نسبة التمويل</strong> (<span lang="en">Funding Ratio</span>): أصول الصندوق مقسومة على قيمة وعوده. وتحت 100% قد يضطر صاحب العمل إلى دفع المزيد.</p>',
         )),
         formula('Funding ratio = assets ÷ value of the promises', L(
           'A fund holding 250,000 against promises worth 298,000 is about 84% funded.',
@@ -292,7 +292,7 @@ export const companyValue: Module = {
         }),
         html(L(
           '<p>Here is the trap: if the fund holds mostly shares, a market fall and a fall in rates can strike together, shrinking the assets just as the promises grow. <strong>Liability-driven investing</strong> holds long-term bonds instead, whose prices rise when rates fall, in step with the promises. The risk that matters is the gap between assets and promises, not the swings of the assets alone.</p>',
-          '<p>وهنا الفخ: إن كان الصندوق يملك أسهمًا في الغالب، فقد يضرب هبوط السوق وهبوط الأسعار معًا، فتنكمش الأصول في الوقت الذي تكبر فيه الوعود. أما <strong>الاستثمار الموجّه بالالتزامات</strong> فيملك بدلًا منها سندات طويلة الأجل ترتفع أسعارها حين تنخفض الفائدة، بالتوازي مع الوعود. فالمخاطرة المهمة هي الفجوة بين الأصول والوعود، لا تأرجحات الأصول وحدها.</p>',
+          '<p>وهنا الفخ: إن كان الصندوق يملك أسهمًا في الغالب، فقد يضرب هبوط السوق وهبوط الأسعار معًا، فتنكمش الأصول في الوقت الذي تكبر فيه الوعود. أما <strong>الاستثمار الموجّه بالالتزامات</strong> (<span lang="en">Liability-driven Investing</span>) فيملك بدلًا منها سندات طويلة الأجل ترتفع أسعارها حين تنخفض الفائدة، بالتوازي مع الوعود. فالمخاطرة المهمة هي الفجوة بين الأصول والوعود، لا تأرجحات الأصول وحدها.</p>',
         )),
         box('example', L('In real life', 'من الواقع'), L(
           'In late September 2022, after a UK budget that markets disliked, 30-year government bond yields jumped about 1.3 points in three days. Many pension funds had borrowed to boost their bond-matching strategies and had to find cash fast, so they sold bonds, pushing yields higher still. The Bank of England stepped in, buying £19.3 billion of bonds.',

@@ -83,7 +83,7 @@ export const diversification: Module = {
         ]),
         html(L(
           '<h3>Don’t put all your eggs in one basket</h3><p>Bad news: the bakery chain Karim owns shares in is caught selling stale bread, and its shares drop 40% in a week. Karim’s index fund barely moves. Some risks belong to <strong>one company</strong>; others hit <strong>the whole market</strong> at once. Can you tell them apart?</p>',
-          '<h3>لا تضع كل البيض في سلة واحدة</h3><p>خبر سيئ: سلسلة المخابز التي يملك كريم أسهمًا فيها ضُبطت تبيع خبزًا قديمًا، فهبطت أسهمها 40% في أسبوع. أما صندوق المؤشر لدى كريم فبالكاد تحرك. بعض المخاطر تخص <strong>شركة واحدة</strong>، وبعضها يصيب <strong>السوق كله</strong> معًا. هل تستطيع التمييز بينها؟</p>',
+          '<h3>لا تضع كل البيض في سلة واحدة</h3><p>خبر سيئ: سلسلة المخابز التي يملك كريم أسهمًا فيها ضُبطت تبيع خبزًا قديمًا، فهبطت أسهمها 40% في أسبوع. أما صندوق المؤشر (<span lang="en">Index Fund</span>) لدى كريم فبالكاد تحرك. بعض المخاطر تخص <strong>شركة واحدة</strong>، وبعضها يصيب <strong>السوق كله</strong> معًا. هل تستطيع التمييز بينها؟</p>',
         )),
         sort(
           L('One company, or the whole market?', 'شركة واحدة أم السوق كله؟'),
@@ -101,7 +101,7 @@ export const diversification: Module = {
         ),
         html(L(
           '<p>That is <strong>diversification</strong>. Put the same money into one company, or spread it over twenty. If one company fails, the first loses <strong>everything</strong>; the second loses about <strong>a twentieth</strong>. But no amount of spreading removes <strong>market risk</strong>.</p>',
-          '<p>هذا هو <strong>التنويع</strong>. ضع المال نفسه في شركة واحدة، أو وزّعه على عشرين. إذا فشلت شركة، يخسر الأول <strong>كل شيء</strong>؛ ويخسر الثاني نحو <strong>جزء من عشرين</strong>. لكن لا يزيل أي قدر من التوزيع <strong>مخاطر السوق</strong>.</p>',
+          '<p>هذا هو <strong>التنويع</strong> (<span lang="en">Diversification</span>). ضع المال نفسه في شركة واحدة، أو وزّعه على عشرين. إذا فشلت شركة، يخسر الأول <strong>كل شيء</strong>؛ ويخسر الثاني نحو <strong>جزء من عشرين</strong>. لكن لا يزيل أي قدر من التوزيع <strong>مخاطر السوق</strong> (<span lang="en">Market Risk</span>).</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -119,7 +119,7 @@ export const diversification: Module = {
         )),
         box('example', L('In real life', 'من الواقع'), L(
           'Spreading across <strong>countries</strong> matters too. Japan’s main share index, the Nikkei 225, peaked at the end of 1989 and did not close above that level again until February 2024, 34 years later. Someone who owned only Japanese shares watched the index stay below its peak for a generation, while other markets took very different paths.',
-          'والتنويع بين <strong>الدول</strong> مهم أيضًا. فقد بلغ مؤشر الأسهم الياباني الرئيسي، نيكاي 225، ذروته في نهاية 1989، ولم يُغلق فوق ذلك المستوى مجددًا حتى فبراير 2024، أي بعد 34 عامًا. ومن اقتصر على الأسهم اليابانية رأى المؤشر دون قمته جيلًا كاملًا، بينما سلكت أسواق أخرى طرقًا مختلفة جدًا.',
+          'والتنويع بين <strong>الدول</strong> مهم أيضًا. فقد بلغ مؤشر الأسهم (<span lang="en">Stocks</span>) الياباني الرئيسي، نيكاي 225، ذروته في نهاية 1989، ولم يُغلق فوق ذلك المستوى مجددًا حتى فبراير 2024، أي بعد 34 عامًا. ومن اقتصر على الأسهم اليابانية رأى المؤشر دون قمته جيلًا كاملًا، بينما سلكت أسواق أخرى طرقًا مختلفة جدًا.',
         )),
         keyIdea(L(
           '<p>Diversification shrinks the damage from <strong>one bad company</strong>, but not from a fall of the whole market.</p>',
@@ -129,7 +129,7 @@ export const diversification: Module = {
         exercise('invd-q008'),
         html(L(
           '<h3>Asset allocation: the biggest decision</h3><p>Noor is putting money aside for retirement, 30 years away. She knows herself: when Karim’s bakery shares fell 40%, she lost sleep just watching. She has to split her money between <strong>stocks</strong> and <strong>bonds</strong>, and the split will decide most of her ups and downs.</p>',
-          '<h3>توزيع الأصول: القرار الأكبر</h3><p>تدّخر نور لتقاعدها بعد 30 سنة. وهي تعرف نفسها: عندما هبطت أسهم مخابز كريم 40%، فقدت نومها لمجرد المشاهدة. عليها أن تقسم مالها بين <strong>الأسهم</strong> و<strong>السندات</strong>، وهذا التقسيم سيحدد معظم صعودها وهبوطها.</p>',
+          '<h3>توزيع الأصول: القرار الأكبر</h3><p>تدّخر نور لتقاعدها بعد 30 سنة. وهي تعرف نفسها: عندما هبطت أسهم مخابز كريم 40%، فقدت نومها لمجرد المشاهدة. عليها أن تقسم مالها بين <strong>الأسهم</strong> و<strong>السندات</strong> (<span lang="en">Bonds</span>)، وهذا التقسيم سيحدد معظم صعودها وهبوطها.</p>',
         )),
         choice(L('Which mix would you pick for Noor’s retirement money?', 'أي مزيج كنت ستختاره لمال تقاعد نور؟'), [
           [
@@ -147,7 +147,7 @@ export const diversification: Module = {
         ]),
         html(L(
           '<p>Your split between stocks, bonds and cash is your <strong>asset allocation</strong>. It drives most of a portfolio’s swings, so it depends on three things: how long until you need the money, what it is for, and how big a fall you can live with without selling.</p>',
-          '<p>تقسيمك بين الأسهم والسندات والنقد هو <strong>توزيع أصولك</strong>. إنه يحدد معظم تقلبات المحفظة، لذا يعتمد على ثلاثة أمور: المدة حتى تحتاج المال، والغرض منه، وحجم الهبوط الذي تتحمله دون أن تبيع.</p>',
+          '<p>تقسيمك بين الأسهم والسندات والنقد هو <strong>توزيع أصولك</strong> (<span lang="en">Asset Allocation</span>). إنه يحدد معظم تقلبات المحفظة، لذا يعتمد على ثلاثة أمور: المدة حتى تحتاج المال، والغرض منه، وحجم الهبوط الذي تتحمله دون أن تبيع.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -166,7 +166,7 @@ export const diversification: Module = {
         )),
         keyIdea(L(
           '<p>Your mix of stocks, bonds and cash sets <strong>most of your risk</strong>, so choose it for your horizon, not for last year’s winner.</p>',
-          '<p>مزيجك من الأسهم والسندات والنقد يحدد <strong>معظم مخاطرتك</strong>، فاختره وفق أفقك الزمني لا وفق رابح العام الماضي.</p>',
+          '<p>مزيجك من الأسهم والسندات والنقد يحدد <strong>معظم مخاطرتك</strong>، فاختره وفق أفقك الزمني (<span lang="en">Time Horizon</span>) لا وفق رابح العام الماضي.</p>',
         )),
         exercise('invd-q002'),
         exercise('invd-q009'),
@@ -195,7 +195,7 @@ export const diversification: Module = {
         ]),
         html(L(
           '<h3>Small fees, big difference</h3><p>Karim finally reads the small print. His fund charges <strong>1% a year</strong>; a similar index fund charges 0.1%. “It’s less than one percent,” he shrugs. Say he leaves 10,000 for 30 years at 6% a year before fees. Guess what that small gap costs him.</p>',
-          '<h3>رسوم صغيرة وفرق كبير</h3><p>قرأ كريم أخيرًا التفاصيل الصغيرة. صندوقه يفرض <strong>1% سنويًا</strong>؛ وصندوق مؤشر مشابه يفرض 0.1%. يهز كتفيه: «أقل من واحد بالمئة». لنفترض أنه ترك 10,000 مدة 30 سنة بعائد 6% سنويًا قبل الرسوم. خمّن كم يكلّفه هذا الفرق الصغير.</p>',
+          '<h3>رسوم صغيرة وفرق كبير</h3><p>قرأ كريم أخيرًا التفاصيل الصغيرة. صندوقه يفرض <strong>1% سنويًا</strong>؛ وصندوق مؤشر (<span lang="en">Index Fund</span>) مشابه يفرض 0.1%. يهز كتفيه: «أقل من واحد بالمئة». لنفترض أنه ترك 10,000 مدة 30 سنة بعائد 6% سنويًا قبل الرسوم. خمّن كم يكلّفه هذا الفرق الصغير.</p>',
         )),
         predict(
           L('After 30 years, how much more is in the 0.1% fund?', 'بعد 30 سنة، كم يزيد ما في الصندوق ذي الـ0.1%؟'),
@@ -249,7 +249,7 @@ export const diversification: Module = {
         ),
         html(L(
           '<p>That is <strong>dollar-cost averaging</strong>: the same amount on a schedule. It buys more when prices are low and less when they are high, with no need to guess the “right moment”, which even professionals rarely manage.</p>',
-          '<p>هذا هو <strong>متوسط التكلفة</strong>: المبلغ نفسه وفق جدول ثابت. يشتري أكثر عندما تنخفض الأسعار وأقل عندما ترتفع، دون الحاجة إلى تخمين «اللحظة المناسبة»، وهو أمر نادرًا ما ينجح فيه حتى المحترفون.</p>',
+          '<p>هذا هو <strong>متوسط التكلفة</strong> (<span lang="en">Dollar-cost Averaging</span>): المبلغ نفسه وفق جدول ثابت. يشتري أكثر عندما تنخفض الأسعار وأقل عندما ترتفع، دون الحاجة إلى تخمين «اللحظة المناسبة»، وهو أمر نادرًا ما ينجح فيه حتى المحترفون.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -260,7 +260,7 @@ export const diversification: Module = {
         }),
         html(L(
           '<p>The second habit is <strong>rebalancing</strong>. Winners grow into a bigger share: with a 60/40 target, a year where stocks gain 30% and bonds 2% leaves you near 66/34. Once a year, or when a weight drifts more than about 5 points, trim the winner and top up the rest.</p>',
-          '<p>العادة الثانية هي <strong>إعادة التوازن</strong>. الرابحون يكبر وزنهم: مع هدف 60/40، عام ترتفع فيه الأسهم 30% والسندات 2% يتركك قرب 66/34. مرة في السنة، أو عندما ينحرف وزن بأكثر من 5 نقاط تقريبًا، قلّص الرابح وأكمل الباقي.</p>',
+          '<p>العادة الثانية هي <strong>إعادة التوازن</strong> (<span lang="en">Rebalancing</span>). الرابحون يكبر وزنهم: مع هدف 60/40، عام ترتفع فيه الأسهم (<span lang="en">Stocks</span>) 30% والسندات (<span lang="en">Bonds</span>) 2% يتركك قرب 66/34. مرة في السنة، أو عندما ينحرف وزن بأكثر من 5 نقاط تقريبًا، قلّص الرابح وأكمل الباقي.</p>',
         )),
         keyIdea(L(
           '<p>Invest a <strong>fixed amount regularly</strong> and rebalance now and then: no need to guess the right moment.</p>',
@@ -343,7 +343,7 @@ export const diversification: Module = {
       blocks: [
         html(L(
           '<p>Try rebalancing with <strong>play money</strong> and simulated prices (practice, not advice). Make a first buy if you have not yet. Under <strong>Where your money is</strong>, tap <strong>Rebalance</strong> and pick an example mix: Cautious, Balanced or Growth, each split between the World Stocks ETF, Government Bonds and Safe Savings. Check the trades and fees, then tap <strong>Rebalance now</strong>.</p>',
-          '<p>جرّب إعادة التوازن بـ<strong>مال افتراضي</strong> وأسعار محاكاة (للتدريب، لا نصيحة). اشترِ أولًا إن لم تفعل بعد. تحت <strong>أين أموالك</strong>، اضغط <strong>إعادة التوازن</strong> واختر مزيجًا مثالًا: حذِر أو متوازن أو نمو، وكلٌّ منها موزّع بين صندوق الأسهم العالمية والسندات الحكومية والادخار الآمن. راجع الصفقات والرسوم، ثم اضغط <strong>أعد التوازن الآن</strong>.</p>',
+          '<p>جرّب إعادة التوازن (<span lang="en">Rebalancing</span>) بـ<strong>مال افتراضي</strong> وأسعار محاكاة (للتدريب، لا نصيحة). اشترِ أولًا إن لم تفعل بعد. تحت <strong>أين أموالك</strong>، اضغط <strong>إعادة التوازن</strong> واختر مزيجًا مثالًا: حذِر أو متوازن أو نمو، وكلٌّ منها موزّع بين صندوق الأسهم (<span lang="en">Stocks</span>) العالمية والسندات (<span lang="en">Bonds</span>) الحكومية والادخار الآمن. راجع الصفقات والرسوم، ثم اضغط <strong>أعد التوازن الآن</strong>.</p>',
         )),
         practice('rebalance'),
         keyIdea(L(

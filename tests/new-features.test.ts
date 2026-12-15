@@ -127,7 +127,8 @@ describe('synced preferences', async () => {
   const { parsePrefs } = await import('../src/domain/sync')
   it('reads sound and language from an account row, tolerating garbage', () => {
     expect(parsePrefs({ sound: false, lang: 'ar' })).toEqual({ sound: false, lang: 'ar' })
-    expect(parsePrefs({})).toEqual({ sound: true, lang: 'en' })
+    expect(parsePrefs({})).toEqual({ sound: true, lang: 'ar' })
+    expect(parsePrefs({ lang: 'en' })).toEqual({ sound: true, lang: 'en' })
     expect(parsePrefs(null)).toBeNull()
     expect(parsePrefs('x')).toBeNull()
   })

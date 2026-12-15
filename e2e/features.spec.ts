@@ -5,7 +5,10 @@ import { answerActivity, readOn } from './activity'
 const onboarded = (page: Page, extra: Record<string, string> = {}) =>
   page.addInitScript((items) => {
     localStorage.setItem('profile:v1', JSON.stringify({ onboarded: true }))
-    for (const [k, v] of Object.entries(items)) if (!localStorage.getItem(k)) localStorage.setItem(k, v)
+    // The config presets 'lang' to 'en', so a 'lang' given here is set once per tab, not only when missing.
+    for (const [k, v] of Object.entries(items))
+      if (k === 'lang' ? !sessionStorage.getItem('e2e-lang') : !localStorage.getItem(k)) localStorage.setItem(k, v)
+    if ('lang' in items) sessionStorage.setItem('e2e-lang', '1')
   }, extra)
 
 const basicsDone = ['why', 'risk-return', 'practice-first-buy'].map((l) => `investing/basics/${l}`)
@@ -209,6 +212,7 @@ for (const lang of ['en', 'ar']) {
     await page.setViewportSize({ width: 320, height: 640 })
     await onboarded(page, { lang })
     await page.goto('course/investing')
+    await expect(page.locator('html')).toHaveAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr')
     const name = page.getByRole('heading', { level: 1 }).getByRole('button')
     await name.click()
     const list = page.getByRole('listbox')

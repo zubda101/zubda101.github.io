@@ -84,7 +84,7 @@ export const capm: Module = {
         ]),
         html(L(
           '<h3>If everyone did the maths</h3><p>Karim has a thought experiment. “Suppose every investor used Noor’s method: the same forecasts, the same safe rate, each choosing the risky mix with the best Sharpe ratio. They would all pick the <strong>same risky portfolio</strong>.” Noor nods. “Then which portfolio would it have to be?”</p>',
-          '<h3>لو أجرى الجميع الحساب</h3><p>لدى كريم تجربة ذهنية. «لنفترض أن كل مستثمر استخدم طريقة نور: التوقعات نفسها والمعدل الآمن نفسه، وكل منهم يختار المزيج الخطر ذا أفضل نسبة شارب. سيختارون جميعًا <strong>المحفظة الخطرة نفسها</strong>». تومئ نور: «فأي محفظة يجب أن تكون؟»</p>',
+          '<h3>لو أجرى الجميع الحساب</h3><p>لدى كريم تجربة ذهنية. «لنفترض أن كل مستثمر استخدم طريقة نور: التوقعات نفسها والمعدل الآمن نفسه، وكل منهم يختار المزيج الخطر ذا أفضل نسبة شارب (<span lang="en">Sharpe Ratio</span>). سيختارون جميعًا <strong>المحفظة الخطرة نفسها</strong>». تومئ نور: «فأي محفظة يجب أن تكون؟»</p>',
         )),
         predict(
           L('If every investor held the same risky portfolio, what would it have to be?', 'لو امتلك كل المستثمرين المحفظة الخطرة نفسها، فماذا يجب أن تكون؟'),
@@ -97,7 +97,7 @@ export const capm: Module = {
         ),
         html(L(
           '<p>This is the reasoning behind the <strong>capital asset pricing model (CAPM)</strong>. It starts from bold assumptions: investors care only about expected return and volatility, they all see the same numbers, and they can borrow and lend at one safe rate. Then the optimal risky portfolio is the <strong>market portfolio</strong>, and each investor simply chooses how much safety to mix with it.</p>',
-          '<p>هذا هو منطق <strong>نموذج تسعير الأصول الرأسمالية (CAPM)</strong>. يبدأ من افتراضات جريئة: المستثمرون لا يهتمون إلا بالعائد المتوقع والتقلب، ويرون جميعًا الأرقام نفسها، ويستطيعون الاقتراض والإقراض بمعدل آمن واحد. عندها تكون المحفظة الخطرة المثلى هي <strong>محفظة السوق</strong>، ويختار كل مستثمر ببساطة مقدار الأمان الذي يمزجه بها.</p>',
+          '<p>هذا هو منطق <strong>نموذج تسعير الأصول الرأسمالية (CAPM)</strong>. يبدأ من افتراضات جريئة: المستثمرون لا يهتمون إلا بالعائد المتوقع (<span lang="en">Expected Return</span>) والتقلب (<span lang="en">Volatility</span>)، ويرون جميعًا الأرقام نفسها، ويستطيعون الاقتراض والإقراض بمعدل آمن واحد. عندها تكون المحفظة الخطرة المثلى (<span lang="en">Optimal Risky Portfolio</span>) هي <strong>محفظة السوق</strong> (<span lang="en">Market Portfolio</span>)، ويختار كل مستثمر ببساطة مقدار الأمان الذي يمزجه بها.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -111,7 +111,7 @@ export const capm: Module = {
         }),
         html(L(
           '<p>The conclusion is striking: a <strong>low-cost fund that tracks the whole market</strong> is efficient. Real life breaks the assumptions, but the evidence that most active funds trail their index after fees over long periods fits the idea. The reward for holding the market rather than the safe asset is the <strong>market risk premium</strong>.</p>',
-          '<p>الخلاصة لافتة: <strong>صندوق منخفض التكلفة يتتبع السوق كله</strong> صندوق كفء. الواقع يخرق الافتراضات، لكن الأدلة على أن معظم الصناديق النشطة تتخلف عن مؤشرها بعد الرسوم على المدى الطويل تتفق مع الفكرة. والمكافأة على امتلاك السوق بدل الأصل الآمن هي <strong>علاوة مخاطرة السوق</strong>.</p>',
+          '<p>الخلاصة لافتة: <strong>صندوق منخفض التكلفة يتتبع السوق كله</strong> صندوق كفء. الواقع يخرق الافتراضات، لكن الأدلة على أن معظم الصناديق النشطة تتخلف عن مؤشرها بعد الرسوم على المدى الطويل تتفق مع الفكرة. والمكافأة على امتلاك السوق بدل الأصل الآمن هي <strong>علاوة مخاطرة السوق</strong> (<span lang="en">Market Risk Premium</span>).</p>',
         )),
         formula('Market risk premium = E(rm) − rf', L(
           'E(rm) is the expected return of the market and rf the safe rate. Example: 8% − 3% = 5%.',
@@ -139,7 +139,7 @@ export const capm: Module = {
         ),
         html(L(
           '<p>In the CAPM, only systematic risk is rewarded, and it is measured by <strong>beta</strong>: how strongly a share tends to move with the market. The market itself has a beta of 1. A beta of 0.5 means half the market’s swings; 1.5 means swings 50% bigger. A share’s own ups and downs do not count, because diversification removes them.</p>',
-          '<p>في نموذج CAPM، لا تُكافأ إلا المخاطرة المنتظمة، وتُقاس بـ<strong>بيتا</strong>: مدى قوة تحرك السهم مع السوق. بيتا السوق نفسه 1. بيتا 0.5 تعني نصف تأرجحات السوق؛ و1.5 تعني تأرجحات أكبر بنسبة 50%. أما صعود السهم وهبوطه الخاصان به فلا يُحسبان، لأن التنويع يزيلهما.</p>',
+          '<p>في نموذج CAPM، لا تُكافأ إلا المخاطرة المنتظمة (<span lang="en">Systematic Risk</span>)، وتُقاس بـ<strong>بيتا</strong>: مدى قوة تحرك السهم مع السوق. بيتا السوق نفسه 1. بيتا 0.5 تعني نصف تأرجحات السوق؛ و1.5 تعني تأرجحات أكبر بنسبة 50%. أما صعود السهم وهبوطه الخاصان به فلا يُحسبان، لأن التنويع (<span lang="en">Diversification</span>) يزيلهما.</p>',
         )),
         formula('E(r) = rf + β × (E(rm) − rf)', L(
           'The security market line. Oasis Water, β = 0.5: 3% + 0.5 × 5% = 5.5%. Desert Tech, β = 1.5: 3% + 1.5 × 5% = 10.5%.',
@@ -147,7 +147,7 @@ export const capm: Module = {
         )),
         html(L(
           '<p>A share expected to beat its line has a positive <strong>alpha</strong>; one below it, a negative alpha. In theory buyers rush into positive-alpha shares, their price rises and the alpha disappears. In practice beta explains less than the model hopes: low-beta shares have often done better, and high-beta shares worse, than the line predicts.</p>',
-          '<p>السهم الذي يُتوقع أن يتجاوز خطه له <strong>ألفا</strong> موجبة؛ والذي يقع تحته له ألفا سالبة. نظريًا، يندفع المشترون إلى أسهم الألفا الموجبة، فيرتفع سعرها وتختفي الألفا. وعمليًا، تفسّر بيتا أقل مما يأمله النموذج: كثيرًا ما أدت الأسهم منخفضة البيتا أفضل، والأسهم مرتفعة البيتا أسوأ، مما يتوقعه الخط.</p>',
+          '<p>السهم الذي يُتوقع أن يتجاوز خطه له <strong>ألفا</strong> موجبة؛ والذي يقع تحته له ألفا سالبة. نظريًا، يندفع المشترون إلى أسهم الألفا الموجبة، فيرتفع سعرها وتختفي الألفا. وعمليًا، تفسّر بيتا أقل مما يأمله النموذج: كثيرًا ما أدت الأسهم (<span lang="en">Stocks</span>) منخفضة البيتا أفضل، والأسهم مرتفعة البيتا أسوأ، مما يتوقعه الخط.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -190,7 +190,7 @@ export const capm: Module = {
         ]),
         html(L(
           '<h3>Does the CAPM pass the test?</h3><p>Karim wants proof. “The CAPM says a higher beta means a higher return. Has anyone checked?” Noor finds that researchers have, since the 1970s. They sort shares into groups by beta, from the calmest to the jumpiest, then compare each group’s average return with the line the model predicts.</p>',
-          '<h3>هل ينجح النموذج في الاختبار؟</h3><p>يريد كريم دليلًا: «يقول نموذج CAPM إن البيتا الأعلى تعني عائدًا أعلى. هل تحقق أحد من ذلك؟» تجد نور أن الباحثين فعلوا منذ سبعينيات القرن الماضي. يرتّبون الأسهم في مجموعات حسب بيتا، من الأهدأ إلى الأكثر تقلبًا، ثم يقارنون متوسط عائد كل مجموعة بالخط الذي يتوقعه النموذج.</p>',
+          '<h3>هل ينجح النموذج في الاختبار؟</h3><p>يريد كريم دليلًا: «يقول نموذج CAPM إن البيتا الأعلى تعني عائدًا أعلى. هل تحقق أحد من ذلك؟» تجد نور أن الباحثين فعلوا منذ سبعينيات القرن الماضي. يرتّبون الأسهم (<span lang="en">Stocks</span>) في مجموعات حسب بيتا، من الأهدأ إلى الأكثر تقلبًا، ثم يقارنون متوسط عائد كل مجموعة بالخط الذي يتوقعه النموذج.</p>',
         )),
         predict(
           L('US shares sorted by beta, 1963 to 1990: how did average returns change as beta rose?', 'أسهم أمريكية مرتّبة حسب بيتا من 1963 إلى 1990: كيف تغيّر متوسط العائد مع ارتفاع بيتا؟'),
@@ -203,7 +203,7 @@ export const capm: Module = {
         ),
         html(L(
           '<p>A neat way to run the test is a <strong>zero-cost portfolio</strong>, also called long–short: buy 1,000 of high-beta shares and sell short 1,000 of low-beta ones. The short sale pays for the purchase, so it costs nothing to set up, and its return is the gap between the two groups. If the CAPM holds, that gap should pay for the extra beta.</p>',
-          '<p>من الطرق الأنيقة لإجراء الاختبار <strong>المحفظة صفرية التكلفة</strong>، وتُسمّى أيضًا محفظة الشراء والبيع على المكشوف: اشترِ بـ1,000 أسهمًا عالية البيتا، وبِع على المكشوف بـ1,000 أسهمًا منخفضة البيتا. البيع على المكشوف يموّل الشراء، فلا يكلّف إنشاؤها شيئًا، وعائدها هو الفارق بين المجموعتين. إن صحّ النموذج، فعلى هذا الفارق أن يدفع ثمن البيتا الإضافية.</p>',
+          '<p>من الطرق الأنيقة لإجراء الاختبار <strong>المحفظة صفرية التكلفة</strong> (<span lang="en">Zero-cost Portfolio</span>)، وتُسمّى أيضًا محفظة الشراء والبيع على المكشوف (<span lang="en">Short Selling</span>): اشترِ بـ1,000 أسهمًا عالية البيتا، وبِع على المكشوف بـ1,000 أسهمًا منخفضة البيتا. البيع على المكشوف يموّل الشراء، فلا يكلّف إنشاؤها شيئًا، وعائدها هو الفارق بين المجموعتين. إن صحّ النموذج، فعلى هذا الفارق أن يدفع ثمن البيتا الإضافية.</p>',
         )),
         formula('Long–short return = return bought − return sold short', L(
           'Betas of 1.5 and 0.5 with a 5% market premium: the CAPM expects about (1.5 − 0.5) × 5% = 5% a year. Size (SMB) and value (HML) are built the same way.',
@@ -221,7 +221,7 @@ export const capm: Module = {
         }),
         html(L(
           '<p>Why so flat? In 1977 Richard Roll pointed out that the true market portfolio holds every asset, from property to private firms, so no share index can test the model exactly. And many investors cannot borrow: to take more risk they buy high-beta shares instead, bidding up their prices and lowering their later returns.</p>',
-          '<p>لماذا هذا الاستواء؟ في 1977 أشار ريتشارد رول إلى أن محفظة السوق الحقيقية تضم كل الأصول، من العقارات إلى الشركات الخاصة، فلا يستطيع أي مؤشر أسهم اختبار النموذج بدقة. ثم إن كثيرًا من المستثمرين لا يستطيعون الاقتراض، فيشترون بدلًا منه أسهمًا عالية البيتا ليزيدوا مخاطرتهم، فيرفعون أسعارها ويخفضون عوائدها اللاحقة.</p>',
+          '<p>لماذا هذا الاستواء؟ في 1977 أشار ريتشارد رول إلى أن محفظة السوق (<span lang="en">Market Portfolio</span>) الحقيقية تضم كل الأصول، من العقارات إلى الشركات الخاصة، فلا يستطيع أي مؤشر أسهم اختبار النموذج بدقة. ثم إن كثيرًا من المستثمرين لا يستطيعون الاقتراض، فيشترون بدلًا منه أسهمًا عالية البيتا ليزيدوا مخاطرتهم، فيرفعون أسعارها ويخفضون عوائدها اللاحقة.</p>',
         )),
         box('example', L('In real life', 'من الواقع'), L(
           'Flawed or not, it is the workhorse. In a 2001 survey of 392 company finance chiefs, John Graham and Campbell Harvey found that 73.5% used the CAPM to estimate the return their shareholders expect, more than any other method.',
@@ -248,7 +248,7 @@ export const capm: Module = {
         ),
         html(L(
           '<p><strong>Multi-factor models</strong> allow more than one source of systematic risk. Arbitrage pricing theory accepts several factors, such as surprises in growth, inflation or interest rates. The best known, the <strong>Fama–French three-factor model</strong> of 1993, adds two to the market: <strong>size</strong>, small companies minus big ones (SMB), and <strong>value</strong>, cheap companies minus expensive ones by book-to-market (HML).</p>',
-          '<p><strong>نماذج العوامل المتعددة</strong> تسمح بأكثر من مصدر واحد للمخاطرة المنتظمة. نظرية التسعير بالمراجحة تقبل عدة عوامل، مثل مفاجآت النمو أو التضخم أو أسعار الفائدة. وأشهرها، <strong>نموذج فاما وفرنش ثلاثي العوامل</strong> لعام 1993، يضيف عاملين إلى السوق: <strong>الحجم</strong>، الشركات الصغيرة ناقص الكبيرة (SMB)، و<strong>القيمة</strong>، الشركات الرخيصة ناقص الغالية حسب القيمة الدفترية إلى السوقية (HML).</p>',
+          '<p><strong>نماذج العوامل المتعددة</strong> (<span lang="en">Multi-factor Models</span>) تسمح بأكثر من مصدر واحد للمخاطرة المنتظمة (<span lang="en">Systematic Risk</span>). نظرية التسعير بالمراجحة تقبل عدة عوامل، مثل مفاجآت النمو أو التضخم (<span lang="en">Inflation</span>) أو أسعار الفائدة. وأشهرها، <strong>نموذج فاما وفرنش ثلاثي العوامل</strong> (<span lang="en">Fama–French Three-factor Model</span>) لعام 1993، يضيف عاملين إلى السوق: <strong>الحجم</strong>، الشركات الصغيرة ناقص الكبيرة (SMB)، و<strong>القيمة</strong>، الشركات الرخيصة ناقص الغالية حسب القيمة الدفترية إلى السوقية (HML).</p>',
         )),
         formula('E(r) − rf = β × market + s × SMB + h × HML', L(
           'Each coefficient (β, s, h) measures how much a share or fund leans into that factor; market, SMB and HML are the factors’ premiums.',
@@ -278,7 +278,7 @@ export const capm: Module = {
         }),
         keyIdea(L(
           '<p>Factor models add <strong>size and value</strong> to the market. The CAPM’s core lesson survives: extra expected return comes with risk you cannot diversify away.</p>',
-          '<p>نماذج العوامل تضيف <strong>الحجم والقيمة</strong> إلى السوق. ويبقى درس CAPM الجوهري: العائد المتوقع الإضافي يأتي مع مخاطرة لا يمكن إزالتها بالتنويع.</p>',
+          '<p>نماذج العوامل تضيف <strong>الحجم والقيمة</strong> إلى السوق. ويبقى درس CAPM الجوهري: العائد المتوقع (<span lang="en">Expected Return</span>) الإضافي يأتي مع مخاطرة لا يمكن إزالتها بالتنويع (<span lang="en">Diversification</span>).</p>',
         )),
         exercise('invcm-q007'),
         exercise('invcm-q008'),

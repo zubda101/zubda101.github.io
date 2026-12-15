@@ -3,9 +3,9 @@ import { initReactI18next } from 'react-i18next'
 import { languageStore } from '../state/language'
 import { en } from './locales/en'
 
-// English ships in the first download; Arabic is its own chunk, fetched only when Arabic is chosen (about 8 KB less to
-// load for everyone else). i18next asks this tiny "backend" for any language it does not have yet and waits for it, so
-// switching language never shows untranslated keys.
+// English ships in the first download (the fallback, and the source of the typed keys); Arabic, the default language,
+// is its own chunk, fetched before the first render (main.tsx waits for i18nReady). i18next asks this tiny "backend"
+// for any language it does not have yet and waits for it, so switching language never shows untranslated keys.
 const lazyLocales = {
   type: 'backend' as const,
   init() {},

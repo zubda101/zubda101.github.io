@@ -80,5 +80,5 @@ export interface Prefs {
 export function parsePrefs(data: unknown): Prefs | null {
   if (typeof data !== 'object' || data === null) return null
   const d = data as Record<string, unknown>
-  return { sound: d.sound !== false, lang: d.lang === 'ar' ? 'ar' : 'en' }
+  return { sound: d.sound !== false, lang: d.lang === 'en' ? 'en' : 'ar' }
 }

@@ -98,7 +98,7 @@ export const fixedIncome: Module = {
         ),
         html(L(
           '<p><strong>Real assets</strong> produce goods and services: land, buildings, machines, and the know-how of the people using them. <strong>Financial assets</strong> are claims on real assets or on the income they make: shares, bonds, deposits and loans. A country’s wealth is its real assets; financial assets decide who owns them and who gets paid.</p>',
-          '<p><strong>الأصول الحقيقية</strong> تنتج السلع والخدمات: الأرض والمباني والآلات، ومعرفة من يستخدمونها. أما <strong>الأصول المالية</strong> فحقوق على الأصول الحقيقية أو على الدخل الذي تحققه: الأسهم والسندات والودائع والقروض. ثروة البلد هي أصوله الحقيقية؛ والأصول المالية تحدد من يملكها ومن يتقاضى دخلها.</p>',
+          '<p><strong>الأصول الحقيقية</strong> (<span lang="en">Real Assets</span>) تنتج السلع والخدمات: الأرض والمباني والآلات، ومعرفة من يستخدمونها. أما <strong>الأصول المالية</strong> (<span lang="en">Financial Assets</span>) فحقوق على الأصول الحقيقية أو على الدخل الذي تحققه: الأسهم (<span lang="en">Stocks</span>) والسندات (<span lang="en">Bonds</span>) والودائع والقروض. ثروة البلد هي أصوله الحقيقية؛ والأصول المالية تحدد من يملكها ومن يتقاضى دخلها.</p>',
         )),
         html(L(
           '<p>The <strong>financial system</strong> connects savers who have spare money with borrowers who can put it to work. Sometimes directly, through markets where companies and governments sell shares and bonds. Often through <strong>intermediaries</strong>: banks, insurers, pension funds and investment funds pool many savers’ money, then lend or invest it.</p>',
@@ -116,7 +116,7 @@ export const fixedIncome: Module = {
         }),
         html(L(
           '<p>Lending for less than a year happens in the <strong>money market</strong>. Its instruments are short, usually safe and easy to sell, so they sit close to cash. Money market funds hold them and pay a rate near the central bank’s. Four you will meet:</p>',
-          '<p>الإقراض لأقل من سنة يجري في <strong>سوق النقد</strong>. أدواته قصيرة الأجل، وعادةً آمنة وسهلة البيع، فهي قريبة من النقد. وصناديق سوق النقد تحتفظ بها وتدفع معدلًا قريبًا من معدل البنك المركزي. إليك أربعًا منها:</p>',
+          '<p>الإقراض لأقل من سنة يجري في <strong>سوق النقد</strong> (<span lang="en">Money Market</span>). أدواته قصيرة الأجل، وعادةً آمنة وسهلة البيع، فهي قريبة من النقد. وصناديق سوق النقد تحتفظ بها وتدفع معدلًا قريبًا من معدل البنك المركزي. إليك أربعًا منها:</p>',
         )),
         table(
           [L('Instrument', 'الأداة'), L('Who borrows', 'من يقترض'), L('How long', 'المدة')],
@@ -136,7 +136,7 @@ export const fixedIncome: Module = {
         exercise('invf-q003'),
         html(L(
           '<h3>Bills, notes and bonds that pay once</h3><p>Karim buys his first government security: a one-year <strong>treasury bill</strong> that will pay <strong>1,000</strong> in a year. He pays <strong>952</strong> for it today. “But it pays no interest,” he says, puzzled. Noor points at the price: the 48 gap is his return.</p>',
-          '<h3>أذونات وسندات تدفع مرة واحدة</h3><p>يشتري كريم أول ورقة مالية حكومية: <strong>إذن خزانة</strong> لمدة سنة سيدفع <strong>1,000</strong> بعد عام. ويدفع ثمنه اليوم <strong>952</strong>. يقول متحيرًا: «لكنه لا يدفع فائدة». تشير نور إلى السعر: الفرق البالغ 48 هو عائده.</p>',
+          '<h3>أذونات وسندات تدفع مرة واحدة</h3><p>يشتري كريم أول ورقة مالية حكومية: <strong>إذن خزانة</strong> (<span lang="en">Treasury Bill</span>) لمدة سنة سيدفع <strong>1,000</strong> بعد عام. ويدفع ثمنه اليوم <strong>952</strong>. يقول متحيرًا: «لكنه لا يدفع فائدة». تشير نور إلى السعر: الفرق البالغ 48 هو عائده.</p>',
         )),
         predict(
           L('What yearly return does Karim earn on the bill?', 'ما العائد السنوي الذي يحققه كريم من الإذن؟'),
@@ -157,7 +157,7 @@ export const fixedIncome: Module = {
         )),
         html(L(
           '<p>Any bond that pays only once, at the end, is a <strong>zero-coupon bond</strong>. Its price is simply the present value of that one payment. The longer the wait, the lower the price, and the more it moves when yields change. If yields rise from 5% to 6%, a one-year zero barely moves, but a thirty-year zero loses a quarter of its value.</p>',
-          '<p>كل سند يدفع مرة واحدة فقط، في نهايته، هو <strong>سند صفري الكوبون</strong>. سعره ببساطة القيمة الحالية لتلك الدفعة الوحيدة. كلما طال الانتظار انخفض السعر، وزاد تحركه حين تتغير العوائد. فإذا ارتفعت العوائد من 5% إلى 6%، بالكاد يتحرك سند صفري لسنة، أما سند صفري لثلاثين سنة فيخسر ربع قيمته.</p>',
+          '<p>كل سند يدفع مرة واحدة فقط، في نهايته، هو <strong>سند صفري الكوبون</strong> (<span lang="en">Zero-coupon Bond</span>). سعره ببساطة القيمة الحالية لتلك الدفعة الوحيدة. كلما طال الانتظار انخفض السعر، وزاد تحركه حين تتغير العوائد. فإذا ارتفعت العوائد من 5% إلى 6%، بالكاد يتحرك سند صفري لسنة، أما سند صفري لثلاثين سنة فيخسر ربع قيمته.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -175,7 +175,7 @@ export const fixedIncome: Module = {
         )),
         keyIdea(L(
           '<p>A zero-coupon bond is worth the <strong>present value of its one payment</strong>; the longer it runs, the more its price moves when yields change.</p>',
-          '<p>السند صفري الكوبون يساوي <strong>القيمة الحالية لدفعته الوحيدة</strong>؛ وكلما طالت مدته، زاد تحرك سعره حين تتغير العوائد.</p>',
+          '<p>السند صفري الكوبون (<span lang="en">Coupon</span>) يساوي <strong>القيمة الحالية لدفعته الوحيدة</strong>؛ وكلما طالت مدته، زاد تحرك سعره حين تتغير العوائد.</p>',
         )),
         exercise('invf-q004'),
         exercise('invf-q005'),
@@ -204,7 +204,7 @@ export const fixedIncome: Module = {
         ]),
         html(L(
           '<h3>Pricing a bond that pays every year</h3><p>Noor finds a bond with <strong>three years</strong> left. It pays a <strong>5% coupon</strong>, 50 a year, and its 1,000 face value at the end. New bonds of the same quality now yield only <strong>4%</strong>. The seller wants more than 1,000 for it, and Noor wonders if that is fair.</p>',
-          '<h3>تسعير سند يدفع كل عام</h3><p>تجد نور سندًا بقيت على استحقاقه <strong>ثلاث سنوات</strong>. يدفع <strong>كوبونًا 5%</strong>، أي 50 كل عام، وقيمته الاسمية 1,000 في النهاية. والسندات الجديدة بالجودة نفسها تعطي الآن <strong>4%</strong> فقط. يطلب البائع أكثر من 1,000 مقابله، وتتساءل نور هل هذا عادل.</p>',
+          '<h3>تسعير سند يدفع كل عام</h3><p>تجد نور سندًا بقيت على استحقاقه <strong>ثلاث سنوات</strong>. يدفع <strong>كوبونًا 5%</strong>، أي 50 كل عام، وقيمته الاسمية 1,000 في النهاية. والسندات (<span lang="en">Bonds</span>) الجديدة بالجودة نفسها تعطي الآن <strong>4%</strong> فقط. يطلب البائع أكثر من 1,000 مقابله، وتتساءل نور هل هذا عادل.</p>',
         )),
         predict(
           L('What is a fair price for Noor’s bond, if similar bonds yield 4%?', 'ما السعر العادل لسند نور، إن كانت السندات المماثلة تعطي 4%؟'),
@@ -217,7 +217,7 @@ export const fixedIncome: Module = {
         ),
         html(L(
           '<p>A <strong>coupon bond</strong> pays interest, the coupon, every year (often in two halves) and its face value at the end. Its price is the present value of all those payments, each discounted at the yield the market wants on similar bonds. For Noor’s bond: 50 ÷ 1.04 + 50 ÷ 1.04 ^ 2 + 1,050 ÷ 1.04 ^ 3 ≈ 1,027.75.</p>',
-          '<p><strong>السند ذو الكوبون</strong> يدفع فائدة، أي الكوبون، كل عام (غالبًا على دفعتين) وقيمته الاسمية في النهاية. سعره القيمة الحالية لكل هذه الدفعات، كل منها مخصومة بالعائد الذي يطلبه السوق على سندات مماثلة. لسند نور: 50 ÷ 1.04 + 50 ÷ 1.04 ^ 2 + 1,050 ÷ 1.04 ^ 3 ≈ 1,027.75.</p>',
+          '<p><strong>السند ذو الكوبون</strong> (<span lang="en">Coupon Bond</span>) يدفع فائدة، أي الكوبون (<span lang="en">Coupon</span>)، كل عام (غالبًا على دفعتين) وقيمته الاسمية في النهاية. سعره القيمة الحالية لكل هذه الدفعات، كل منها مخصومة بالعائد الذي يطلبه السوق على سندات مماثلة. لسند نور: 50 ÷ 1.04 + 50 ÷ 1.04 ^ 2 + 1,050 ÷ 1.04 ^ 3 ≈ 1,027.75.</p>',
         )),
         formula('Price = C ÷ (1 + y) + … + (C + F) ÷ (1 + y) ^ n', L(
           'C is the yearly coupon, F the face value, y the yield and n the years left. The last payment adds the face value to the coupon.',
@@ -225,7 +225,7 @@ export const fixedIncome: Module = {
         )),
         html(L(
           '<p>Turn it around and you get the <strong>yield to maturity</strong> (YTM): the one rate that makes the discounted payments equal the price. It is what a buyer earns holding to the end, if every payment arrives. A bond paying more than the market rate trades above face value, at a premium; one paying less trades below, at a discount.</p>',
-          '<p>اعكس المعادلة فتحصل على <strong>العائد حتى الاستحقاق</strong>: المعدل الوحيد الذي يجعل الدفعات المخصومة تساوي السعر. وهو ما يربحه المشتري إن احتفظ بالسند حتى نهايته، إن وصلت كل الدفعات. والسند الذي يدفع أكثر من معدل السوق يُتداول فوق قيمته الاسمية، بعلاوة؛ والذي يدفع أقل يُتداول تحتها، بخصم.</p>',
+          '<p>اعكس المعادلة فتحصل على <strong>العائد حتى الاستحقاق</strong> (<span lang="en">Yield to Maturity</span>): المعدل الوحيد الذي يجعل الدفعات المخصومة تساوي السعر. وهو ما يربحه المشتري إن احتفظ بالسند حتى نهايته، إن وصلت كل الدفعات. والسند الذي يدفع أكثر من معدل السوق يُتداول فوق قيمته الاسمية، بعلاوة؛ والذي يدفع أقل يُتداول تحتها، بخصم.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -262,7 +262,7 @@ export const fixedIncome: Module = {
         ),
         html(L(
           '<p>Companies borrow by issuing <strong>corporate bonds</strong>. Unlike a government that issues its own currency, a company can run out of money and <strong>default</strong>. Buyers want extra yield for that risk, the <strong>credit spread</strong>: here 7% − 4% = 3 points. Rating agencies grade each borrower, and lower grades must pay wider spreads.</p>',
-          '<p>تقترض الشركات بإصدار <strong>سندات الشركات</strong>. وبخلاف حكومة تُصدر عملتها، قد ينفد مال الشركة <strong>فتتعثر</strong>. يطلب المشترون عائدًا إضافيًا مقابل هذا الخطر، هو <strong>هامش الائتمان</strong>: هنا 7% − 4% = 3 نقاط. وتمنح وكالات التصنيف كل مقترض درجة، وعلى الدرجات الأدنى دفع هوامش أوسع.</p>',
+          '<p>تقترض الشركات بإصدار <strong>سندات الشركات</strong> (<span lang="en">Corporate Bonds</span>). وبخلاف حكومة تُصدر عملتها، قد ينفد مال الشركة <strong>فتتعثر</strong>. يطلب المشترون عائدًا إضافيًا مقابل هذا الخطر، هو <strong>هامش الائتمان</strong> (<span lang="en">Credit Spread</span>): هنا 7% − 4% = 3 نقاط. وتمنح وكالات التصنيف كل مقترض درجة، وعلى الدرجات الأدنى دفع هوامش أوسع.</p>',
         )),
         diagram({
           fig: L('Illustration', 'توضيح'),
@@ -276,7 +276,7 @@ export const fixedIncome: Module = {
         }),
         html(L(
           '<p><strong>Mortgage-backed securities</strong> pool thousands of home loans and pass the payments on to investors. They add a twist: when rates fall, homeowners repay early, so investors get their money back just when it earns less elsewhere. In the crisis of 2007 and 2008, losses on badly made mortgage pools spread through banks worldwide.</p>',
-          '<p><strong>الأوراق المالية المدعومة بالرهون العقارية</strong> تجمع آلاف قروض السكن وتمرر دفعاتها إلى المستثمرين. وفيها التواء: حين تنخفض الفائدة يسدد أصحاب المنازل مبكرًا، فيستعيد المستثمرون مالهم في الوقت الذي يربح فيه أقل في أي مكان آخر. وفي أزمة عامَي 2007 و2008، انتشرت خسائر مجمّعات رهون رديئة الصنع في البنوك حول العالم.</p>',
+          '<p><strong>الأوراق المالية المدعومة بالرهون العقارية</strong> (<span lang="en">Mortgage-backed Securities</span>) تجمع آلاف قروض السكن وتمرر دفعاتها إلى المستثمرين. وفيها التواء: حين تنخفض الفائدة يسدد أصحاب المنازل مبكرًا، فيستعيد المستثمرون مالهم في الوقت الذي يربح فيه أقل في أي مكان آخر. وفي أزمة عامَي 2007 و2008، انتشرت خسائر مجمّعات رهون رديئة الصنع في البنوك حول العالم.</p>',
         )),
         box('keypoint', L('Sovereign debt', 'الديون السيادية'), L(
           'Governments borrow too. One that borrows in its own currency rarely defaults outright, though it may repay in money that inflation has eaten. One that borrows in a foreign currency can run short of it, as several countries have when their currency fell. So government bonds carry spreads too.',
