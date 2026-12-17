@@ -55,13 +55,29 @@ const questions = [
     L('Which of Palm Grocery’s January adjustments will never lead to a cash payment of its own?', 'أي تسويات يناير لبقالة النخلة لن تتبعها أبدًا دفعة نقدية خاصة بها؟'),
     [L('Depreciation of the shelves and fridges', 'إهلاك الرفوف والثلاجات'), L('Accrued wages', 'الأجور المستحقة'), L('Accrued interest on the loan', 'الفائدة المستحقة على القرض')], 0,
     L('The cash for the equipment left on 2 January, when it was bought; depreciation only spreads that cost. Accrued wages and interest will be paid in cash later.', 'خرج نقد المعدات في 2 يناير يوم شرائها، والإهلاك يوزّع تلك التكلفة فقط. أما الأجور والفائدة المستحقة فستُدفع نقدًا لاحقًا.')),
+  mcq(P, W, 13, 'dividend-declared',
+    L('In February Palm Grocery declares a $1,000 dividend, to be paid in March. What does the declaration do in February?', 'في فبراير تعلن بقالة النخلة توزيع أرباح قدرها 1,000 دولار تُدفع في مارس. ماذا يفعل الإعلان في فبراير؟'),
+    [L('Liabilities rise and retained earnings fall by $1,000; profit is unchanged', 'ترتفع الخصوم وتنخفض الأرباح المحتجزة 1,000 دولار، ولا يتغير الربح'), L('An expense of $1,000 lowers February’s profit', 'يخفّض مصروف قدره 1,000 دولار ربح فبراير'), L('Nothing is recorded until the cash is paid', 'لا يُسجَّل شيء حتى يُدفع النقد')], 0,
+    L('Once declared, the dividend is owed to the owners, so it is a liability (dividends payable) and it comes out of retained earnings. A dividend shares out profit; it is never an expense.', 'بعد الإعلان تصبح التوزيعات دَينًا للمالكين، فهي التزام (توزيعات مستحقة الدفع) وتُقتطع من الأرباح المحتجزة. فالتوزيعات تقسم الربح، ولا تكون مصروفًا أبدًا.')),
+  mcq(P, W, 14, 'roll-forward',
+    L('A shop owed suppliers $12,000 at the start of the year, bought $46,000 of goods on credit during it, and owed $9,000 at the end. How much did it pay suppliers?', 'كان على متجر للموردين 12,000 دولار في بداية السنة، واشترى خلالها بضاعة بالآجل بقيمة 46,000 دولار، وبقي عليه 9,000 دولار في نهايتها. كم دفع للموردين؟'),
+    [L('$49,000', '49,000 دولار'), L('$43,000', '43,000 دولار'), L('$37,000', '37,000 دولار')], 0,
+    L('Beginning + additions − reductions = ending: 12,000 + 46,000 − payments = 9,000, so payments were 49,000.', 'البداية + الإضافات − التخفيضات = النهاية: 12,000 + 46,000 − المدفوعات = 9,000، فالمدفوعات 49,000.')),
+  mcq(P, W, 15, 'year-end-prepaid',
+    L('On 1 October Palm Grocery pays $3,600 for a year of insurance, and on 1 October of the next year renews it for $4,200. Its year ends on 31 December. What is the insurance expense in the second year?', 'في 1 أكتوبر تدفع بقالة النخلة 3,600 دولار تأمينًا لسنة، وفي 1 أكتوبر من السنة التالية تجدده بـ4,200 دولار. تنتهي سنتها المالية في 31 ديسمبر. كم مصروف التأمين في السنة الثانية؟'),
+    [L('$3,750', '3,750 دولار'), L('$4,200', '4,200 دولار'), L('$3,600', '3,600 دولار')], 0,
+    L('Nine months of the first policy fall in the second year (9 × 300 = 2,700), plus three months of the new one (3 × 350 = 1,050): 3,750 in all.', 'تقع تسعة أشهر من الوثيقة الأولى في السنة الثانية (9 × 300 = 2,700)، تضاف إليها ثلاثة أشهر من الجديدة (3 × 350 = 1,050): المجموع 3,750.')),
+  mcq(P, W, 16, 'missed-entry',
+    L('A shop forgets to record $800 of wages its staff earned in the last days of the year, to be paid in January. What is wrong in its year-end statements?', 'ينسى متجر تسجيل أجور قدرها 800 دولار استحقها موظفوه في آخر أيام السنة وتُدفع في يناير. ما الخطأ في قوائمه في نهاية السنة؟'),
+    [L('Liabilities are understated and profit is overstated by $800', 'الخصوم أقل من حقيقتها والربح أعلى من حقيقته بـ800 دولار'), L('Liabilities are overstated and profit is understated by $800', 'الخصوم أعلى من حقيقتها والربح أقل من حقيقته بـ800 دولار'), L('Nothing, because no cash has moved yet', 'لا خطأ، لأن النقد لم يتحرك بعد')], 0,
+    L('The missing entry would have added a wages expense and a wages liability. Without it, the shop shows $800 less owed and $800 more profit, so retained earnings are overstated too.', 'كان القيد الغائب سيضيف مصروف أجور والتزام أجور. ومن دونه يُظهر المتجر ديونًا أقل بـ800 دولار وربحًا أعلى بـ800 دولار، فتكون الأرباح المحتجزة أعلى من حقيقتها أيضًا.')),
 ]
 
 export const recording: Module = {
   id: W,
   courseId: 'accounting',
   order: 2,
-  cover: cover(L('Unit 2', 'الوحدة 2'), L('Recording transactions and preparing statements', 'تسجيل المعاملات وإعداد القوائم المالية'), L('≈ 50 min', '≈ 50 دقيقة')),
+  cover: cover(L('Unit 2', 'الوحدة 2'), L('Recording transactions and preparing statements', 'تسجيل المعاملات وإعداد القوائم المالية'), L('≈ 60 min', '≈ 60 دقيقة')),
   sections: [
     section({
       id: 'transactions',
@@ -329,6 +345,86 @@ export const recording: Module = {
           L('Each adjustment changes one income statement account and one balance sheet account, never cash.', 'تغيّر كل تسوية حسابًا في قائمة الدخل وحسابًا في الميزانية العمومية، ولا تمس النقد أبدًا.'),
           L('Palm Grocery’s adjustments cut January’s profit from $10,000 to $6,300.', 'خفّضت تسويات بقالة النخلة ربح يناير من 10,000 دولار إلى 6,300 دولار.'),
           L('Revenue and expense accounts are closed into retained earnings; balance sheet accounts carry forward.', 'تُقفل حسابات الإيرادات والمصروفات في الأرباح المحتجزة، وتنتقل أرصدة حسابات الميزانية العمومية إلى الفترة التالية.'),
+        ]),
+      ],
+    }),
+    section({
+      id: 'checking',
+      lessons: ['checking'],
+      label: L('Lesson 5', 'الدرس 5'),
+      nav: L('Worksheets, balances and missed entries', 'ورقة العمل والأرصدة والقيود المنسية'),
+      title: L('Checking the books: worksheets, balances and missed entries', 'تدقيق الدفاتر: ورقة العمل والأرصدة والقيود المنسية'),
+      standfirst: L('A worksheet that keeps the equation in view, a rule for finding any missing number, and a method for working out what a forgotten entry does to the statements.', 'ورقة عمل تُبقي المعادلة أمام عينيك، وقاعدة لإيجاد أي رقم مفقود، وطريقة لمعرفة ما يفعله قيد منسي بالقوائم.'),
+      blocks: [
+        objectives([
+          L('Recording transactions on a worksheet with opening and closing balances', 'تسجيل المعاملات في ورقة عمل بأرصدة افتتاحية وختامية'),
+          L('Recording a dividend that is declared but not yet paid', 'تسجيل توزيعات أرباح أُعلنت ولم تُدفع بعد'),
+          L('Finding a missing number with beginning + additions − reductions = ending', 'إيجاد رقم مفقود بقاعدة البداية + الإضافات − التخفيضات = النهاية'),
+          L('Carrying a prepayment across the year end', 'نقل مبلغ مدفوع مقدمًا عبر نهاية السنة'),
+          L('Working out what a missed entry does to the statements', 'معرفة أثر قيد منسي في القوائم'),
+        ]),
+        html(L(
+          `<h3>The equation as a worksheet</h3><p>Journals and ledgers are how the books are kept, but when you want to see a set of transactions at a glance, a <strong>transaction worksheet</strong> is easier. It is the accounting equation laid out as a grid: one column group for assets, one for liabilities and one for equity. The first row holds the <strong>opening balances</strong>, copied from the last balance sheet. Each transaction gets a row of its own, and every row must balance: what it does to assets equals what it does to liabilities plus equity. Adding each column down gives the <strong>closing balances</strong>, which become the next balance sheet.</p><p>Here is Palm Grocery (fictional) in February, starting from the 31 January balance sheet of Unit 1. It (1) pays January’s accrued wages and utilities of 1,200; (2) sells goods that cost 2,400 to a hotel for 4,000 on credit; (3) declares a dividend of 1,000, to be paid in March; and (4) repays 2,000 of its bank loan.</p>`,
+          `<h3>المعادلة في ورقة عمل</h3><p>دفاتر اليومية والأستاذ هي طريقة مسك الدفاتر، لكن حين تريد رؤية مجموعة من المعاملات بنظرة واحدة فإن <strong>ورقة عمل المعاملات</strong> (<span lang="en">Transaction Worksheet</span>) أسهل. إنها المعادلة المحاسبية مرسومة جدولًا: مجموعة أعمدة للأصول، وأخرى للخصوم، وثالثة لحقوق الملكية. يحمل الصف الأول <strong>الأرصدة الافتتاحية</strong> (<span lang="en">Opening Balances</span>) منقولة من آخر ميزانية عمومية. ولكل معاملة صف خاص بها، ويجب أن يتوازن كل صف: أثره في الأصول يساوي أثره في الخصوم مضافًا إليه أثره في حقوق الملكية. وجمع كل عمود يعطي <strong>الأرصدة الختامية</strong> (<span lang="en">Closing Balances</span>) التي تصبح الميزانية العمومية التالية.</p><p>وهذه بقالة النخلة (خيالية) في فبراير، بدءًا من ميزانيتها العمومية في 31 يناير من الوحدة 1. فهي (1) تدفع الأجور والخدمات المستحقة عن يناير وقدرها 1,200، و(2) تبيع لفندق بالآجل بـ4,000 بضاعة كلفتها 2,400، و(3) تعلن توزيع أرباح قدرها 1,000 تُدفع في مارس، و(4) تسدد 2,000 من قرضها البنكي.</p>`,
+        )),
+        table(
+          [L('Row', 'الصف'), L('Assets', 'الأصول'), L('Liabilities', 'الخصوم'), L('Equity', 'الملكية')],
+          [
+            [L('Open', 'افتتاحي'), L('89,600', '89,600'), L('33,300', '33,300'), L('56,300', '56,300')],
+            [L('1', '1'), L('Cash −1,200', 'نقد −1,200'), L('Accrued −1,200', 'مستحقة −1,200'), L('', '')],
+            [L('2', '2'), L('Receivables +4,000; inventory −2,400', 'مدينون +4,000، مخزون −2,400'), L('', ''), L('Profit +1,600', 'ربح +1,600')],
+            [L('3', '3'), L('', ''), L('Dividend +1,000', 'توزيعات +1,000'), L('Retained −1,000', 'محتجزة −1,000')],
+            [L('4', '4'), L('Cash −2,000', 'نقد −2,000'), L('Loan −2,000', 'قرض −2,000'), L('', '')],
+            [L('<strong>Close</strong>', '<strong>ختامي</strong>'), L('<strong>88,000</strong>', '<strong>88,000</strong>'), L('<strong>31,100</strong>', '<strong>31,100</strong>'), L('<strong>56,900</strong>', '<strong>56,900</strong>')],
+          ],
+        ),
+        html(L(
+          `<p>Check the closing row: 31,100 + 56,900 = 88,000. Because every row balanced, the totals must balance too. On a worksheet, revenue and expenses sit in a column of their own inside equity, since profit belongs to the owners. In row 2, revenue of 4,000 less cost of goods sold of 2,400 is a profit of $1,600. At the end of the period that column’s total moves into retained earnings and the column starts again at zero: the closing step of Lesson 4 in worksheet form.</p><p>Row 3 deserves a second look. A <strong>dividend</strong> becomes a debt to the owners the day it is declared, so it is recorded then as <strong>dividends payable</strong>, a liability, and taken out of retained earnings. When the cash goes out in March, cash and dividends payable both fall. At no point does the dividend touch the income statement: dealings with owners, putting money in or taking profit out, are never revenue or expenses.</p>`,
+          `<p>تحقق من الصف الختامي: 31,100 + 56,900 = 88,000. ولأن كل صف توازن، فلا بد أن تتوازن المجاميع أيضًا. وفي ورقة العمل تقع الإيرادات والمصروفات في عمود خاص بها داخل حقوق الملكية، لأن الربح ملك للمالكين. وفي الصف 2 يطرح من الإيراد البالغ 4,000 تكلفة البضاعة المباعة البالغة 2,400 فيبقى ربح قدره 1,600 دولار. وفي نهاية الفترة ينتقل مجموع ذلك العمود إلى الأرباح المحتجزة (<span lang="en">Retained Earnings</span>)، ويبدأ العمود من الصفر من جديد: إنها خطوة الإقفال من الدرس 4 في صورة ورقة عمل.</p><p>ويستحق الصف 3 نظرة ثانية. تصبح <strong>توزيعات الأرباح</strong> (<span lang="en">Dividend</span>) دَينًا للمالكين يوم إعلانها، فتُسجَّل حينها <strong>توزيعات مستحقة الدفع</strong> (<span lang="en">Dividends Payable</span>)، وهي التزام، وتُقتطع من الأرباح المحتجزة. وحين يخرج النقد في مارس ينخفض النقد والتوزيعات المستحقة كلاهما. ولا تمس التوزيعات قائمة الدخل في أي لحظة: فالتعاملات مع المالكين، سواء أدخلوا مالًا أم أخذوا ربحًا، ليست إيرادًا ولا مصروفًا أبدًا.</p>`,
+        )),
+        exercise('acrec-q013'),
+        html(L(
+          `<h3>Finding a missing number</h3><p>Every account moves the same way over a period: it starts with a <strong>beginning balance</strong>, goes up with additions, goes down with reductions, and ends with an <strong>ending balance</strong>.</p><p><strong>Beginning + additions − reductions = ending</strong></p><p>If you know three of the four, the fourth follows. This is how analysts find figures a company does not publish. Suppose Palm Grocery’s customers owed it $2,000 at the start of a quarter, it made $15,000 of credit sales during the quarter, and customers owed $3,500 at the end. Then 2,000 + 15,000 − collections = 3,500, so it collected $13,500 in cash from customers. The same rule works for any account:</p>`,
+          `<h3>إيجاد رقم مفقود</h3><p>يتحرك كل حساب بالطريقة نفسها خلال الفترة: يبدأ <strong>برصيد أول المدة</strong>، ويرتفع بالإضافات، وينخفض بالتخفيضات، وينتهي <strong>برصيد آخر المدة</strong>.</p><p><strong>رصيد أول المدة + الإضافات − التخفيضات = رصيد آخر المدة</strong></p><p>فإن عرفت ثلاثة من الأربعة عرفت الرابع. وبهذه الطريقة يستخرج المحللون أرقامًا لا تنشرها الشركة. افترض أن عملاء بقالة النخلة كانوا مدينين لها بـ2,000 دولار في بداية ربع سنة، وأنها باعت بالآجل بـ15,000 دولار خلاله، وأن العملاء كانوا مدينين بـ3,500 دولار في نهايته. إذن 2,000 + 15,000 − المتحصلات = 3,500، فقد حصّلت من عملائها 13,500 دولار نقدًا. والقاعدة نفسها تصلح لأي حساب:</p>`,
+        )),
+        table(
+          [L('Account', 'الحساب'), L('Additions', 'الإضافات'), L('Reductions', 'التخفيضات')],
+          [
+            [L('Receivables', 'الذمم المدينة'), L('Sales on credit', 'المبيعات بالآجل'), L('Cash collected from customers', 'النقد المحصّل من العملاء')],
+            [L('Accounts payable', 'الذمم الدائنة'), L('Purchases on credit', 'المشتريات بالآجل'), L('Cash paid to suppliers', 'النقد المدفوع للموردين')],
+            [L('Inventory', 'المخزون'), L('Purchases', 'المشتريات'), L('Cost of goods sold', 'تكلفة البضاعة المباعة')],
+            [L('Retained earnings', 'الأرباح المحتجزة'), L('Profit for the period', 'ربح الفترة'), L('Dividends declared (and any loss)', 'التوزيعات المعلنة (وأي خسارة)')],
+          ],
+        ),
+        exercise('acrec-q014'),
+        html(L(
+          `<h3>Across the year end</h3><p>The balance sheet is cumulative: each year’s closing balances are the next year’s opening balances, so a payment can affect two years. The income statement is not: it starts from zero every year. Suppose Palm Grocery’s year ends on 31 December, and on 1 October it pays $3,600 for a year of shop insurance, which is $300 a month.</p><p>In the first year the shop uses three months (October to December): an expense of $900, leaving $2,700 of prepaid insurance on the 31 December balance sheet. That $2,700 is the opening balance of the second year, and it is used up from January to September. On 1 October of the second year the shop renews at $4,200 ($350 a month) and uses three months of it by December, another $1,050. So the second year’s insurance expense is 2,700 + 1,050 = $3,750, and $3,150 of prepaid insurance carries into the third year. The cash left in two payments; the expense follows the months.</p>`,
+          `<h3>عبر نهاية السنة</h3><p>الميزانية العمومية تراكمية: أرصدة إقفال كل سنة هي أرصدة افتتاح السنة التالية، فقد تؤثر دفعة واحدة في سنتين. أما قائمة الدخل فليست كذلك، إذ تبدأ من الصفر كل سنة. افترض أن سنة بقالة النخلة تنتهي في 31 ديسمبر، وأنها دفعت في 1 أكتوبر 3,600 دولار تأمينًا لمحلها لمدة سنة، أي 300 دولار شهريًا.</p><p>في السنة الأولى يستهلك المتجر ثلاثة أشهر (من أكتوبر إلى ديسمبر): مصروف قدره 900 دولار، ويبقى 2,700 دولار تأمينًا مدفوعًا مقدمًا في ميزانية 31 ديسمبر. وهذه الـ2,700 هي الرصيد الافتتاحي للسنة الثانية، وتُستهلك من يناير إلى سبتمبر. وفي 1 أكتوبر من السنة الثانية يجدد المتجر التأمين بـ4,200 دولار (350 دولارًا شهريًا) ويستهلك منه ثلاثة أشهر حتى ديسمبر، أي 1,050 دولارًا أخرى. فمصروف التأمين في السنة الثانية 2,700 + 1,050 = 3,750 دولارًا، وينتقل 3,150 دولارًا تأمينًا مدفوعًا مقدمًا إلى السنة الثالثة. خرج النقد في دفعتين، أما المصروف فيتبع الأشهر.</p>`,
+        )),
+        exercise('acrec-q015'),
+        html(L(
+          `<h3>When an entry is missed</h3><p>Mistakes happen: an invoice goes unrecorded, an adjustment is forgotten. To see what a missed entry does, write the entry that should have been made, then read each line backwards. A missing increase leaves that account <strong>understated</strong> (too low); a missing decrease leaves it <strong>overstated</strong> (too high). Do not forget the hidden line: a missed revenue or expense changes profit, and through profit, retained earnings. Three examples from fictional businesses, all at their year end:</p>`,
+          `<h3>حين يُنسى قيد</h3><p>تقع الأخطاء: فاتورة لا تُسجَّل، أو تسوية تُنسى. ولمعرفة أثر قيد منسي، اكتب القيد الذي كان يجب تسجيله، ثم اقرأ كل سطر منه بالعكس. فالزيادة الغائبة تترك الحساب <strong>أقل من حقيقته</strong> (<span lang="en">Understated</span>)، والنقص الغائب يتركه <strong>أعلى من حقيقته</strong> (<span lang="en">Overstated</span>). ولا تنسَ السطر الخفي: الإيراد أو المصروف المنسي يغيّر الربح، ومن خلال الربح يغيّر الأرباح المحتجزة. وهذه ثلاثة أمثلة من أعمال خيالية، كلها في نهاية سنتها:</p>`,
+        )),
+        table(
+          [L('Missed entry', 'القيد المنسي'), L('What it should have done', 'ما كان يجب أن يفعله'), L('Effect of the mistake', 'أثر الخطأ')],
+          [
+            [L('A print shop forgets a year’s depreciation of 1,200 on its printers', 'مطبعة تنسى إهلاك سنة قدره 1,200 على طابعاتها'), L('Depreciation expense +1,200; accumulated depreciation +1,200', 'مصروف الإهلاك +1,200، مجمع الإهلاك +1,200'), L('Non-current assets, profit and retained earnings overstated by 1,200; liabilities not affected', 'الأصول غير المتداولة والربح والأرباح المحتجزة أعلى من حقيقتها بـ1,200، ولا أثر في الخصوم')],
+            [L('A florist delivers wedding flowers for 2,500 on credit on 28 December but records nothing', 'محل زهور يسلّم زهور حفل زفاف بالآجل بـ2,500 في 28 ديسمبر ولا يسجّل شيئًا'), L('Receivables +2,500; revenue +2,500', 'الذمم المدينة +2,500، الإيراد +2,500'), L('Current assets, profit and retained earnings understated by 2,500', 'الأصول المتداولة والربح والأرباح المحتجزة أقل من حقيقتها بـ2,500')],
+            [L('A café borrows 10,000 for three years and does not record it', 'مقهى يقترض 10,000 لثلاث سنوات ولا يسجّل القرض'), L('Cash +10,000; long-term loan +10,000', 'النقدية +10,000، قرض طويل الأجل +10,000'), L('Current assets and non-current liabilities understated by 10,000; profit not affected', 'الأصول المتداولة والخصوم غير المتداولة أقل من حقيقتها بـ10,000، ولا أثر في الربح')],
+          ],
+        ),
+        html(L(
+          `<p>Notice the café: a large error, but profit is right, because borrowing is neither revenue nor expense. And notice that every error still leaves the balance sheet balancing, which is why a balanced trial balance cannot prove the books are complete.</p>`,
+          `<p>لاحظ المقهى: خطأ كبير، لكن الربح صحيح، لأن الاقتراض ليس إيرادًا ولا مصروفًا. ولاحظ أن كل خطأ يترك الميزانية العمومية متوازنة مع ذلك، ولهذا لا يستطيع ميزان مراجعة متوازن أن يثبت أن الدفاتر كاملة.</p>`,
+        )),
+        exercise('acrec-q016'),
+        takeaways([
+          L('A transaction worksheet lays the equation out as a grid: opening balances, one balanced row per transaction, closing balances.', 'ورقة عمل المعاملات ترسم المعادلة جدولًا: أرصدة افتتاحية، وصف متوازن لكل معاملة، وأرصدة ختامية.'),
+          L('A declared dividend is a liability and a reduction of retained earnings, never an expense.', 'التوزيعات المعلنة التزام وتخفيض للأرباح المحتجزة، ولا تكون مصروفًا أبدًا.'),
+          L('Beginning + additions − reductions = ending finds any missing figure, such as cash collected or paid.', 'قاعدة البداية + الإضافات − التخفيضات = النهاية تجد أي رقم مفقود، مثل النقد المحصّل أو المدفوع.'),
+          L('Balance sheet balances carry into the next year; the income statement starts from zero, so a prepayment is spread over the months it covers.', 'تنتقل أرصدة الميزانية العمومية إلى السنة التالية، وتبدأ قائمة الدخل من الصفر، فيُوزَّع المبلغ المدفوع مقدمًا على الأشهر التي يغطيها.'),
+          L('To find a missed entry’s effect, write the entry that should have been made: missing increases are understated, missing decreases overstated.', 'لمعرفة أثر قيد منسي اكتب القيد الذي كان يجب تسجيله: الزيادة الغائبة تعني رقمًا أقل من حقيقته، والنقص الغائب رقمًا أعلى من حقيقته.'),
         ]),
       ],
     }),
