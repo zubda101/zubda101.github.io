@@ -6,7 +6,7 @@ How the parts fit together: `docs/ARCHITECTURE.md`. The rules for every feature:
 Zubda (زبدة) offers five courses, **Investing Fundamentals** (15 units, 33 reading chapters plus six practice lessons, EN + AR), **Digital Marketing**
 (six units, 31 longer reading lessons, EN + AR), **Economics for Decision Makers** (three units, 14 reading lessons,
 EN + AR, from the owner's book), **Firm Level Economics: Consumer and Producer Behavior** (four units, 14 reading
-lessons, EN + AR) and **Accounting Essentials** (four units, 17 reading lessons, EN + AR, following an
+lessons, EN + AR) and **Accounting Essentials** (four units, 18 reading lessons, EN + AR, following an
 introductory financial accounting syllabus), plus a play-money market
 simulator that runs on the real clock (one real week = one simulated year). Light and dark themes, installable and
 offline. Optional accounts (Supabase) sync everything; without them the app is complete for guests.

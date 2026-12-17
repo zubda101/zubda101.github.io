@@ -13,6 +13,7 @@ exports[`lesson ids > stay the same unless the change is deliberate 1`] = `
     "month-one",
     "accounts",
     "adjustments",
+    "checking",
   ],
   "accounting/short-term-assets": [
     "receivables",
